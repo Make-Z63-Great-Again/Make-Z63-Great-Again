@@ -1,6 +1,6 @@
 {
   "schema": "z63-ultra.public-status/v2",
-  "updated_at": "2026-12-18",
+  "updated_at": "2026-12-19",
   "target": {
     "organization": "https://github.com/Z63-Ultra",
     "repository": "https://github.com/Z63-Ultra/Z63-Ultra",
@@ -260,7 +260,7 @@
     },
     {
       "id": "debug-bridge",
-      "name": "只读 USB/PTP 调试桥",
+      "name": "受控 USB/PTP 调试桥",
       "module": "debug_bridge",
       "category": "调试与诊断",
       "status": "in_development",
@@ -268,8 +268,8 @@
       "camera": "Nikon Z6III",
       "firmware": "C2.01",
       "menu_location": "设定 > Fenestra",
-      "summary": "默认关闭的只读调试通道，仅开放受限安全内存读取、固定寄存器查询与白名单诊断触发，严格禁止写内存或刷写。",
-      "verification_note": "已通过宿主协议测试、便携模块编译与静态前像校验；PC 侧 CLI 位于 Z63-Ultra/fenestra-devtools，待 QEMU 模拟器与真实 USB/PTP 连接验收。"
+      "summary": "默认关闭的受控调试通道，提供受限安全内存读取、固定寄存器与菜单查看，以及白名单按键、模块健康、256 B scratch 与 GATE.CFG 操作；严禁 Flash/NOR/NAND 或内部 NVM 写入、刷机与任意地址写。",
+      "verification_note": "已通过宿主协议测试、便携模块编译与静态前像校验；协作者插件开放 core.hooks 与 FX_SDK_NATIVE 能力位；PC 侧 CLI 位于 Z63-Ultra/fenestra-devtools，待 QEMU 模拟器与真实 USB/PTP 连接验收。"
     },
     {
       "id": "native-video-menu-batch1",

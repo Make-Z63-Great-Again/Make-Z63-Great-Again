@@ -12,7 +12,7 @@
 |---|---|---|
 | **[Z63-Ultra/Z63-Ultra](https://github.com/Z63-Ultra/Z63-Ultra)**（本仓库） | **总门户与进度源** | 项目首页、安装指引、参考索引、面向外部用户的四档开发状态与 `data/status.json`。 |
 | **[Z63-Ultra/fenestra-z6iii](https://github.com/Z63-Ultra/fenestra-z6iii)** | **Fenestra 移植与模块源码** | Nikon Z6III（C2.01）Fenestra Port、扩展总开关与各 `.wlm` 功能模块源码仓库。 |
-| **[Z63-Ultra/fenestra-devtools](https://github.com/Z63-Ultra/fenestra-devtools)** | **开发文档与离线工具链** | Fenestra 开发文档、AI 技能规范、只读 USB/PTP PC 调试 CLI 及 Python 离线静态审计工具。 |
+| **[Z63-Ultra/fenestra-devtools](https://github.com/Z63-Ultra/fenestra-devtools)** | **开发文档与离线工具链** | Fenestra 开发文档、AI 技能规范、受控 USB/PTP PC 调试 CLI、hook/native 能力说明及 Python 离线静态审计工具。 |
 | **[Z63-Ultra/qemu-z63](https://github.com/Z63-Ultra/qemu-z63)** | **QEMU 模拟环境** | 用于 Z6III 离线仿真与隔离验证的 QEMU 模拟环境及启动配置参考。 |
 
 ---
@@ -44,7 +44,7 @@
 |---|---|---|---|
 | **系统与界面** | 中文界面与 MiSans 默认字库（`ZH_CN.HIF`） | **开发中** | 已完成中文菜单本地化与开机自动加载，异常或关闭时回退原厂字体；待模拟器渲染与实机字体验收。 |
 | **系统与界面** | Fenestra 原生菜单总开关 | **开发中** | 在「设定 > Fenestra」提供统一总开关，支持一键启停扩展并安全恢复原厂菜单与设置；待模拟器终验。 |
-| **调试与工具** | 只读 USB/PTP 调试桥（`debug_bridge`） | **开发中** | 默认关闭，仅支持受限只读查询，严禁写入内存或刷写；PC 侧 CLI 见 [fenestra-devtools](https://github.com/Z63-Ultra/fenestra-devtools)，待模拟器与真实 USB 联调。 |
+| **调试与工具** | 受控 USB/PTP 调试桥（`debug_bridge`） | **开发中** | 默认关闭；支持受限内存读取与白名单 RAM/卡配置操作，严禁 Flash/NOR/NAND、内部 NVM 写入、刷机或任意地址写；PC 侧 CLI 见 [fenestra-devtools](https://github.com/Z63-Ultra/fenestra-devtools)，待模拟器与真实 USB 联调。 |
 | **视频与画质** | 原生视频菜单三入口与变形反挤压 | **开发中** | 将 H.265 码率、N-RAW 画质与视频变形反挤压（1.25×–2.00×）接入原生「视频记录」菜单；已过宿主单测，待模拟器终验。 |
 | **视频与画质** | H.265 码率 / N-RAW 画质 / ProRes 422 / R3D NE / Log3G10 基础模块 | **已通过模拟器验证** | 5 项基础模块已通过 QEMU 模拟控制与读回测试；真实成片码率、色域观感与编码器兼容仍待实机验收。 |
 | **拍摄与连拍** | 常规 RAW 画质 / 拍摄预设 / 配对 HDR | **已通过模拟器验证** | 3 项基础模块已通过 QEMU 控制验证；高速预拍（C15/C30/C60/C120）与高帧率 HDR 回执尚在规划/研究中。 |
@@ -69,7 +69,7 @@
 - **原生菜单直达 + 单一总开关**：具体功能选项直接融入尼康原生菜单（「视频记录」「照片拍摄」「自动对焦」等），「设定 > Fenestra」仅保留总开关、总状态与一键恢复原厂；关闭总开关后，所有扩展菜单隐藏且内部路由立即回到原厂状态。
 - **内置默认中文显示**：默认随卡加载 MiSans 中文字库（`A:\FENESTRA\FONTS\ZH_CN.HIF`），若字库缺失、损坏或总开关关闭，自动回退原厂字体，确保菜单不会出现空白。
 - **内部存储保护**：启用内部 NVM 写保护，拦截非预期的机身内部设置写入；卡上无有效运行文件时，引导器自动旁路并按原厂固件启动。
-- **只读调试约束**：调试桥功能默认关闭，不提供任何写内存、写闪存或远程执行功能，并严格限制在安全内存范围之内。
+- **调试与能力边界**：调试桥默认关闭，仅开放受限安全内存读取和白名单 RAM/卡配置操作，严禁写 Flash/NOR/NAND 或内部 NVM、刷机、任意地址写及远程执行。协作者插件可使用 `core.hooks` 与 `FX_SDK_NATIVE`（`0x80000`）能力位，但仍须满足前像、租约、回滚和生命周期门禁。
 
 ---
 
