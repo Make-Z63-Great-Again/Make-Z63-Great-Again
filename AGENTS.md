@@ -51,3 +51,14 @@ Nikon Z6III（固件 C2.01）Fenestra 项目的**总门户**：项目总览、�
 - README 和 `status.json` 里的组织链接写的是旧路径 `Z63-Ultra/...`，实际组织已迁移，链接需要项目主人确认后再统一改。
 - `docs/STATUS.md` 的"FAT32 8.3 双包支持"一行用了 `offline_verified`，它不在 `status.json` 的四档枚举里；按现行枚举应归 `in_development` 并在验证边界里写"离线通过"。改动前先问主管。
 - `docs/reference-repositories.md` 只放公开链接；不要把上游固件、模型权重、二进制搬进来。
+
+## Collaboration rules
+
+- Use a branch named `<topic>-<yyyymmdd>` from the current `main` or the explicitly documented dependency branch. Keep one theme per pull request.
+- PR descriptions must include background, changed files and behavior, validation (QEMU and/or real camera), and known limitations.
+- Run `tools/check_public_export.py` or this repository's documented public sanitization check before pushing, and require zero findings. Never include `out/`, logs, local absolute paths, private keys, or factory images.
+- Never push `main`, force-push another developer's branch, or merge a pull request. Maintainers decide review and merge.
+- Commit messages use `<type>(<scope>): <imperative summary>`, for example `fix(port): bound APP_READY retry`.
+- Safety rules are mandatory: never write camera Flash, NOR, NAND, or NVM. No card I/O before APP_READY. New features default off. QEMU and host evidence must be labeled separately from real-camera acceptance.
+- Repository roles are separate. `fenestra-z6iii` contains source, Port, Core, and WLM modules. `fenestra-devtools` contains the host debug bridge and deployment tooling. `qemu-z63` contains the offline emulator and fixtures. `Z63-Ultra` contains the public project portal and status documents.
+- Machine-specific paths and credentials belong in the gitignored `AGENTS.host.md`, never in tracked files.
