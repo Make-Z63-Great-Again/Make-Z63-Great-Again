@@ -20,3 +20,4 @@ __pycache__/
 *.key
 *.pem
 .env
+AGENTS.host.md
