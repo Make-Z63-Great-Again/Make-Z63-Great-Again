@@ -43,10 +43,10 @@
   "summary": {
     "total": 34,
     "counts": {
-      "hardware_verified": 0,
-      "emulator_verified": 20,
+      "hardware_verified": 2,
+      "emulator_verified": 19,
       "in_development": 9,
-      "planned": 5
+      "planned": 4
     }
   },
   "features": [
@@ -87,7 +87,7 @@
       "firmware": "C2.01",
       "menu_location": "视频记录（基础模块）",
       "summary": "提供 ProRes 422 编码档位控制与录制会话安全互斥保护。",
-      "verification_note": "r4f-integrity QEMU 15/15；0x116 已见 Proxy/LT/422/HQ 中文帮助；真实多档写入与解码兼容待实机验收。"
+      "verification_note": "r4f-integrity QEMU 15/15；0x116 已见 Proxy/LT/422/HQ 中文帮助；Round 5 已在真机完成 422/LT/Proxy 1080p 写入，HQ 与显示字段仍待验收/修复。"
     },
     {
       "id": "raw-quality",
@@ -100,7 +100,7 @@
       "firmware": "C2.01",
       "menu_location": "照片拍摄（基础模块）",
       "summary": "在常规拍摄模式下提供 RAW 压缩画质选项控制与冷启保留。",
-      "verification_note": "r4f-integrity 中保留为隐藏项（即使 ACTIVE 也仅等待授权），15/15 worker 加载；高速连拍期间拒绝盲改，真机待验。"
+      "verification_note": "r4f-integrity 中保留为隐藏项（即使 ACTIVE 也仅等待授权），15/15 项加载；高速连拍期间拒绝盲改，真机待验。"
     },
     {
       "id": "r3d-ne",
@@ -113,7 +113,7 @@
       "firmware": "C2.01",
       "menu_location": "视频记录（基础模块）",
       "summary": "提供 R3D NE 视频直出模式的开关控制与状态保持。",
-      "verification_note": "r4f-integrity 中保持隐藏并等待授权；15/15 worker 加载；机内 R3D 写入器与真机成片未验收。"
+      "verification_note": "r4f-integrity 中保持隐藏并等待授权；15/15 项加载；机内 R3D 写入器与真机成片未验收。"
     },
     {
       "id": "video-color-lut",
@@ -139,7 +139,7 @@
       "firmware": "C2.01",
       "menu_location": "照片拍摄（基础模块）",
       "summary": "提供优化校准与白平衡快捷预设切换，并支持设置冷启保留。",
-      "verification_note": "r4f-integrity 中隐藏并等待 camera.photo.color 授权；15/15 worker 加载；实拍色彩与白平衡待真机验收。"
+      "verification_note": "r4f-integrity 中隐藏并等待 camera.photo.color 授权；15/15 项加载；实拍色彩与白平衡待真机验收。"
     },
     {
       "id": "paired-hdr",
@@ -152,7 +152,7 @@
       "firmware": "C2.01",
       "menu_location": "照片拍摄（基础模块）",
       "summary": "提供配对 HDR 拍摄开关与命令下发控制。",
-      "verification_note": "r4f-integrity 中隐藏并等待授权；15/15 worker 加载；快门同帧完成回执与真实 HDR 成片待验。"
+      "verification_note": "r4f-integrity 中隐藏并等待授权；15/15 项加载；快门同帧完成回执与真实 HDR 成片待验。"
     },
     {
       "id": "ai-model-switch",
@@ -178,7 +178,7 @@
       "firmware": "C2.01",
       "menu_location": "拍摄/显示（基础模块）",
       "summary": "提供实时取景构图参考线叠加控制。",
-      "verification_note": "r4f-integrity 中隐藏并等待 camera.display.scene 授权；15/15 worker 加载；真实屏幕像素与 EVF 表现待实机验收。"
+      "verification_note": "r4f-integrity 中隐藏并等待 camera.display.scene 授权；15/15 项加载；真实屏幕像素与 EVF 表现待实机验收。"
     },
     {
       "id": "false-color",
@@ -191,7 +191,7 @@
       "firmware": "C2.01",
       "menu_location": "拍摄/显示（基础模块）",
       "summary": "提供基于 IRE 亮度分区的取景伪色监看开关与亮度映射。",
-      "verification_note": "r4f-integrity 中隐藏并等待 camera.video.preview_frame 授权；15/15 worker 加载；实机取景渲染待验。"
+      "verification_note": "r4f-integrity 中隐藏并等待 camera.video.preview_frame 授权；15/15 项加载；实机取景渲染待验。"
     },
     {
       "id": "gyro-gcsv",
@@ -204,7 +204,7 @@
       "firmware": "C2.01",
       "menu_location": "拍摄/显示（基础模块）",
       "summary": "捕获陀螺仪与机身减震状态数据并导出供后期防抖工具使用的侧车文件。",
-      "verification_note": "r4f-integrity 中隐藏并等待 camera.motion.gyro 授权；15/15 worker 加载；真实传感器采样与防抖效果待实机验收。"
+      "verification_note": "r4f-integrity 中隐藏并等待 camera.motion.gyro 授权；15/15 项加载；真实传感器采样与防抖效果待实机验收。"
     },
     {
       "id": "battery-guard",
@@ -237,13 +237,13 @@
       "name": "中文界面与 MiSans 默认字库",
       "module": "zh_font",
       "category": "系统与界面",
-      "status": "emulator_verified",
-      "status_label": "已通过模拟器验证",
+      "status": "hardware_verified",
+      "status_label": "已实机验证",
       "camera": "Nikon Z6III",
       "firmware": "C2.01",
-      "menu_location": "全局菜单界面（FONTS/ZH_CN.HIF）",
-      "summary": "实现中文菜单本地化并随卡自动加载 MiSans 字库；字库缺失、损坏或停用扩展时自动回退至原厂字体。",
-      "verification_note": "QEMU 已见 MiSans 激活、font_last_result=0 与中文帮助完整；统一版 ZH_CN.HIF（217,800 B）覆盖 316/316 目标字符（含“听”“僅”），真机显示待验。"
+      "menu_location": "全局菜单界面",
+      "summary": "实现中文菜单本地化并随卡加载 MiSans 字库；字库缺失、损坏或停用扩展时自动回退至原厂字体。",
+      "verification_note": "MiSans 2048-EM 中文字库已在 Nikon Z6III C2.01 真机点亮正常，英文间距校准待完成；统一版字库 316/316 目标字符（含“听”“僅”）的离线覆盖检查保留。"
     },
     {
       "id": "fenestra-master-switch",
@@ -256,7 +256,7 @@
       "firmware": "C2.01",
       "menu_location": "设定 > Fenestra",
       "summary": "提供统一的总开关与扩展门控：默认关闭保原厂，开启后激活扩展行，关闭或恢复原厂时按反序安全回滚所有扩展与字库。",
-      "verification_note": "r4f-integrity / 638d6ac QEMU 验证 Setup>Fenestra、总开关与门控计数 25、失败掩码 0、15/15 worker；真实菜单交互与冷启持久化待实机验收。"
+      "verification_note": "r4f-integrity / 638d6ac QEMU 验证 Setup>Fenestra、总开关与门控计数 25、失败掩码 0、15/15 项；真实菜单交互与冷启持久化待实机验收。"
     },
     {
       "id": "debug-bridge",
@@ -269,7 +269,7 @@
       "firmware": "C2.01",
       "menu_location": "设定 > Fenestra",
       "summary": "默认关闭的受控调试通道，提供受限安全内存读取、固定寄存器与菜单查看，以及白名单按键、模块健康、256 B scratch 与 GATE.CFG 操作；严禁 Flash/NOR/NAND 或内部 NVM 写入、刷机与任意地址写。",
-      "verification_note": "FDBG v2 已集成；宿主协议/CLI/编译测试通过，QEMU 中 debug_bridge worker 15/15；真实 USB/PTP 联调与写保护边界待实机验收。"
+      "verification_note": "FDBG v2 已集成；宿主协议/CLI/编译测试通过，QEMU 中调试桥 15/15；真实 USB/PTP 联调与写保护边界待实机验收。"
     },
     {
       "id": "native-video-menu-batch1",
@@ -354,13 +354,13 @@
       "name": "ProRes 422 多档位真机写入",
       "module": null,
       "category": "视频录制与编码",
-      "status": "in_development",
-      "status_label": "开发中",
+      "status": "hardware_verified",
+      "status_label": "已实机验证",
       "camera": "Nikon Z6III",
       "firmware": "C2.01",
       "menu_location": "视频记录 > 视频质量（ProRes 422）",
-      "summary": "在现有控制基础上打通 HQ / Standard / LT / Proxy 真实编码器写入、文件样本描述与回放标签。",
-      "verification_note": "ProRes writer 与路由源码、宿主测试存在；真实多档编码写入与可解码成片待实机验收。"
+      "summary": "打通 ProRes 422 / LT / Proxy 真实写入与 1080p 实拍成片验证，并保留文件样本描述；HQ 未列入本轮已验证范围。",
+      "verification_note": "Round 5 在 Nikon Z6III C2.01 完成 1080p 实拍：apcn 306.2 Mbps、apcs 214.6 Mbps、apco 99.8 Mbps；0x116 位深/色调显示与剩余时长待修，HQ 待单独验证。"
     },
     {
       "id": "raw-precapture-c15-c30",
@@ -373,7 +373,7 @@
       "firmware": "C2.01",
       "menu_location": "原生释放模式 & 图像品质 / RAW 记录",
       "summary": "在 C15 / C30 高速连拍半按快门时保留历史 RAW 帧，并在全按快门后输出高效率 HE RAW 文件。",
-      "verification_note": "R5 C3 升级补丁对 638d6ac apply --check 通过、13 项宿主测试通过；需合并后完成 AArch64 构建与单次冷启复验。"
+      "verification_note": "R5 C3 升级补丁对 638d6ac apply --check 通过、13 项宿主测试通过；需合并后完成 AArch64 构建与单次冷启复验；已知待修：RAW + Basic/Normal 会变为 RAW + Fine。"
     },
     {
       "id": "photo-tools-heif-crop",
@@ -386,7 +386,7 @@
       "firmware": "C2.01",
       "menu_location": "照片拍摄 > 色调模式 / 图像区域",
       "summary": "提供 SDR 10-bit HEIF 输出、4:3 / 2.39:1 / 65:24 照片画幅裁切，以及保留全幅数据的 RAW 不裁切开关。",
-      "verification_note": "HEIF/拼合与照片工具源码、宿主切片通过；QEMU、编码链与照片页未验收；宽画幅与 RAW 不裁切补丁就绪待合并。"
+      "verification_note": "HEIF/拼合与照片工具源码、宿主切片通过；QEMU、编码链与照片页未验收；2.39:1/65:24 路线 B 真裁切尚未完成，当前已 fail-closed 防卡死。"
     },
     {
       "id": "ycx81-models-full",
@@ -481,16 +481,16 @@
     },
     {
       "id": "future-dsp-and-workflow",
-      "name": "远期图像与拍摄工作流探索",
+      "name": "自定义 3D LUT 与远期工作流探索",
       "module": null,
-      "category": "远期探索",
-      "status": "planned",
-      "status_label": "规划中（未开发）",
+      "category": "色彩与监看",
+      "status": "in_development",
+      "status_label": "开发中",
       "camera": "Nikon Z6III",
       "firmware": "C2.01",
-      "menu_location": "待定",
-      "summary": "包括录像自动横竖屏方向标记、自定义 .cube 3D LUT 监看/直出、DSP 去雾与胶片颗粒、BLE 无线时间码同步等远期研发方向。",
-      "verification_note": "远期规划；旧 8 槽自定义 LUT 分支不兼容 638d6ac，需重做 R5 4 槽 .cube 补丁；DSP、BLE 等未立项。"
+      "menu_location": "视频记录 > LUT 监看/直出",
+      "summary": "当前推进自定义 .cube 3D LUT 监看/直出；录像自动横竖屏方向标记、DSP 去雾与胶片颗粒、BLE 无线时间码同步等仍属远期规划。",
+      "verification_note": "3D LUT 当前待修菜单文字截断、灰白画面及 View Assist 冲突；旧 8 槽分支不兼容 R5，需在 R5 4 槽方案上收敛；DSP、BLE 等未立项。"
     }
   ],
   "focus": "仅专注 Nikon Z6III C2.01（Fenestra / AnyZCam card-boot 路线）",
@@ -498,22 +498,46 @@
     "name": "r4f-integrity",
     "commit": "2633065",
     "qemu_workers": "15/15",
-    "verification": "单次 QEMU 冷启（FAT32 模拟卡）3 次采样均为 15/15 worker：phase=1、result=0、entered=1；0x116/0x117 原生视频菜单与 5 条中文帮助正常；FDBG v2 与 FX_SDK_NATIVE 已集成；隐藏 13 个未就绪开关，六个隐藏服务首次拒绝后等待重试。",
-    "boundaries": "未完成实体机验收。隐藏项即使 ACTIVE 也仅表示等待授权，不代表功能可用；exFAT 真机、录制与设置持久化尚未验证。"
+    "verification": "单次 QEMU 冷启（FAT32 模拟卡）3 次采样均为 15/15 项通过：phase=1、result=0、entered=1；0x116/0x117 原生视频菜单与 5 条中文帮助正常；FDBG v2 与 FX_SDK_NATIVE 已集成；隐藏 13 个未就绪开关，六个隐藏服务首次拒绝后等待重试。",
+    "boundaries": "整包及未列明功能尚未完成实体机验收；当前真机结论仅覆盖已列明条目。隐藏项即使 ACTIVE 也仅表示等待授权，不代表功能可用；exFAT 真机、录制与设置持久化尚未验证。"
   },
   "milestones": [
+    {
+      "id": "round5-prores-realcam",
+      "title": "Round 5 ProRes 422 / LT / Proxy 真机实拍通过（1080p）",
+      "status": "hardware_verified",
+      "detail": "Nikon Z6III C2.01 实拍通过：apcn 306.2 Mbps、apcs 214.6 Mbps、apco 99.8 Mbps；0x116 位深/色调显示与剩余时长仍待修。"
+    },
+    {
+      "id": "misans-2048em-realcam",
+      "title": "MiSans 2048-EM 中文字库真机点亮",
+      "status": "hardware_verified",
+      "detail": "MiSans 2048-EM 中文字库已在 Nikon Z6III C2.01 真机点亮正常；英文间距校准待完成。"
+    },
+    {
+      "id": "collaboration-realcam-branch",
+      "title": "公开协作分支 bugfix/realcam-c201 已发布",
+      "status": "published",
+      "detail": "已发布至 https://github.com/Z63-Ultra/fenestra-z6iii/tree/bugfix/realcam-c201（e747e56）；供公开协作，不代表已合并 main，也不计为整包验收。"
+    },
+    {
+      "id": "pr1-highlights-absorbed",
+      "title": "PR #1 六项亮点完成本地手工吸收评估",
+      "status": "evaluated_not_merged",
+      "detail": "fenestra-z6iii PR #1（https://github.com/Z63-Ultra/fenestra-z6iii/pull/1）的六项亮点已完成本地手工吸收评估；尚未合并，也未计入已实机验证。"
+    },
     {
       "id": "r4f-integrity-2633065",
       "title": "稳定基线 r4f-integrity（2633065）",
       "commit": "2633065",
       "status": "emulator_verified",
-      "detail": "QEMU 单次冷启 3 次采样 15/15 worker（phase=1、result=0、entered=1）；含 0x116/0x117 原生视频菜单与 5 条中文帮助、FDBG v2 / FX_SDK_NATIVE、隐藏 13 个未就绪开关与 hidden-open 15/15 等待重试修复；实体机待验。"
+      "detail": "QEMU 单次冷启 3 次采样 15/15 项通过（phase=1、result=0、entered=1）；含 0x116/0x117 原生视频菜单与 5 条中文帮助、FDBG v2 / FX_SDK_NATIVE、隐藏 13 个未就绪开关与隐藏服务 15/15 等待重试修复；整包实体机待验。"
     },
     {
       "id": "unified-misans-316",
       "title": "统一版 MiSans 字库 316/316 零缺字",
       "status": "offline_verified",
-      "detail": "统一字库 217,800 B，覆盖 316/316 个目标字符（含“听”“僅”）；字符覆盖检查通过，真机显示待验。"
+      "detail": "统一字库 217,800 B，覆盖 316/316 个目标字符（含“听”“僅”）；字符覆盖检查通过，该项保留为离线证据。"
     },
     {
       "id": "fat32-8dot3-dual-package",
@@ -526,10 +550,54 @@
       "title": "Round 5 C4 预览（638d6ac）",
       "commit": "638d6ac",
       "status": "emulator_verified",
-      "detail": "单次 QEMU 冷启 6 次采样 15/15 worker（phase=1、result=0）；C4 三行中文、听字完整、行距与原厂一致；未触发音频播放或真机测试，未进入 r4f-integrity 稳定包。"
+      "detail": "单次 QEMU 冷启 6 次采样 15/15 项通过（phase=1、result=0）；C4 三行中文、听字完整、行距与原厂一致；未触发音频播放或真机测试，未进入 r4f-integrity 稳定包。"
+    }
+  ],
+  "pending_fixes": [
+    {
+      "id": "gate-cfg-overwrite",
+      "title": "GATE.CFG 覆盖写失败",
+      "status": "open",
+      "detail": "新建 LUT.CFG / FLG 正常；覆盖已有 GATE.CFG 仍失败。"
+    },
+    {
+      "id": "c3-raw-quality",
+      "title": "C3 RAW + Basic/Normal 变 RAW + Fine",
+      "status": "open",
+      "detail": "C3 中选择 RAW + Basic 或 RAW + Normal 会变为 RAW + Fine，待修。"
+    },
+    {
+      "id": "custom-3d-lut",
+      "title": "自定义 3D LUT 显示与兼容问题",
+      "status": "open",
+      "detail": "菜单文字截断，灰白画面及与 View Assist 的冲突仍在排查。"
+    },
+    {
+      "id": "prores-0x116-display",
+      "title": "ProRes 0x116 位深/色调显示与剩余时长",
+      "status": "open",
+      "detail": "ProRes 0x116 的位深/色调显示与剩余时长仍待修。"
+    },
+    {
+      "id": "misans-english-spacing",
+      "title": "MiSans 英文间距校准",
+      "status": "open",
+      "detail": "MiSans 2048-EM 中文字库已在真机点亮，英文间距校准待完成。"
+    },
+    {
+      "id": "wide-crop-route-b",
+      "title": "2.39:1 / 65:24 路线 B 真裁切",
+      "status": "fail_closed",
+      "detail": "路线 B 真裁切尚未完成；当前已 fail-closed 防卡死，不得视为已完成。"
     }
   ],
   "readiness": [
+    {
+      "feature": "Round 5 ProRes 422 / LT / Proxy 真机写入",
+      "baseline": "Round 5",
+      "verification": "1080p 实拍通过：apcn 306.2 Mbps、apcs 214.6 Mbps、apco 99.8 Mbps",
+      "decision": "核心写入已实机验证；0x116 位深/色调与剩余时长待修，HQ 待单独验证"
+    },
     {
       "feature": "C4 WAV 自定义快门声",
       "baseline": "638d6ac",
@@ -538,27 +606,27 @@
     },
     {
       "feature": "C3 RAW 预拍升级（raw_precapture）",
-      "baseline": "638d6ac + c3-r5-upgrade.patch",
+      "baseline": "638d6ac + C3 升级补丁",
       "verification": "git apply --check 返回 0；13 项宿主测试通过；保持 ID 16 / bit 15",
-      "decision": "就绪待合并：需在合并树完成 AArch64 Core/Port 构建与单次冷启复验后再组装卡包"
+      "decision": "待合并与复验；已知待修：RAW + Basic/Normal 会变为 RAW + Fine"
     },
     {
       "feature": "宽画幅与 RAW 不裁切（photo_tools）",
-      "baseline": "638d6ac + wide-crop-r4f-integrity.patch",
+      "baseline": "638d6ac + 宽画幅补丁",
       "verification": "git apply --check 返回 0；5 组宿主测试及门控/启动回归通过；保持 ID 21 / bit 20",
-      "decision": "就绪待合并：与 C3 合并后统一构建、冷启与照片页复验；旧 wide-crop-card-ready 不得当 R4/R5 包使用"
+      "decision": "待合并与复验；2.39:1/65:24 路线 B 真裁切未完成，当前 fail-closed 防卡死，不得视为已完成"
     },
     {
       "feature": "视频互锁（ProRes / Log / R3D NE）",
       "baseline": "R5 单功能准备队列",
-      "verification": "hogfish 宿主通过；ProRes/Log/R3D 的隐藏与 LUT 冲突已记录",
+      "verification": "宿主检查通过；ProRes/Log/R3D 的隐藏与 LUT 冲突已记录",
       "decision": "待同版卡包核验与逐项实测，暂不可直接上卡"
     },
     {
       "feature": "自定义 3D LUT（旧 8 槽）",
-      "baseline": "旧基线 8221187 + f932aff",
-      "verification": "与 638d6ac 的页/行/文本/ID 冲突，无 R5 补丁",
-      "decision": "暂缓不入包；需重做 R5 4 槽 .cube 补丁并保持隐藏"
+      "baseline": "旧 8 槽分支",
+      "verification": "与 R5 的页/行/文本/ID 冲突；当前待修文字截断、灰白画面与 View Assist 冲突",
+      "decision": "未就绪，保持隐藏；需在 R5 4 槽方案上收敛"
     },
     {
       "feature": "N-RAW Open Gate 3:2",
@@ -580,13 +648,13 @@
     },
     {
       "feature": "照片增强（photo_enhance）",
-      "baseline": "leaffish 源码树",
+      "baseline": "旧源码树",
       "verification": "13 个未解决合并路径；DEFAULT_OFF 不等于隐藏；ID 26 与 LUT 草案冲突，行 0x7f60/0x7f61 与 C4 冲突",
       "decision": "暂缓；需基于 R5 重做干净补丁并解决冲突"
     },
     {
       "feature": "变形反挤压增强（desqueeze）",
-      "baseline": "wolfeel 脏工作树",
+      "baseline": "旧工作树",
       "verification": "对 638d6ac 可 apply --check，但缺验证说明且与宽画幅共同修改 AF/触摸函数",
       "decision": "暂缓，排第三候选；补齐回归后再评估"
     }

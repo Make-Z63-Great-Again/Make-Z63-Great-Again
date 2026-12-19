@@ -19,7 +19,7 @@
 
 - 机型或固件并非 **ZR C1.10** 或 **Z9 C5.32**。
 - 目标属于 Z6III C2.01 实验移植、`2986507` 旧候选归档、或任何标注 `flashable=false` / `runtime_verified=false` 的构建。这类构建没有本教程所指的已验证安装件。
-- 没有与目标机型、固件版本和 release 匹配的 `*-loader.zplugin`、`BOOT.BIN` 与 `PORTS/P_<TAG6>.BIN`；不要混用不同构建的 Core、Port 或 loader。
+- 没有与目标机型、固件版本和 release 匹配的引导器插件、共享 Core 运行时文件与匹配的 Port 运行时文件；不要混用不同构建的 Core、Port 或 loader。
 - 启动卡不是 **MBR**、容量超过 2 TB、不是 FAT32/exFAT，或不是 512–2048 B 逻辑扇区；ZR/Z9 服务启动需要 CFexpress 2.0（PCIe 3.0）Type B，CFexpress 4.0 与 4 TB 卡不在支持范围内。
 - 电池未充满、无法确认 USB 服务模式、不能接受刷机风险，或没有可用的回退与数据备份。
 - 你只想在机内运行会改视频/拍摄设置的模块，却准备使用功能更少的 standalone embedded 方案；上游建议这类情况优先使用 card-boot 模式。
@@ -32,7 +32,7 @@
 
 2. **准备启动卡**
 
-   使用满电电池和兼容的主槽位卡。用 ZFlashKit 的 **Prepare Card**（或上游 `cardtool`）准备 MBR 卡并写入 `SAPPLED.BIN`。服务启动卡使用主槽位；后续 Fenestra card-boot 只从物理槽 0（`A:`）的 `A:\FENESTRA\` 读取，不从副卡槽 `B:` 读取。
+   使用满电电池和兼容的主槽位卡。用 ZFlashKit 的 **Prepare Card**（或上游 `cardtool`）准备 MBR 卡并写入上游服务引导文件。服务启动卡使用主槽位；后续 Fenestra card-boot 只从物理槽 0（主卡槽）的 `FENESTRA/` 目录读取，不从副卡槽读取。
 
 3. **进入 AnyZCam 服务模式**
 
@@ -49,7 +49,7 @@
 
 5. **复制同版卡载目录**
 
-   断电后，把同一发布包中的整个 `FENESTRA/` 目录复制到启动卡根目录，至少包含共享 `BOOT.BIN` 和与当前机身匹配的 `PORTS/P_<TAG6>.BIN`；需要模块时把 `.wlm` 放入 `A:\FENESTRA\`（FAT32 卡的文件名主干不超过 8 个字符）。不要把不同版本的 Core 与 Port 混用。
+   断电后，把同一发布包中的整个 `FENESTRA/` 目录复制到启动卡根目录，至少包含共享 Core 运行时文件与匹配的 Port 运行时文件；需要模块时把 `.wlm` 放入主卡槽的 `FENESTRA/` 目录（FAT32 卡的文件名主干不超过 8 个字符）。不要把不同版本的 Core 与 Port 混用。
 
 6. **首次启动只验证原厂行为**
 
@@ -57,7 +57,7 @@
 
 7. **升级与模式选择**
 
-   同一 v1.0 card-boot 合约下的 Core / Port / 模块可按上游说明进行卡上更新；从 pre-v1.0 升级时须按上游发布说明成对更新 loader、`BOOT.BIN` 与 Port。需要动态卡启动、Safe Format 或设置保护时使用 card-boot，不要改用功能较弱的 standalone embedded 包。
+   同一 v1.0 card-boot 合约下的 Core / Port / 模块可按上游说明进行卡上更新；从 pre-v1.0 升级时须按上游发布说明成对更新 loader、共享 Core 运行时文件与 Port。需要动态卡启动、Safe Format 或设置保护时使用 card-boot，不要改用功能较弱的 standalone embedded 包。
 
 ## 4. 已验证范围
 
@@ -67,10 +67,10 @@
 
 ## 5. 恢复与异常处理
 
-- **card-boot 原厂回退**：无卡启动，或卡上缺少有效的 `FENESTRA/BOOT.BIN` 与匹配的 `PORTS/P_<TAG6>.BIN` 时，上游 loader 会绕过扩展并运行原厂固件。
+- **card-boot 原厂回退**：无卡启动，或卡上缺少有效的共享 Core 运行时文件与匹配的 Port 运行时文件时，上游 loader 会绕过扩展并运行原厂固件。
 - **AnyZCam Revert**：ZFlashCore 在写入 NOR 前会校验原厂前像 CRC，并在 NAND 回滚日志中记录被触碰扇区的逆操作。出现异常时，按上游说明进入服务模式，用 ZFlashKit 的 **Revert** 或 `ZFlashCli revert` 恢复原厂 NOR。
-- **异常关机 / Safe mode**：若卡上残留 `B_<TAG6>.FLG`，下次启动会进入 Safe mode；先确认状态，再通过 Fenestra 菜单清除异常标志。不要手工删除不认识的设置或日志文件。
-- **Safe format 不是修卡工具**：card-boot 模式的 `Safe format: On` 只清理媒体目录并保留 `A:\FENESTRA\`；它不是文件系统修复或分区重建。需要真正原厂格式化时按上游说明关闭该选项，但这会删除卡内数据。
+- **异常关机 / Safe mode**：若卡上残留异常关机标志文件，下次启动会进入 Safe mode；先确认状态，再通过 Fenestra 菜单清除异常标志。不要手工删除不认识的设置或日志文件。
+- **Safe format 不是修卡工具**：card-boot 模式的 `Safe format: On` 只清理媒体目录并保留主卡槽的 `FENESTRA/` 目录；它不是文件系统修复或分区重建。需要真正原厂格式化时按上游说明关闭该选项，但这会删除卡内数据。
 - 保留原发布包、`FENESTRA/` 目录与 SHA-256 记录；不要上传包含本地路径、固件或密钥的构建目录。
 
 ## 6. 上游依据
