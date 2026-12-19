@@ -13,7 +13,7 @@
 | 推荐模式 | Card-boot：`*-loader.zplugin` + 同版 `FENESTRA/` 目录 | NOR 改动较少，Core / Port / 模块可在卡上升级；带 Safe Format 与 NVM 保护的版本按上游说明使用。 |
 | 安装前提 | 使用与原厂固件匹配的 AnyZCam 安装件和启动卡 | 安装过程不使用固件更新包，也不需要用户提供密钥。 |
 
-Z63-Ultra 的 NLoader 插件与 Fenestra / AnyZCam 是两条不同加载路线。不要把 NLoader 文件当作 AnyZCam 插件安装，也不要在同一启动区叠加两条加载路线。
+本项目仅采用 Fenestra / AnyZCam card-boot 路线；如使用其它社区加载方案，请勿与本项目文件或启动区混用。
 
 ## 2. 何时不要安装
 

@@ -1,6 +1,6 @@
 # 参考仓库清单
 
-更新于 2026-12-18。本清单从 `Z-Firmware-Analysis` 的 `REFERENCES.md`（核对到 `origin/main` `ac70200`）提取，并补充本仓库文档直接引用的模型与安装工具。全部条目已通过 GitHub 公开页面核对可访问性、用途和许可证元数据；默认只提供链接，不搬运上游代码、模型或固件。
+更新于 2026-12-19。本清单从 `Z-Firmware-Analysis` 的 `REFERENCES.md`（核对到 `origin/main` `ac70200`）提取，并补充本仓库文档直接引用的模型与安装工具。全部条目已通过 GitHub 公开页面核对可访问性、用途和许可证元数据；默认只提供链接，不搬运上游代码、模型或固件。本项目仅采用 Fenestra / AnyZCam card-boot 路线，本清单不包含旧加载器方案。
 
 许可证以各上游仓库的 `LICENSE`、`NOTICE` 或 `README` 为准。未声明统一许可证的仓库仅列出链接，不表示可以复制其代码或资产。
 
@@ -13,8 +13,6 @@
 | [RdWing/z63patch](https://github.com/RdWing/z63patch) | Z6III 固件补丁结构、菜单与功能实现参考；上游注明模拟器研究 `DO_NOT_FLASH` | AGPL-3.0-only；`Z-Firmware-Analysis` 索引 |
 | [WonderLantern/Fenestra](https://github.com/WonderLantern/Fenestra) | 相机固件扩展运行时、`.wlm` 模块 SDK、AnyZCam 打包与安装文档 | CC BY-NC-SA 4.0，附 `EXCEPTIONS.md` 商业摄影许可；`Z-Firmware-Analysis` 索引 |
 | [XinmiaoZhao/NikonFirmwarePatch](https://github.com/XinmiaoZhao/NikonFirmwarePatch) | Z8 C3.11 社区补丁与功能行为参考 | GPL-3.0；`Z-Firmware-Analysis` 索引 |
-| [ShiSheng233/NLoader](https://github.com/ShiSheng233/NLoader) | EXPEED 7 扩展加载器、SDK、CLI 与机型配置 | MIT + Commons Clause，属于 source-available 而非 OSI 开源；`Z-Firmware-Analysis` 索引 |
-| [ShiSheng233/NLoader-apps](https://github.com/ShiSheng233/NLoader-apps) | NLoader 示例应用与插件 | 当前仓库未声明顶层许可证；仅链接参考；`Z-Firmware-Analysis` 索引 |
 | [AnyZcam/ZFlashCore](https://github.com/AnyZcam/ZFlashCore) | AnyZCam 免密钥安装、校验与回滚核心 | CC BY-NC-SA 4.0；`Z-Firmware-Analysis` 索引 |
 | [AnyZcam/zplugin-examples](https://github.com/AnyZcam/zplugin-examples) | SAPLUGIN v6/v7 `.zplugin` 格式与示例 | AGPL-3.0；`Z-Firmware-Analysis` 索引 |
 | [AnyZcam/ZFlashKit](https://github.com/AnyZcam/ZFlashKit) | ZFlashKit 桌面安装与回退工具 | CC BY-NC-SA 4.0；`Z-Firmware-Analysis` 索引 |
@@ -34,5 +32,5 @@
 ## 使用边界
 
 - 清单不构成代码、模型权重、固件或安装包的再分发许可。
-- `z63patch`、`Fenestra`、`NLoader` 等项目的许可条件不同；将上游代码并入本仓库前必须逐文件核对。
+- `z63patch`、`Fenestra` 等项目的许可条件不同；将上游代码并入本仓库前必须逐文件核对。
 - 上游仓库里的固件样例、模型权重、字体、密钥和生成产物均不由本仓库托管，也不得复制进本仓库。
