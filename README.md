@@ -13,21 +13,13 @@
 - **[Z63-Ultra](https://github.com/Make-Z63-Great-Again/Z63-Ultra)**（本仓库）
   项目首页、安装指引、参考索引、面向外部用户的四档开发状态与 `data/status.json`。
 
-### Loader
+### 主要代码
 
-- **[M6GA-Loader](https://github.com/Make-Z63-Great-Again/M6GA-Loader)**
-  - 本项目的 Loader，需先在相机内安装本仓库固件，才能进行下一步。
-
-### Fenestra (BOOT & PORT)
-
-- **[M6GA-Fenestra](https://github.com/Make-Z63-Great-Again/M6GA-Fenestra)**
-  - Fenestra 移植与模块源码
-  - Z6III C2.01 唯一主线源码：Port、原生视频菜单、FDBG v2 / `FX_SDK_NATIVE`、扩展门控与 EL0 模块。
-
-### Plugins
-
-- **[M6GA-Plugins](https://github.com/Make-Z63-Great-Again/M6GA-Plugins)**
-  - 本项目所有测试成熟、正式发布的 wlm 插件
+| 分类 | 仓库 | 说明 |
+|---|---|---|
+| **Loader** | **[M6GA-Loader](https://github.com/Make-Z63-Great-Again/M6GA-Loader)** | 本项目的 Loader，需先在相机内安装本仓库固件，才能进行下一步。 |
+| **Fenestra (BOOT & PORT)** | **[M6GA-Fenestra](https://github.com/Make-Z63-Great-Again/M6GA-Fenestra)** | Fenestra 移植与模块源码；Z6III C2.01 唯一主线源码。 |
+| **Plugins** | **[M6GA-Plugins](https://github.com/Make-Z63-Great-Again/M6GA-Plugins)** | 本项目所有测试成熟、正式发布的 wlm 插件。 |
 
 ### 开发工具
 
