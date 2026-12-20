@@ -8,12 +8,35 @@
 
 ## 组织仓库导航
 
-| 仓库 | 定位 | 说明 |
-|---|---|---|
-| **[Z63-Ultra/Z63-Ultra](https://github.com/Z63-Ultra/Z63-Ultra)**（本仓库） | **总门户与进度源** | 项目首页、安装指引、参考索引、面向外部用户的四档开发状态与 `data/status.json`。 |
-| **[Z63-Ultra/fenestra-z6iii](https://github.com/Z63-Ultra/fenestra-z6iii)** | **Fenestra 移植与模块源码** | Z6III C2.01 唯一主线源码：Port、原生视频菜单、FDBG v2 / `FX_SDK_NATIVE`、扩展门控与 EL0 模块。 |
-| **[Z63-Ultra/fenestra-devtools](https://github.com/Z63-Ultra/fenestra-devtools)** | **开发文档与离线工具链** | 受控 USB/PTP 调试 CLI、Boot-Diag 解码、FXGT2 `GATE.CFG` 检查、宽画幅 NEF 校验、自定义快门声工具、FAT32 8.3 短名审计等离线只读工具。 |
-| **[Z63-Ultra/qemu-z63](https://github.com/Z63-Ultra/qemu-z63)** | **QEMU 模拟环境** | 用于 Z6III 离线仿真与隔离验证的 QEMU 模拟环境及启动配置参考。 |
+### 总门户与进度源
+
+- **[Z63-Ultra](https://github.com/Make-Z63-Great-Again/Z63-Ultra)**（本仓库）
+  项目首页、安装指引、参考索引、面向外部用户的四档开发状态与 `data/status.json`。
+
+### Loader
+
+- **[M6GA-Loader](https://github.com/Make-Z63-Great-Again/M6GA-Loader)**
+  - 本项目的 Loader，需先在相机内安装本仓库固件，才能进行下一步。
+
+### Fenestra (BOOT & PORT)
+
+- **[M6GA-Fenestra](https://github.com/Make-Z63-Great-Again/M6GA-Fenestra)**
+  - Fenestra 移植与模块源码
+  - Z6III C2.01 唯一主线源码：Port、原生视频菜单、FDBG v2 / `FX_SDK_NATIVE`、扩展门控与 EL0 模块。
+
+### Plugins
+
+- **[M6GA-Plugins](https://github.com/Make-Z63-Great-Again/M6GA-Plugins)**
+  - 本项目所有测试成熟、正式发布的 wlm 插件
+
+### 开发工具
+
+- **[fenestra-devtools](https://github.com/Make-Z63-Great-Again/fenestra-devtools)**
+  - **开发文档与离线工具链**
+  - 受控 USB/PTP 调试 CLI、Boot-Diag 解码、FXGT2 `GATE.CFG` 检查、宽画幅 NEF 校验、自定义快门声工具、FAT32 8.3 短名审计等离线只读工具。
+- **[qemu-z63](https://github.com/Make-Z63-Great-Again/qemu-z63)**
+  - **QEMU 模拟环境**
+  - 用于 Z6III 离线仿真与隔离验证的 QEMU 模拟环境及启动配置参考。
 
 ---
 
