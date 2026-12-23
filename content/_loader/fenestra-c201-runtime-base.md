@@ -8,7 +8,7 @@ category: "系统与界面"  # 功能域：视频录制与编码 | 照片与连�
 # - emulator_verified : 已通过模拟器验证（QEMU 冷启/菜单通过，真机未验）
 # - in_development    : 开发中（有源码/宿主单测或补丁，待合入与终验）
 # - planned           : 规划中（仅评估或暂缓，未写代码）
-status: emulator_verified
+status: hardware_verified
 
 # 【卡包默认开关口径】对应 FEATURES.txt，只能填下面 4 个之一：
 # - default-on        : 卡包中默认开启
