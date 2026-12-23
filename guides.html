@@ -1,0 +1,23 @@
+---
+layout: default
+title: 教程
+nav_id: guides
+permalink: /guides/
+---
+<section class="hero">
+  <h1>教程</h1>
+  <p>安装指引、安全边界、参考仓库与开关清单（共 {{ site.guides.size }} 篇）。</p>
+</section>
+
+{% if site.guides.size == 0 %}
+  <p class="empty-hint">暂无教程，将 Markdown 放入 <code>content/_guides/</code> 即可自动显示。</p>
+{% else %}
+  <ul class="guide-list">
+    {% for g in site.guides %}
+      <li>
+        <a href="{{ g.url | relative_url }}">{{ g.title | escape }}</a>
+        {% if g.updated %}<span>{{ g.updated | escape }}</span>{% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{% endif %}

@@ -1,8 +1,11 @@
-# Any Z Cam 插件安装教程
+---
+title: "Any Z Cam 插件安装教程"
+updated: 2026-12-20
+---
 
 本教程依据 Fenestra v1.0 的公开安装文档整理，只覆盖上游明确支持的 **Nikon ZR C1.10** 与 **Nikon Z9 C5.32**。本仓库不托管任何 `.zplugin`、固件镜像、密钥或卡镜像；具体发布文件、版本说明和哈希以 AnyZCam / Fenestra 上游发布为准。
 
-> **未验证实验构建不提供安装指引。** Nikon Z6III C2.01 的 Fenestra card-boot loader 当前仅为本地实验/归档候选，构建记录标注 `flashable=false`、`runtime_verified=false`，没有可交给用户的已验证安装件。若你的目标是 Z6III C2.01，请停止在本页流程之外尝试刷入，先按 [开发状态](STATUS.md) 完成独立验证。
+> **未验证实验构建不提供安装指引。** Nikon Z6III C2.01 的 Fenestra card-boot loader 当前仅为本地实验/归档候选，构建记录标注 `flashable=false`、`runtime_verified=false`，没有可交给用户的已验证安装件。若你的目标是 Z6III C2.01，请停止在本页流程之外尝试刷入，先按 [开发状态]({{ '/progress/' | relative_url }}) 完成独立验证。
 
 ## 1. 支持版本
 

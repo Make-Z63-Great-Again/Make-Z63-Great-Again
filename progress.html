@@ -1,0 +1,30 @@
+---
+layout: default
+title: 主线开发进度
+nav_id: progress
+permalink: /progress/
+wide: true
+---
+{% assign loader_readme   = site.loader   | where: "name", "README.md" | first %}
+{% assign fenestra_readme = site.fenestra | where: "name", "README.md" | first %}
+{% assign plugin_readme   = site.plugins  | where: "name", "README.md" | first %}
+
+{% assign loader_items   = site.loader   | where_exp: "item", "item.name != 'README.md'" %}
+{% assign fenestra_items = site.fenestra | where_exp: "item", "item.name != 'README.md'" %}
+{% assign plugin_items   = site.plugins  | where_exp: "item", "item.name != 'README.md'" %}
+
+<section class="hero">
+  <h1>主线开发进度</h1>
+  <p>左侧为底层引导与运行时底座（Loader / Fenestra），右侧为独立 .wlm 功能插件（Plugins）。</p>
+</section>
+
+<section class="progress-columns">
+  <div class="progress-col-stack">
+    {% include progress-column.html step="01" tone="loader"   title="Loader"   repo="M6GA-Loader"   readme=loader_readme   items=loader_items %}
+    {% include progress-column.html step="02" tone="fenestra" title="Fenestra" repo="M6GA-Fenestra" readme=fenestra_readme items=fenestra_items %}
+  </div>
+
+  {% include progress-column.html step="03" tone="plugins" title="Plugins" repo="M6GA-Plugins" readme=plugin_readme items=plugin_items grid=true show_stats=true %}
+</section>
+
+<script src="{{ '/assets/js/progress.js' | relative_url }}" defer></script>
