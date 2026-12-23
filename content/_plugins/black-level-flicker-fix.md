@@ -1,5 +1,11 @@
 ---
 title: "黑电平闪烁修复"
+
+# 【给普通读者看的文字】plain_title 和 plain_short 显示在进度页，plain 和 plain_note 显示在功能页开头
+plain_title: "减轻暗部闪烁"
+plain_short: "减轻高 ISO 暗处忽明忽暗"
+plain: "用高 ISO 拍暗处时，画面的黑色部分可能忽明忽暗，或者偏色。这个功能用来减轻这种闪烁。"
+
 # module:  # 代码或 FEATURES.txt 中的模块标识符（没有可删掉这一行）
 category: "色彩与画质"  # 功能域：视频录制与编码 | 照片与连拍 | 色彩与监看 | AI 识别与对焦 | 系统与界面 | 调试与诊断
 

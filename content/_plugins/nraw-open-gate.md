@@ -1,5 +1,12 @@
 ---
 title: "N-RAW Open Gate 3:2（6K / 4K 24–30p）"
+
+# 【给普通读者看的文字】plain_title 和 plain_short 显示在进度页，plain 和 plain_note 显示在功能页开头
+plain_title: "N-RAW 的 3:2 全高录像"
+plain_short: "用满传感器高度，方便裁切"
+plain: "用上传感器的整个高度来录 N-RAW（一种保留原始数据的录像格式），后期裁成横版或竖版都更自由。先做 6K 和 4K，每秒 24、25、30 帧。"
+plain_note: "每秒 50 帧要看真机表现再决定，60 帧暂缓。"
+
 # module:  # 代码或 FEATURES.txt 中的模块标识符（没有可删掉这一行）
 category: "视频录制与编码"  # 功能域：视频录制与编码 | 照片与连拍 | 色彩与监看 | AI 识别与对焦 | 系统与界面 | 调试与诊断
 

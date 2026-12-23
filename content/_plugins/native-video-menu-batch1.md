@@ -1,5 +1,11 @@
 ---
 title: "原生视频菜单三入口与变形反挤压"
+
+# 【给普通读者看的文字】plain_title 和 plain_short 显示在进度页，plain 和 plain_note 显示在功能页开头
+plain_title: "录像菜单新增三个选项"
+plain_short: "画质、码率和变形镜头还原"
+plain: "相机自带的录像菜单里，多了 N-RAW 画质、H.265 码率和变形镜头还原。用变形宽银幕镜头时，屏幕上的画面不再被挤窄，对焦框和触摸位置也会对准。"
+
 module: item51_video_menu  # 代码或 FEATURES.txt 中的模块标识符（没有可删掉这一行）
 category: "视频录制与编码"  # 功能域：视频录制与编码 | 照片与连拍 | 色彩与监看 | AI 识别与对焦 | 系统与界面 | 调试与诊断
 

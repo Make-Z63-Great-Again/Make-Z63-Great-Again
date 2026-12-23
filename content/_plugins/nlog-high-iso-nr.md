@@ -1,5 +1,11 @@
 ---
 title: "N-Log 高感降噪解锁"
+
+# 【给普通读者看的文字】plain_title 和 plain_short 显示在进度页，plain 和 plain_note 显示在功能页开头
+plain_title: "N-Log 录像降噪可调"
+plain_short: "暗光噪点，强弱自己选"
+plain: "用 N-Log 录像时，可以选择高 ISO 降噪的强弱：关、低、标准、高，用来控制暗光下的噪点。适用于 H.265 和 ProRes 422 HQ。"
+
 # module:  # 代码或 FEATURES.txt 中的模块标识符（没有可删掉这一行）
 category: "色彩与画质"  # 功能域：视频录制与编码 | 照片与连拍 | 色彩与监看 | AI 识别与对焦 | 系统与界面 | 调试与诊断
 

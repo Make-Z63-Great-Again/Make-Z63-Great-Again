@@ -1,8 +1,13 @@
 title: "Make Z63 Great Again"
-description: ""
+description: "给尼康 Z6III 加上原厂没有的拍照和录像功能。社区项目，这里可以看到它能做什么、做到了哪一步、怎样开始。"
 
 baseurl: ""
 url: "https://m6ga.rany.ing"
+
+# 首页大标题下面的 QQ 群按钮，删掉群号这一行就不显示
+contact_qq_group: "369689303"
+# QQ 里生成的加群链接
+contact_qq_group_url: "https://qm.qq.com/q/bTJ7Ql6G88"
 
 # 把所有内容集合统一收进 content/，既分离内容与结构，又避开根目录 _plugins 冲突
 collections_dir: content

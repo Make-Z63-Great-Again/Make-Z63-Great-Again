@@ -1,5 +1,12 @@
 ---
 title: "优化校准与白平衡快捷预设"
+
+# 【给普通读者看的文字】plain_title 和 plain_short 显示在进度页，plain 和 plain_note 显示在功能页开头
+plain_title: "色彩和白平衡快捷预设"
+plain_short: "快速切换，重新开机还在"
+plain: "快速切换几组照片色彩风格和白平衡，重新开机后设置还在。"
+plain_note: "真机拍出的颜色还没有验过。"
+
 module: photo_presets  # 代码或 FEATURES.txt 中的模块标识符（没有可删掉这一行）
 category: "照片与连拍"  # 功能域：视频录制与编码 | 照片与连拍 | 色彩与监看 | AI 识别与对焦 | 系统与界面 | 调试与诊断
 

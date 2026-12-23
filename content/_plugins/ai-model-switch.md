@@ -1,5 +1,12 @@
 ---
 title: "AI 主体识别模型切换框架"
+
+# 【给普通读者看的文字】plain_title 和 plain_short 显示在进度页，plain 和 plain_note 显示在功能页开头
+plain_title: "更换主体识别模型"
+plain_short: "人物、动物、鸟、车、飞机"
+plain: "相机靠识别模型认出人物、动物、鸟、车和飞机。这个功能可以给这五类分别换上别的模型，也能一键换回原厂。"
+plain_note: "换上别的模型以后认得准不准，还没有在真机上试过。"
+
 module: ai_model_switch  # 代码或 FEATURES.txt 中的模块标识符（没有可删掉这一行）
 category: "AI 识别与辅助"  # 功能域：视频录制与编码 | 照片与连拍 | 色彩与监看 | AI 识别与对焦 | 系统与界面 | 调试与诊断
 

@@ -1,5 +1,12 @@
 ---
 title: "照片工具增强（SDR HEIF / 裁切画幅 / RAW 不裁切）"
+
+# 【给普通读者看的文字】plain_title 和 plain_short 显示在进度页，plain 和 plain_note 显示在功能页开头
+plain_title: "更多照片格式和画幅"
+plain_short: "HEIF、4:3、2.39:1、65:24"
+plain: "可以输出 10-bit HEIF 照片（颜色过渡比普通 JPEG 更细），增加 4:3、2.39:1、65:24 三种画幅，裁切时还能选择保留完整的 RAW。"
+plain_note: "2.39:1 和 65:24 的真正裁切还没有完成，目前会被拦下，防止相机卡死。"
+
 # module:  # 代码或 FEATURES.txt 中的模块标识符（没有可删掉这一行）
 category: "照片与连拍"  # 功能域：视频录制与编码 | 照片与连拍 | 色彩与监看 | AI 识别与对焦 | 系统与界面 | 调试与诊断
 

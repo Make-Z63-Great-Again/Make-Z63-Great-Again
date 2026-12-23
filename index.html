@@ -1,69 +1,61 @@
 ---
 layout: default
-title: 当前稳定版本
 nav_id: stable
-wide: true
 ---
-{% assign loader_readme = site.loader | where: "is_readme", true | first %}
-{% assign z63rt_readme  = site.Z63RT  | where: "is_readme", true | first %}
-{% assign m6ga_readme   = site.M6GA   | where: "is_readme", true | first %}
+{% assign loader = site.loader | where: "is_readme", true | first %}
+{% assign z63rt  = site.Z63RT  | where: "is_readme", true | first %}
 
-<section class="hero">
-  <h1>当前稳定版本</h1>
-  <p>{{ site.description | escape }}</p>
+<section class="wrap hero">
+  <h1>给尼康 Z6III 加上原厂没有的功能</h1>
+  <p class="lead">把功能文件放进存储卡，开机后就能多出一些拍照和录像的选项。</p>
+  <p class="actions"><a class="btn" href="#start">怎样开始</a><a class="btn btn-quiet" href="{{ '/progress/' | relative_url }}">看全部功能</a>{% if site.contact_qq_group and site.contact_qq_group_url %}<a class="btn btn-quiet" href="{{ site.contact_qq_group_url | escape }}" target="_blank" rel="noopener" title="QQ 群 {{ site.contact_qq_group }}">加群交流</a>{% endif %}</p>
+  <p class="fine">只适用于固件为 C2.01 的 Z6III。</p>
 </section>
 
-<section class="stable-columns">
-  <article class="layer-panel layer-panel--loader">
-    <div class="panel-head">
-      <div class="panel-title-wrap">
-        <span class="layer-step">01</span>
-        <h2>Loader（M6GA-Loader）</h2>
-      </div>
-      <span class="section-meta"><code>content/_loader/README.md</code></span>
-    </div>
-    {% if loader_readme %}
-      <div class="prose">
-        {{ loader_readme.content }}
-      </div>
-    {% else %}
-      <p class="empty-hint">尚未找到 <code>content/_loader/README.md</code>。</p>
-    {% endif %}
-  </article>
+<section class="wrap block how-block" id="how">
+  <h2>它是怎样工作的</h2>
+  <ol class="how">
+    <li>
+      <svg viewBox="0 0 240 150" aria-hidden="true"><path class="d-body" d="M26 46a12 12 0 0 1 12-12h42l12-16h56l12 16h42a12 12 0 0 1 12 12v78a12 12 0 0 1-12 12H38a12 12 0 0 1-12-12z"/><circle class="d-ring" cx="120" cy="82" r="42"/><circle class="d-glass" cx="120" cy="82" r="28"/><circle class="d-dot" cx="188" cy="54" r="7"/></svg>
+      <strong>先给相机写入一个启动器</strong>
+      <span>它叫 Loader，是一小段程序，只需要写一次。</span>
+    </li>
+    <li>
+      <svg viewBox="0 0 240 150" aria-hidden="true"><path class="d-body" d="M72 16h66l30 30v78a10 10 0 0 1-10 10H72a10 10 0 0 1-10-10V26a10 10 0 0 1 10-10z"/><rect class="d-glass" x="78" y="62" width="34" height="24" rx="5"/><rect class="d-dot" x="118" y="62" width="34" height="24" rx="5"/><rect class="d-ring" x="78" y="93" width="34" height="24" rx="5"/><rect class="d-glass" x="118" y="93" width="34" height="24" rx="5"/></svg>
+      <strong>把功能文件放进存储卡</strong>
+      <span>想加功能或换功能，改卡上的文件就行，不用再动相机。</span>
+    </li>
+    <li>
+      <svg viewBox="0 0 240 150" aria-hidden="true"><rect class="d-body" x="38" y="18" width="164" height="114" rx="10"/><rect class="d-ring" x="54" y="36" width="132" height="16" rx="4"/><rect class="d-ring" x="54" y="60" width="132" height="16" rx="4"/><rect class="d-dot" x="54" y="84" width="132" height="16" rx="4"/><rect class="d-ring" x="54" y="108" width="132" height="10" rx="4"/></svg>
+      <strong>开机，在菜单里找到新选项</strong>
+      <span>卡上没有这些文件时，相机不会加载新功能。</span>
+    </li>
+  </ol>
+</section>
 
-  <div class="progress-col-stack">
-    <article class="layer-panel layer-panel--fenestra">
-      <div class="panel-head">
-        <div class="panel-title-wrap">
-          <span class="layer-step">02</span>
-          <h2>Z63RT</h2>
-        </div>
-        <span class="section-meta"><code>content/_Z63RT/README.md</code></span>
-      </div>
-      {% if z63rt_readme %}
-        <div class="prose">
-          {{ z63rt_readme.content }}
-        </div>
-      {% else %}
-        <p class="empty-hint">尚未找到 <code>content/_Z63RT/README.md</code>。</p>
-      {% endif %}
-    </article>
-
-    <article class="layer-panel layer-panel--plugins">
-      <div class="panel-head">
-        <div class="panel-title-wrap">
-          <span class="layer-step">03</span>
-          <h2>M6GA</h2>
-        </div>
-        <span class="section-meta"><code>content/_M6GA/README.md</code></span>
-      </div>
-      {% if m6ga_readme %}
-        <div class="prose">
-          {{ m6ga_readme.content }}
-        </div>
-      {% else %}
-        <p class="empty-hint">尚未找到 <code>content/_M6GA/README.md</code>。</p>
-      {% endif %}
-    </article>
+<section class="wrap block start" id="start">
+  <div>
+    <h2>怎样开始</h2>
+    <ol class="steps">
+      <li><strong>确认相机</strong><span>机型是 Z6III，固件版本是 C2.01。其他机型或固件请不要安装。</span></li>
+      {% if loader %}<li><strong>写入启动器 Loader {{ loader.version | escape }}</strong><span>只需要做一次，按{% if loader.release_url %}<a href="{{ loader.release_url }}">发布说明</a>{% else %}发布说明{% endif %}操作。</span>
+        <p class="warn">我们的插件会改动相机的固件。写入启动器这一步会修改相机自带的系统，这不是尼康官方提供的做法，请自己权衡。</p></li>{% endif %}
+      {% if z63rt %}<li><strong>下载 Z63RT，放进存储卡</strong><span>{% if z63rt.release_url %}从<a href="{{ z63rt.release_url }}">下载页</a>下载并解压，{% else %}解压后，{% endif %}把 card_file 里的 FENESTRA 和 NikonRuntime 两个文件夹，复制到 SD 卡或 CFexpress B 型卡的最外层。</span></li>
+      <li><strong>开机检查</strong><span>“我的菜单”最下方出现 Z63RT，就说明成功了。</span></li>{% endif %}
+    </ol>
   </div>
+
+  {% if z63rt %}
+  <aside class="pack" id="z63rt">
+    <h2>现在能下载的：Z63RT</h2>
+    {% if z63rt.version %}<p>版本 {{ z63rt.version | escape }}</p>{% endif %}
+    <div class="uses">
+      {% for f in z63rt.features %}
+      <details name="use"><summary>{{ f.name | escape }}</summary>
+        <p>{{ f.use | default: f.plain | escape }}</p>{% if f.more %}
+        <p>{{ f.more | escape }}</p>{% endif %}</details>
+      {% endfor %}
+    </div>
+  </aside>
+  {% endif %}
 </section>

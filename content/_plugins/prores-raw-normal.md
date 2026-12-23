@@ -1,5 +1,12 @@
 ---
 title: "ProRes RAW Normal 低码率档"
+
+# 【给普通读者看的文字】plain_title 和 plain_short 显示在进度页，plain 和 plain_note 显示在功能页开头
+plain_title: "更小的 ProRes RAW 文件"
+plain_short: "计划增加一个普通画质档"
+plain: "计划给 ProRes RAW 增加一个普通画质档，让录出的文件小一些。"
+plain_note: "已经暂缓：目前的固件里还没有找到能支持它的依据。"
+
 # module:  # 代码或 FEATURES.txt 中的模块标识符（没有可删掉这一行）
 category: "视频录制与编码"  # 功能域：视频录制与编码 | 照片与连拍 | 色彩与监看 | AI 识别与对焦 | 系统与界面 | 调试与诊断
 

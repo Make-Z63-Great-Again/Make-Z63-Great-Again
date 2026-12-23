@@ -1,5 +1,12 @@
 ---
 title: "陀螺仪与减震数据导出"
+
+# 【给普通读者看的文字】plain_title 和 plain_short 显示在进度页，plain 和 plain_note 显示在功能页开头
+plain_title: "导出晃动数据，方便后期防抖"
+plain_short: "给电脑上的防抖软件用"
+plain: "录像时记下相机的晃动数据，存成一个单独的文件，给电脑上的防抖软件使用。"
+plain_note: "真机记录的数据准不准、防抖效果如何，还没有试过。"
+
 module: gyro_gcsv  # 代码或 FEATURES.txt 中的模块标识符（没有可删掉这一行）
 category: "拍摄辅助与导出"  # 功能域：视频录制与编码 | 照片与连拍 | 色彩与监看 | AI 识别与对焦 | 系统与界面 | 调试与诊断
 

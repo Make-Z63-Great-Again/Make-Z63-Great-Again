@@ -1,5 +1,12 @@
 ---
 title: "H.265 Open Gate 3:2"
+
+# 【给普通读者看的文字】plain_title 和 plain_short 显示在进度页，plain 和 plain_note 显示在功能页开头
+plain_title: "H.265 的 3:2 全高录像"
+plain_short: "计划增加两种 3:2 尺寸"
+plain: "Open Gate 是指用上传感器的整个高度来录像，后期裁成横版或竖版都更自由。计划给 H.265 增加 3840×2560 和 4800×3200 两种尺寸。"
+plain_note: "风险较高，已经暂缓，还没有开始开发。"
+
 # module:  # 代码或 FEATURES.txt 中的模块标识符（没有可删掉这一行）
 category: "视频录制与编码"  # 功能域：视频录制与编码 | 照片与连拍 | 色彩与监看 | AI 识别与对焦 | 系统与界面 | 调试与诊断
 

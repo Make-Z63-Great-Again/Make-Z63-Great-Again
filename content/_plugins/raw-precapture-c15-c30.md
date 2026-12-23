@@ -1,5 +1,12 @@
 ---
 title: "C15 / C30 高速连拍 RAW 预拍摄（HE）"
+
+# 【给普通读者看的文字】plain_title 和 plain_short 显示在进度页，plain 和 plain_note 显示在功能页开头
+plain_title: "拍到按下快门之前的瞬间"
+plain_short: "半按快门就开始记录 RAW"
+plain: "高速连拍时半按快门，相机会先记住刚才的画面；完全按下以后，之前的那几张也会存成 RAW 照片。"
+plain_note: "选择 RAW + Basic 或 RAW + Normal 时，可能会变成 RAW + Fine，这个问题还没有修好。"
+
 # module:  # 代码或 FEATURES.txt 中的模块标识符（没有可删掉这一行）
 category: "照片与连拍"  # 功能域：视频录制与编码 | 照片与连拍 | 色彩与监看 | AI 识别与对焦 | 系统与界面 | 调试与诊断
 

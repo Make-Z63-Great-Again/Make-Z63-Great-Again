@@ -1,23 +1,26 @@
-document.querySelectorAll('[data-filter-scope]').forEach((panel) => {
-  const buttons = panel.querySelectorAll('[data-filter]');
-  const cards = panel.querySelectorAll('.card[data-status]');
+// 功能进度页：按进度筛选，空的分类自动收起。
+document.querySelectorAll('[data-filter-scope]').forEach((scope) => {
+  const buttons = scope.querySelectorAll('[data-filter]');
+  const topics = scope.querySelectorAll('[data-topic]');
+  const status = scope.querySelector('[data-filter-status]');
   let current = 'all';
 
-  function applyFilter(next) {
-    current = (next !== 'all' && next === current) ? 'all' : next;
-
-    buttons.forEach((btn) => {
-      const active = btn.dataset.filter === current;
-      btn.classList.toggle('is-active', active);
-      btn.setAttribute('aria-pressed', String(active));
+  function apply(next) {
+    current = next === current ? 'all' : next;
+    let shown = 0;
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === current)));
+    topics.forEach((topic) => {
+      let n = 0;
+      topic.querySelectorAll('[data-status]').forEach((item) => {
+        item.hidden = current !== 'all' && item.dataset.status !== current;
+        if (!item.hidden) { n += 1; shown += 1; }
+      });
+      topic.hidden = n === 0;
+      const count = topic.querySelector('[data-count]');
+      if (count) count.textContent = `${n} 项`;
     });
-
-    cards.forEach((card) => {
-      card.hidden = current !== 'all' && card.dataset.status !== current;
-    });
+    if (status) status.textContent = `显示 ${shown} 项功能`;
   }
 
-  buttons.forEach((btn) => {
-    btn.addEventListener('click', () => applyFilter(btn.dataset.filter));
-  });
+  buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.filter)));
 });

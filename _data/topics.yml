@@ -1,0 +1,17 @@
+# 把功能文件里的 category（功能域）归到普通读者看得懂的几类里。
+# 新增 category 时，把它加到对应的 categories 下面；没有列出的会归到“其他”。
+- id: video
+  label: "录像"
+  categories: ["视频录制与编码", "拍摄辅助与导出"]
+- id: photo
+  label: "拍照"
+  categories: ["照片与连拍", "拍摄辅助"]
+- id: color
+  label: "曝光和色彩"
+  categories: ["色彩与监看", "色彩与画质"]
+- id: focus
+  label: "对焦和识别"
+  categories: ["AI 识别与对焦", "AI 识别与辅助"]
+- id: system
+  label: "菜单和系统"
+  categories: ["系统与界面", "系统与诊断", "调试与诊断"]

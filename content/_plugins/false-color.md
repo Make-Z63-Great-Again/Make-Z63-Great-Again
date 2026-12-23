@@ -1,5 +1,12 @@
 ---
 title: "ARRI IRE 伪色监看"
+
+# 【给普通读者看的文字】plain_title 和 plain_short 显示在进度页，plain 和 plain_note 显示在功能页开头
+plain_title: "用颜色看曝光（伪色）"
+plain_short: "一眼看出太亮和太暗"
+plain: "把画面里不同的亮度换成不同的颜色，一眼看出哪里太亮、哪里太暗。"
+plain_note: "真机取景时的显示效果还没有试过。"
+
 module: false_color  # 代码或 FEATURES.txt 中的模块标识符（没有可删掉这一行）
 category: "色彩与监看"  # 功能域：视频录制与编码 | 照片与连拍 | 色彩与监看 | AI 识别与对焦 | 系统与界面 | 调试与诊断
 

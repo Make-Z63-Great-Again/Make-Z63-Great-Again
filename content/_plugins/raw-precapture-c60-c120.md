@@ -1,5 +1,12 @@
 ---
 title: "C60 / C120 超高速 RAW 预拍摄及 HE★"
+
+# 【给普通读者看的文字】plain_title 和 plain_short 显示在进度页，plain 和 plain_note 显示在功能页开头
+plain_title: "更高速连拍时也能预先拍摄"
+plain_short: "评估 C60、C120 能不能做到"
+plain: "评估在 C60、C120 超高速连拍时，能不能也把按下快门之前的画面存成 RAW 照片。"
+plain_note: "受传感器速度和相机内存限制，风险较高，已经暂缓，还没有开始开发。"
+
 # module:  # 代码或 FEATURES.txt 中的模块标识符（没有可删掉这一行）
 category: "照片与连拍"  # 功能域：视频录制与编码 | 照片与连拍 | 色彩与监看 | AI 识别与对焦 | 系统与界面 | 调试与诊断
 

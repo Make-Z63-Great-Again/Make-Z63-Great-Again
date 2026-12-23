@@ -1,5 +1,11 @@
 ---
 title: "Z8 社区 YCX81 完整主体模型适配"
+
+# 【给普通读者看的文字】plain_title 和 plain_short 显示在进度页，plain 和 plain_note 显示在功能页开头
+plain_title: "支持更多识别模型"
+plain_short: "计划支持更多鸟类和飞机"
+plain: "计划支持社区制作的更多鸟类和飞机识别模型。模型文件需要你自己准备。"
+
 # module:  # 代码或 FEATURES.txt 中的模块标识符（没有可删掉这一行）
 category: "AI 识别与辅助"  # 功能域：视频录制与编码 | 照片与连拍 | 色彩与监看 | AI 识别与对焦 | 系统与界面 | 调试与诊断
 

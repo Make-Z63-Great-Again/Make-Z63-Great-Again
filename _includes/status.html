@@ -1,0 +1,7 @@
+{%- comment -%} 进度标签：四格表示走到哪一步，文字来自 _data/status.yml {%- endcomment -%}
+{%- assign st = site.data.status | where: "id", include.status | first -%}
+{%- if st -%}
+<span class="status" data-level="{{ st.level }}"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i>{{ st.label | escape }}</span>
+{%- else -%}
+<span class="status" data-level="0"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i>{{ include.status | default: "未标注" | escape }}</span>
+{%- endif -%}

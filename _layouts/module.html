@@ -2,31 +2,66 @@
 layout: default
 nav_id: progress
 ---
-<article class="module-doc">
-  <p class="breadcrumb">
-    <a href="{{ '/progress/' | relative_url }}">← 返回主线开发进度</a>
-    / <span>{{ page.layer | escape }}</span>
-  </p>
-
-  <header class="module-header">
-    <h1>{{ page.title | escape }}</h1>
-    {% include status-badge.html status=page.status %}
-  </header>
-
-  {% if page.summary %}
-    <p class="module-summary">{{ page.summary | escape }}</p>
-  {% endif %}
-
-  <dl class="meta-grid">
-    <div><dt>归属仓库</dt><dd><code>{{ page.repo | escape }}</code></dd></div>
-    {% if page.module %}<div><dt>模块标识</dt><dd><code>{{ page.module | escape }}</code></dd></div>{% endif %}
-    {% if page.category %}<div><dt>功能域</dt><dd>{{ page.category | escape }}</dd></div>{% endif %}
-    {% if page.switch != nil %}<div><dt>默认开关</dt><dd><code>{{ page.switch | escape }}</code></dd></div>{% endif %}
-    {% if page.menu %}<div><dt>菜单入口</dt><dd>{{ page.menu | escape }}</dd></div>{% endif %}
-    {% if page.updated %}<div><dt>最近更新</dt><dd>{{ page.updated | escape }}</dd></div>{% endif %}
-  </dl>
-
+{%- assign st = site.data.status | where: "id", page.status | first -%}
+{%- assign m6ga = site.M6GA | where: "is_readme", true | first -%}
+<article class="wrap doc">
+{% if page.is_readme %}
+  {% if page.nav_id == 'guides' %}<p class="back"><a href="{{ '/guides/' | relative_url }}">← 全部教程</a></p>{% else %}<p class="back"><a href="{{ '/' | relative_url }}">← 首页</a></p>{% endif %}
+  <h1>{{ page.plain_title | default: page.title | escape }}</h1>
+  {% if page.plain %}<p class="lead">{{ page.plain | escape }}</p>{% endif %}
+  {% if page.version %}<p class="meta">当前版本 {{ page.version | escape }}{% if page.release_url %}<span><a href="{{ page.release_url }}">去下载页</a></span>{% endif %}</p>{% endif %}
   <section class="prose">
     {{ content }}
   </section>
+{% else %}
+  <p class="back"><a href="{{ '/progress/' | relative_url }}">← 全部功能</a></p>
+  <h1>{{ page.plain_title | default: page.title | escape }}</h1>
+  <p class="lead">{{ page.plain | default: page.summary | escape }}</p>
+
+  <div class="now">
+    <div>
+      {% include status.html status=page.status %}
+      {% if st %}<p>{{ st.plain }}</p>{% endif %}
+    </div>
+    {% if page.plain_note %}
+    <div>
+      <strong>还要知道</strong>
+      <p>{{ page.plain_note | escape }}</p>
+    </div>
+    {% endif %}
+    {% if page.layer == 'plugins' or page.layer == 'fenestra' %}{% unless m6ga.version %}
+    <div>
+      <strong>能下载吗</strong>
+      <p>它属于 M6GA 主线，主线还没有发布稳定版。</p>
+    </div>
+    {% endunless %}{% endif %}
+  </div>
+
+  {% assign sw = '' %}
+  {% case page.switch %}
+    {% when 'default-on' %}{% assign sw = '默认打开' %}
+    {% when 'default-off' %}{% assign sw = '默认关闭，需要自己打开' %}
+    {% when 'hidden' %}{% assign sw = '暂时不在菜单里显示' %}
+  {% endcase %}
+  <dl class="facts">
+    {% if page.menu %}<div><dt>{% if page.status == 'planned' %}打算放在哪里{% else %}在相机里的位置{% endif %}</dt><dd>{{ page.menu | escape }}</dd></div>{% endif %}
+    {% if sw != '' %}<div><dt>开关</dt><dd>{{ sw }}</dd></div>{% endif %}
+    {% if page.updated %}<div><dt>最近更新</dt><dd>{{ page.updated | escape }}</dd></div>{% endif %}
+  </dl>
+
+  <details class="tech"{% unless page.plain %} open{% endunless %}>
+    <summary>技术细节（给开发者看）</summary>
+    <dl class="facts">
+      <div><dt>模块名称</dt><dd>{{ page.title | escape }}</dd></div>
+      {% if page.repo %}<div><dt>归属仓库</dt><dd><code>{{ page.repo | escape }}</code></dd></div>{% endif %}
+      {% if page.module %}<div><dt>模块标识</dt><dd><code>{{ page.module | escape }}</code></dd></div>{% endif %}
+      {% if page.category %}<div><dt>功能域</dt><dd>{{ page.category | escape }}</dd></div>{% endif %}
+      {% if page.switch %}<div><dt>默认开关</dt><dd><code>{{ page.switch | escape }}</code></dd></div>{% endif %}
+      {% if page.status %}<div><dt>状态标识</dt><dd><code>{{ page.status | escape }}</code></dd></div>{% endif %}
+    </dl>
+    <section class="prose">
+      {{ content }}
+    </section>
+  </details>
+{% endif %}
 </article>

@@ -2,12 +2,11 @@
 layout: default
 nav_id: guides
 ---
-<article class="guide-doc">
-  <p class="breadcrumb">
-    <a href="{{ '/guides/' | relative_url }}">← 返回教程列表</a> / <span>Guides</span>
-  </p>
-  <h1>{{ page.title | escape }}</h1>
-  {% if page.updated %}<p class="meta-line">更新于 {{ page.updated | escape }}</p>{% endif %}
+<article class="wrap doc">
+  <p class="back"><a href="{{ '/guides/' | relative_url }}">← 全部教程</a></p>
+  <h1>{{ page.plain_title | default: page.title | escape }}</h1>
+  {% if page.plain %}<p class="lead">{{ page.plain | escape }}</p>{% endif %}
+  <p class="meta">{% if page.audience %}适合：{{ page.audience | escape }}{% endif %}{% if page.updated %}<span>更新于 {{ page.updated | escape }}</span>{% endif %}</p>
   <section class="prose">
     {{ content }}
   </section>

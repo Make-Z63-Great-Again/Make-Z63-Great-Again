@@ -1,0 +1,21 @@
+# 四种进度的大白话说法。id 与各功能文件里的 status 对应，label 和 short 显示在进度页，plain 显示在功能页。
+- id: hardware_verified
+  level: 4
+  label: "真机确认"
+  short: "真机上试过，能用"
+  plain: "在 Z6III 真机上试过，能用。"
+- id: emulator_verified
+  level: 3
+  label: "模拟测试通过"
+  short: "只在电脑上模拟过"
+  plain: "在电脑模拟的相机里能启动、能看到菜单，还没有在真机上试过。"
+- id: in_development
+  level: 2
+  label: "正在开发"
+  short: "还没有做完"
+  plain: "代码已经写了一些，还没有做完，也没有验收。"
+- id: planned
+  level: 1
+  label: "还在计划"
+  short: "还没有写代码"
+  plain: "只做过评估，或者已经暂缓，还没有写代码。"

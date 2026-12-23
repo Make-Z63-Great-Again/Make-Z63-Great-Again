@@ -1,5 +1,9 @@
 ---
 title: "Any Z Cam 插件安装教程"
+plain_title: "给 Nikon ZR 和 Z9 安装 Fenestra"
+plain: "只适用于 Nikon ZR（固件 C1.10）和 Z9（固件 C5.32）。Z6III 用户请不要照着做。"
+audience: "ZR / Z9 用户"
+order: 3
 updated: 2026-12-20
 ---
 

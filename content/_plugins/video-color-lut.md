@@ -1,5 +1,11 @@
 ---
 title: "Log3G10 曲线与色彩状态"
+
+# 【给普通读者看的文字】plain_title 和 plain_short 显示在进度页，plain 和 plain_note 显示在功能页开头
+plain_title: "Log3G10 录像曲线"
+plain_short: "给后期调色留足余地"
+plain: "加入 Log3G10，一种画面发灰、但为后期调色留足余地的录像方式。重新开机后设置还在。"
+
 module: video_color_lut  # 代码或 FEATURES.txt 中的模块标识符（没有可删掉这一行）
 category: "色彩与监看"  # 功能域：视频录制与编码 | 照片与连拍 | 色彩与监看 | AI 识别与对焦 | 系统与界面 | 调试与诊断
 

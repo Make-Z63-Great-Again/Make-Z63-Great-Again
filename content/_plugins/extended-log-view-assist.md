@@ -1,5 +1,12 @@
 ---
 title: "扩展 Log 曲线与 View Assist 监看辅助"
+
+# 【给普通读者看的文字】plain_title 和 plain_short 显示在进度页，plain 和 plain_note 显示在功能页开头
+plain_title: "更多 Log 曲线和监看还原"
+plain_short: "加入 S-Log3 和 Log3G10"
+plain: "Log 是一种画面发灰、但为后期调色留足余地的录像方式。这里加入 S-Log3 和 Log3G10，并让屏幕和取景器显示还原后的颜色，方便现场判断。"
+plain_note: "真机上录出的样片还没有验过。"
+
 # module:  # 代码或 FEATURES.txt 中的模块标识符（没有可删掉这一行）
 category: "色彩与监看"  # 功能域：视频录制与编码 | 照片与连拍 | 色彩与监看 | AI 识别与对焦 | 系统与界面 | 调试与诊断
 

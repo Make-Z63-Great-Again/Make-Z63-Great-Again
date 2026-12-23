@@ -4,20 +4,32 @@ title: 教程
 nav_id: guides
 permalink: /guides/
 ---
-<section class="hero">
-  <h1>教程</h1>
-  <p>安装指引、安全边界、参考仓库与开关清单（共 {{ site.guides.size }} 篇）。</p>
-</section>
+{% assign loader = site.loader | where: "is_readme", true | first %}
+{% assign z63rt  = site.Z63RT  | where: "is_readme", true | first %}
+{% assign ordered   = site.guides | where_exp: "g", "g.order" | sort: "order" %}
+{% assign unordered = site.guides | where_exp: "g", "g.order == nil" %}
+{% assign guides = ordered | concat: unordered %}
 
-{% if site.guides.size == 0 %}
-  <p class="empty-hint">暂无教程，将 Markdown 放入 <code>content/_guides/</code> 即可自动显示。</p>
-{% else %}
+<div class="wrap page-head">
+  <h1>教程</h1>
+  <p class="lead">第一次来，先看<a href="{{ '/#start' | relative_url }}">首页的开始步骤</a>。这里是更详细的说明。</p>
+</div>
+
+<div class="wrap">
   <ul class="guide-list">
-    {% for g in site.guides %}
-      <li>
-        <a href="{{ g.url | relative_url }}">{{ g.title | escape }}</a>
-        {% if g.updated %}<span>{{ g.updated | escape }}</span>{% endif %}
-      </li>
+    {% if z63rt %}
+    <li><a href="{{ z63rt.url | relative_url }}">
+      <strong>{{ z63rt.plain_title | default: z63rt.title | escape }}</strong>
+      <span class="feature-text">怎样把 Z63RT 放进存储卡，五个功能分别在哪里打开。</span>
+      <span class="who">Z6III 用户</span>
+    </a></li>
+    {% endif %}
+    {% for g in guides %}
+    <li><a href="{{ g.url | relative_url }}">
+      <strong>{{ g.plain_title | default: g.title | escape }}</strong>
+      {% if g.plain %}<span class="feature-text">{{ g.plain | escape }}</span>{% endif %}
+      {% if g.audience %}<span class="who">{{ g.audience | escape }}</span>{% endif %}
+    </a></li>
     {% endfor %}
   </ul>
-{% endif %}
+</div>

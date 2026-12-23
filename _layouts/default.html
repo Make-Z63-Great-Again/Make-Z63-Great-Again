@@ -3,26 +3,45 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.title | escape }}</title>
+  <meta name="color-scheme" content="light dark" />
+  {%- assign page_title = page.plain_title | default: page.title %}
+  <title>{% if page_title %}{{ page_title | escape }} · {% endif %}{{ site.title | escape }}</title>
+  <meta name="description" content="{{ page.plain | default: page.summary | default: site.description | escape }}" />
+  <link rel="icon" href="{{ '/assets/icon.svg' | relative_url }}" type="image/svg+xml" />
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}" />
 </head>
 <body>
+  <a class="skip" href="#main">跳到正文</a>
+  {% assign nav_id = page.nav_id | default: layout.nav_id %}
   <header class="site-header">
-    <a class="brand" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
-    {% assign nav_id = page.nav_id | default: layout.nav_id %}
+    <a class="brand" href="{{ '/' | relative_url }}">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path class="mark-card" d="M5 2h10l5 5v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><circle class="mark-dot" cx="11.5" cy="13.5" r="4"/></svg>
+      <span>M6GA</span>
+      <span class="brand-full">{{ site.title | escape }}</span>
+    </a>
     <nav class="site-nav" aria-label="主导航">
-      <a href="{{ '/' | relative_url }}" class="{% if nav_id == 'stable' %}is-active{% endif %}">当前稳定版本</a>
-      <a href="{{ '/progress/' | relative_url }}" class="{% if nav_id == 'progress' %}is-active{% endif %}">主线开发进度</a>
-      <a href="{{ '/guides/' | relative_url }}" class="{% if nav_id == 'guides' %}is-active{% endif %}">教程</a>
+      <a href="{{ '/' | relative_url }}"{% if nav_id == 'stable' %} aria-current="page"{% endif %} data-nav="stable">首页</a>
+      <a href="{{ '/progress/' | relative_url }}"{% if nav_id == 'progress' %} aria-current="page"{% endif %} data-nav="progress">功能进度</a>
+      <a href="{{ '/guides/' | relative_url }}"{% if nav_id == 'guides' %} aria-current="page"{% endif %} data-nav="guides">教程</a>
     </nav>
   </header>
 
-  <main class="container {% if page.wide %}container--wide{% endif %}">
+  <main id="main">
     {{ content }}
   </main>
 
   <footer class="site-footer">
-    <span>Nikon Z6III · C2.01 · Fenestra</span>
+    <div class="wrap">
+      <p>M6GA 是社区项目，不是尼康官方产品。</p>
+      <div class="repos">
+        <a href="https://github.com/Make-Z63-Great-Again">GitHub 上的全部仓库</a>
+        <ul>
+          <li><a href="https://github.com/Make-Z63-Great-Again/M6GA-Loader">M6GA-Loader</a></li>
+          <li><a href="https://github.com/Make-Z63-Great-Again/M6GA-Fenestra">M6GA-Fenestra</a></li>
+          <li><a href="https://github.com/Make-Z63-Great-Again/M6GA-Plugins">M6GA-Plugins</a></li>
+        </ul>
+      </div>
+    </div>
   </footer>
 </body>
 </html>
