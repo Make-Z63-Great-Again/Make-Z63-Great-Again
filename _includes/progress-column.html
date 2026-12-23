@@ -2,7 +2,11 @@
 {% assign sim_items   = include.items | where: "status", "emulator_verified" | sort: "title" %}
 {% assign dev_items   = include.items | where: "status", "in_development"    | sort: "title" %}
 {% assign plan_items  = include.items | where: "status", "planned"           | sort: "title" %}
-{% assign other_items = include.items | where_exp: "x", "x.status != 'hardware_verified' and x.status != 'emulator_verified' and x.status != 'in_development' and x.status != 'planned'" %}
+{% assign other_items = include.items
+  | where_exp: "x", "x.status != 'hardware_verified'"
+  | where_exp: "x", "x.status != 'emulator_verified'"
+  | where_exp: "x", "x.status != 'in_development'"
+  | where_exp: "x", "x.status != 'planned'" %}
 {% assign sorted_items = hw_items | concat: sim_items | concat: dev_items | concat: plan_items | concat: other_items %}
 
 <section class="layer-panel layer-panel--{{ include.tone }}" {% if include.show_stats %}data-filter-scope{% endif %}>
