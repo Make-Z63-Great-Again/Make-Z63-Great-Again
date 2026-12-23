@@ -1,8 +1,8 @@
 title: "Make Z63 Great Again"
 description: ""
 
-baseurl: "/Make-Z63-Great-Again"
-url: "https://make-z63-great-again.github.io"
+baseurl: ""
+url: "https://m6ga.rany.ing"
 
 # 把所有内容集合统一收进 content/，既分离内容与结构，又避开根目录 _plugins 冲突
 collections_dir: content
