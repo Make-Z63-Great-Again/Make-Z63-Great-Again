@@ -1,4 +1,5 @@
 ---
+is_readme: true
 title: Fenestra 底座说明
 ---
 

@@ -1,4 +1,5 @@
 ---
+is_readme: true
 title: Plugins 插件说明
 ---
 

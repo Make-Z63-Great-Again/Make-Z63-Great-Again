@@ -5,13 +5,13 @@ nav_id: progress
 permalink: /progress/
 wide: true
 ---
-{% assign loader_readme   = site.loader   | where: "name", "README.md" | first %}
-{% assign fenestra_readme = site.fenestra | where: "name", "README.md" | first %}
-{% assign plugin_readme   = site.plugins  | where: "name", "README.md" | first %}
+{% assign loader_readme   = site.loader   | where: "is_readme", true | first %}
+{% assign fenestra_readme = site.fenestra | where: "is_readme", true | first %}
+{% assign plugin_readme   = site.plugins  | where: "is_readme", true | first %}
 
-{% assign loader_items   = site.loader   | where_exp: "item", "item.name != 'README.md'" %}
-{% assign fenestra_items = site.fenestra | where_exp: "item", "item.name != 'README.md'" %}
-{% assign plugin_items   = site.plugins  | where_exp: "item", "item.name != 'README.md'" %}
+{% assign loader_items   = site.loader   | where_exp: "item", "item.is_readme != true" %}
+{% assign fenestra_items = site.fenestra | where_exp: "item", "item.is_readme != true" %}
+{% assign plugin_items   = site.plugins  | where_exp: "item", "item.is_readme != true" %}
 
 <section class="hero">
   <h1>主线开发进度</h1>

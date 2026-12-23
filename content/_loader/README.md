@@ -1,4 +1,5 @@
 ---
+is_readme: true
 title: Loader 当前稳定版本
 ---
 

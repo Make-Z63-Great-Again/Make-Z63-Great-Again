@@ -4,9 +4,9 @@ title: 当前稳定版本
 nav_id: stable
 wide: true
 ---
-{% assign loader_readme = site.loader | where: "name", "README.md" | first %}
-{% assign z63rt_readme  = site.Z63RT  | where: "name", "README.md" | first %}
-{% assign m6ga_readme   = site.M6GA   | where: "name", "README.md" | first %}
+{% assign loader_readme = site.loader | where: "is_readme", true | first %}
+{% assign z63rt_readme  = site.Z63RT  | where: "is_readme", true | first %}
+{% assign m6ga_readme   = site.M6GA   | where: "is_readme", true | first %}
 
 <section class="hero">
   <h1>当前稳定版本</h1>

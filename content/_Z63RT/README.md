@@ -1,4 +1,5 @@
 ---
+is_readme: true
 title: Z63RT 当前稳定版本
 ---
 

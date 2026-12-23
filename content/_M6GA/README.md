@@ -1,4 +1,5 @@
 ---
+is_readme: true
 title: M6GA 当前稳定版本
 ---
 
