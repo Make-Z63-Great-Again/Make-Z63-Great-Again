@@ -1,0 +1,32 @@
+---
+layout: default
+nav_id: progress
+---
+<article class="module-doc">
+  <p class="breadcrumb">
+    <a href="{{ '/progress/' | relative_url }}">← 返回主线开发进度</a>
+    / <span>{{ page.layer | escape }}</span>
+  </p>
+
+  <header class="module-header">
+    <h1>{{ page.title | escape }}</h1>
+    {% include status-badge.html status=page.status %}
+  </header>
+
+  {% if page.summary %}
+    <p class="module-summary">{{ page.summary | escape }}</p>
+  {% endif %}
+
+  <dl class="meta-grid">
+    <div><dt>归属仓库</dt><dd><code>{{ page.repo | escape }}</code></dd></div>
+    {% if page.module %}<div><dt>模块标识</dt><dd><code>{{ page.module | escape }}</code></dd></div>{% endif %}
+    {% if page.category %}<div><dt>功能域</dt><dd>{{ page.category | escape }}</dd></div>{% endif %}
+    {% if page.switch != nil %}<div><dt>默认开关</dt><dd><code>{{ page.switch | escape }}</code></dd></div>{% endif %}
+    {% if page.menu %}<div><dt>菜单入口</dt><dd>{{ page.menu | escape }}</dd></div>{% endif %}
+    {% if page.updated %}<div><dt>最近更新</dt><dd>{{ page.updated | escape }}</dd></div>{% endif %}
+  </dl>
+
+  <section class="prose">
+    {{ content }}
+  </section>
+</article>

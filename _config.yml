@@ -1,0 +1,81 @@
+title: "Make Z63 Great Again"
+description: ""
+
+baseurl: "/Make-Z63-Great-Again"
+url: "https://make-z63-great-again.github.io"
+
+# 把所有内容集合统一收进 content/，既分离内容与结构，又避开根目录 _plugins 冲突
+collections_dir: content
+
+collections:
+  loader:
+    output: true
+    permalink: /loader/:name/
+  fenestra:
+    output: true
+    permalink: /fenestra/:name/
+  plugins:
+    output: true
+    permalink: /plugins/:name/
+  Z63RT:
+    output: true
+    permalink: /z63rt/:name/
+  M6GA:
+    output: true
+    permalink: /m6ga/:name/
+  guides:
+    output: true
+    permalink: /guides/:name/
+
+# 按集合自动注入默认布局与归属信息，开发者写 .md 时不用重复填
+defaults:
+  - scope:
+      path: ""
+      type: "loader"
+    values:
+      layout: "module"
+      layer: "loader"
+      repo: "M6GA-Loader"
+  - scope:
+      path: ""
+      type: "fenestra"
+    values:
+      layout: "module"
+      layer: "fenestra"
+      repo: "M6GA-Fenestra"
+  - scope:
+      path: ""
+      type: "plugins"
+    values:
+      layout: "module"
+      layer: "plugins"
+      repo: "M6GA-Plugins"
+  - scope:
+      path: ""
+      type: "Z63RT"
+    values:
+      layout: "module"
+      layer: "Z63RT"
+      repo: "Z63RT"
+  - scope:
+      path: ""
+      type: "M6GA"
+    values:
+      layout: "module"
+      layer: "M6GA"
+      repo: "M6GA"
+  - scope:
+      path: ""
+      type: "guides"
+    values:
+      layout: "guide"
+
+exclude:
+  - AGENTS.md
+  - CLAUDE.md
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor/
+  - _templates/
+  - .DS_Store

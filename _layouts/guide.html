@@ -1,0 +1,14 @@
+---
+layout: default
+nav_id: guides
+---
+<article class="guide-doc">
+  <p class="breadcrumb">
+    <a href="{{ '/guides/' | relative_url }}">← 返回教程列表</a> / <span>Guides</span>
+  </p>
+  <h1>{{ page.title | escape }}</h1>
+  {% if page.updated %}<p class="meta-line">更新于 {{ page.updated | escape }}</p>{% endif %}
+  <section class="prose">
+    {{ content }}
+  </section>
+</article>

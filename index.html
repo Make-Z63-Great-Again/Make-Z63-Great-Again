@@ -1,0 +1,69 @@
+---
+layout: default
+title: 当前稳定版本
+nav_id: stable
+wide: true
+---
+{% assign loader_readme = site.loader | where: "name", "README.md" | first %}
+{% assign z63rt_readme  = site.Z63RT  | where: "name", "README.md" | first %}
+{% assign m6ga_readme   = site.M6GA   | where: "name", "README.md" | first %}
+
+<section class="hero">
+  <h1>当前稳定版本</h1>
+  <p>{{ site.description | escape }}</p>
+</section>
+
+<section class="stable-columns">
+  <article class="layer-panel layer-panel--loader">
+    <div class="panel-head">
+      <div class="panel-title-wrap">
+        <span class="layer-step">01</span>
+        <h2>Loader（M6GA-Loader）</h2>
+      </div>
+      <span class="section-meta"><code>content/_loader/README.md</code></span>
+    </div>
+    {% if loader_readme %}
+      <div class="prose">
+        {{ loader_readme.content }}
+      </div>
+    {% else %}
+      <p class="empty-hint">尚未找到 <code>content/_loader/README.md</code>。</p>
+    {% endif %}
+  </article>
+
+  <div class="progress-col-stack">
+    <article class="layer-panel layer-panel--fenestra">
+      <div class="panel-head">
+        <div class="panel-title-wrap">
+          <span class="layer-step">02</span>
+          <h2>Z63RT</h2>
+        </div>
+        <span class="section-meta"><code>content/_Z63RT/README.md</code></span>
+      </div>
+      {% if z63rt_readme %}
+        <div class="prose">
+          {{ z63rt_readme.content }}
+        </div>
+      {% else %}
+        <p class="empty-hint">尚未找到 <code>content/_Z63RT/README.md</code>。</p>
+      {% endif %}
+    </article>
+
+    <article class="layer-panel layer-panel--plugins">
+      <div class="panel-head">
+        <div class="panel-title-wrap">
+          <span class="layer-step">03</span>
+          <h2>M6GA</h2>
+        </div>
+        <span class="section-meta"><code>content/_M6GA/README.md</code></span>
+      </div>
+      {% if m6ga_readme %}
+        <div class="prose">
+          {{ m6ga_readme.content }}
+        </div>
+      {% else %}
+        <p class="empty-hint">尚未找到 <code>content/_M6GA/README.md</code>。</p>
+      {% endif %}
+    </article>
+  </div>
+</section>
