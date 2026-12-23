@@ -6,13 +6,13 @@ nav_id: guides
 # 首页和教程页会读取下面几行，发新版时请一起改
 plain_title: "Z63RT 安装和使用"
 plain: "Z63RT 是现在就能下载的功能包，里面有五个小功能。把文件复制到存储卡上，开机就会加载。"
-version: "v0.1.4"
-release_url: "https://github.com/Make-Z63-Great-Again/z63-runtime/releases/tag/v0.1.4"
+version: "v0.1.5"
+release_url: "https://github.com/Make-Z63-Great-Again/z63-runtime/releases/tag/v0.1.5"
 features:
   - name: "换快门声"
     plain: "放进自己的声音文件，最多 13 个。"
     use: "把 WAV 文件放进存储卡的 NikonRuntime/DATA/shutter_sound 文件夹，重新开机后在“设定菜单 → 照相机声音 → 类型”里选。"
-    more: "声音文件最多 13 个，每个不超过 1.36 秒、256 KiB，超出的部分会被截断。推荐 48 kHz、16 位、单声道，文件名用英文字母和数字。"
+    more: "声音文件最多 13 个，每个不超过 1.36 秒、256 KiB，超出的部分会被截断。推荐 48 kHz、16 位、单声道，文件名用英文字母和数字。全快门速度及 B 门均在快门按下时完整播放一次。"
   - name: "更多网格线"
     plain: "拍照时也能用录像才有的网格，例如 2.35:1 电影画幅。"
     use: "在“自定义设定菜单”里选：拍照用 d17 网格类型，录像用 g16 网格类型。"
@@ -29,11 +29,17 @@ features:
 
 ## 安装教程
 
-1. 从 [Release](https://github.com/Make-Z63-Great-Again/z63-runtime/releases/tag/v0.1.4) 下载附件并解压。
-2. 将 `card_file/` 内的 `FENESTRA/` 和 `NikonRuntime/` 两个文件夹复制到 SD 或 CFB（CFexpress Type B）卡的根目录。
+1. 从 [Release](https://github.com/Make-Z63-Great-Again/z63-runtime/releases/tag/v0.1.5) 下载附件并解压。
+2. 将 `card_file/` 内的 `FENESTRA/` 和 `NikonRuntime/` 两个文件夹复制到 SD 或 CFB（CFexpress Type B）卡的根目录。从 v0.1.4 升级的用户需同时替换 `FENESTRA/BOOT.BIN` 与 `NikonRuntime/ports/Z6III-C201.PORT`。
 3. 打开相机，在 `我的菜单` 最下方出现 `Z63RT` 选项，说明加载成功。
 
 相机里需要先写好 Loader。以后切换到社区主线时，更换卡上的 BOOT、运行时及配套插件即可。
+
+## v0.1.5 更新要点
+
+- **冷启动加速**：去除 `BOOT.BIN` 与 `Z6III-C201.PORT` 的固定盲等，改用 20 ms 轮询就绪检测。
+- **未断电热恢复支持**：关机时自动还原菜单、字库与音频描述符及指令补丁；配合 [M6GA-Loader v0.1.4（预发布版）](https://github.com/Make-Z63-Great-Again/M6GA-Loader/releases/tag/v0.1.4)，支持关机后立刻开机重新加载。
+- **长快门自定义快门声修复**：修复慢快门（≥ 1/50s 及 B 门）下后帘双响与提前截断自定义 WAV 的问题；全快门速度均只在快门按下时完整播放一次，切回原厂音色或关机时自动还原。
 
 ## 五个功能怎么用
 
