@@ -22,6 +22,7 @@ __pycache__/
 *.ttc
 *.otf
 *.zip
+!assets/packages/**/*.zip
 *.key
 *.pem
 .env

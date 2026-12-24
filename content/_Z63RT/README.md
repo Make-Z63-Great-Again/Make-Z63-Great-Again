@@ -8,6 +8,10 @@ plain_title: "Z63RT 安装和使用"
 plain: "Z63RT 是现在就能下载的功能包，里面有五个小功能。把文件复制到存储卡上，开机就会加载。"
 version: "v0.1.5"
 release_url: "https://github.com/Make-Z63-Great-Again/z63-runtime/releases/tag/v0.1.5"
+card_zip: "/assets/packages/z63rt/Z63RT-C2.01-card_file.zip"
+card_zip_sha256: "f09cb5d275a889fcea7e0eaf087723484762e46c0511be803e93cdb5a9d338dc"
+boot_bin_sha256: "6432029ebcdd63761460839ccf9eb89870b6c39f82aa16e7660af0fbae11ba21"
+port_sha256: "a3774d19354532e56f2a31473c812e4e8214754619b78ec2e0adf95d4ee95deb"
 features:
   - name: "换快门声"
     plain: "放进自己的声音文件，最多 13 个。"
@@ -38,7 +42,7 @@ features:
 ## v0.1.5 更新要点
 
 - **冷启动加速**：去除 `BOOT.BIN` 与 `Z6III-C201.PORT` 的固定盲等，改用 20 ms 轮询就绪检测。
-- **未断电热恢复支持**：关机时自动还原菜单、字库与音频描述符及指令补丁；配合 [M6GA-Loader v0.1.4（预发布版）](https://github.com/Make-Z63-Great-Again/M6GA-Loader/releases/tag/v0.1.4)，支持关机后立刻开机重新加载。
+- **未断电热恢复支持**：关机时自动还原菜单、字库与音频描述符及指令补丁；配合 [M6GA-Loader v0.1.4](https://github.com/Make-Z63-Great-Again/M6GA-Loader/releases/tag/v0.1.4)，支持关机后立刻开机重新加载。
 - **长快门自定义快门声修复**：修复慢快门（≥ 1/50s 及 B 门）下后帘双响与提前截断自定义 WAV 的问题；全快门速度均只在快门按下时完整播放一次，切回原厂音色或关机时自动还原。
 
 ## 五个功能怎么用

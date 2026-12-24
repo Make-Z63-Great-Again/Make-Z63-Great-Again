@@ -6,7 +6,7 @@ nav_id: progress
 {%- assign m6ga = site.M6GA | where: "is_readme", true | first -%}
 <article class="wrap doc">
 {% if page.is_readme %}
-  {% if page.nav_id == 'guides' %}<p class="back"><a href="{{ '/guides/' | relative_url }}">← 全部教程</a></p>{% else %}<p class="back"><a href="{{ '/' | relative_url }}">← 首页</a></p>{% endif %}
+  {% if page.nav_id == 'guides' %}<p class="back"><a href="{{ '/guides/' | relative_url }}">← 教程与文档</a></p>{% else %}<p class="back"><a href="{{ '/' | relative_url }}">← 首页</a></p>{% endif %}
   <h1>{{ page.plain_title | default: page.title | escape }}</h1>
   {% if page.plain %}<p class="lead">{{ page.plain | escape }}</p>{% endif %}
   {% if page.version %}<p class="meta">当前版本 {{ page.version | escape }}{% if page.release_url %}<span><a href="{{ page.release_url }}">去下载页</a></span>{% endif %}</p>{% endif %}

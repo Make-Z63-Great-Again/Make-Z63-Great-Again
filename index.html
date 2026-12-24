@@ -8,8 +8,7 @@ nav_id: stable
 <section class="wrap hero">
   <h1>给尼康 Z6III 加上原厂没有的功能</h1>
   <p class="lead">把功能文件放进存储卡，开机后就能多出一些拍照和录像的选项。</p>
-  <p class="actions"><a class="btn" href="#start">怎样开始</a><a class="btn btn-quiet" href="{{ '/progress/' | relative_url }}">看全部功能</a>{% if site.contact_qq_group and site.contact_qq_group_url %}<a class="btn btn-quiet" href="{{ site.contact_qq_group_url | escape }}" target="_blank" rel="noopener" title="QQ 群 {{ site.contact_qq_group }}">加群交流</a>{% endif %}</p>
-  <p class="fine">只适用于固件为 C2.01 的 Z6III。</p>
+  <p class="actions"><a class="btn" href="#start">怎样开始</a><a class="btn btn-quiet" href="{{ '/progress/' | relative_url }}">查看主线进度</a>{% if site.contact_qq_group and site.contact_qq_group_url %}<a class="btn btn-quiet" href="{{ site.contact_qq_group_url | escape }}" target="_blank" rel="noopener" title="QQ 群 {{ site.contact_qq_group }}">加群交流</a>{% endif %}</p>
 </section>
 
 <section class="wrap block how-block" id="how">
@@ -35,13 +34,15 @@ nav_id: stable
 
 <section class="wrap block start" id="start">
   <div>
-    <h2>怎样开始</h2>
+    <div class="start-head">
+      <h2>怎样开始</h2>
+      <a class="btn" href="{{ '/installer/' | relative_url }}">进入在线安装器 →</a>
+    </div>
     <ol class="steps">
-      <li><strong>确认相机</strong><span>机型是 Z6III，固件版本是 C2.01。其他机型或固件请不要安装。</span></li>
-      {% if loader %}<li><strong>写入启动器 Loader {{ loader.version | escape }}</strong><span>只需要做一次，按{% if loader.release_url %}<a href="{{ loader.release_url }}">发布说明</a>{% else %}发布说明{% endif %}操作。</span>
+      <li><strong>确认相机</strong><span>机型是尼康 Z6III。其他机型请不要安装。</span></li>
+      {% if loader %}<li><strong>写入启动器 Loader {{ loader.version | escape }}</strong><span>只需要做一次，在在线安装器中选择原厂升级或 ZFlashKit 方式完成。</span>
         <p class="warn">我们的插件会改动相机的固件。写入启动器这一步会修改相机自带的系统，这不是尼康官方提供的做法，请自己权衡。</p></li>{% endif %}
-      {% if z63rt %}<li><strong>下载 Z63RT，放进存储卡</strong><span>{% if z63rt.release_url %}从<a href="{{ z63rt.release_url }}">下载页</a>下载并解压，{% else %}解压后，{% endif %}把 card_file 里的 FENESTRA 和 NikonRuntime 两个文件夹，复制到 SD 卡或 CFexpress B 型卡的最外层。</span></li>
-      <li><strong>开机检查</strong><span>“我的菜单”最下方出现 Z63RT，就说明成功了。</span></li>{% endif %}
+      {% if z63rt %}<li><strong>写入功能包并开机检查</strong><span>将存储卡通过读卡器连接电脑，在在线安装器中写入 Z63RT 及所需插件；插回相机开机，“我的菜单”最下方出现 Z63RT 即成功。</span></li>{% endif %}
     </ol>
   </div>
 

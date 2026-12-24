@@ -6,6 +6,7 @@
 
 | 想改什么 | 改哪个文件 |
 |---|---|
+| 关于页面的标题和正文 | 根目录的 `ABOUT.md` |
 | 一项功能的介绍、进度、测试记录 | `content/_plugins/`、`content/_fenestra/`、`content/_loader/` 里对应的 `.md` |
 | 新增一项功能或教程 | 复制 `_templates/module.md` 或 `_templates/guide.md` 到对应文件夹，再填写 |
 | Loader、Z63RT 的版本号和下载地址 | `content/_loader/README.md`、`content/_Z63RT/README.md` 开头的 `version` 和 `release_url` |

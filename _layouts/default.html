@@ -17,12 +17,15 @@
     <a class="brand" href="{{ '/' | relative_url }}">
       <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path class="mark-card" d="M5 2h10l5 5v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><circle class="mark-dot" cx="11.5" cy="13.5" r="4"/></svg>
       <span>M6GA</span>
-      <span class="brand-full">{{ site.title | escape }}</span>
+      {% unless page.nav_id == 'installer' %}<span class="brand-full">{{ site.title | escape }}</span>{% endunless %}
     </a>
+    {% if page.nav_id == 'installer' %}<h1 class="installer-heading">{{ page.title | escape }}</h1>{% endif %}
     <nav class="site-nav" aria-label="主导航">
       <a href="{{ '/' | relative_url }}"{% if nav_id == 'stable' %} aria-current="page"{% endif %} data-nav="stable">首页</a>
       <a href="{{ '/progress/' | relative_url }}"{% if nav_id == 'progress' %} aria-current="page"{% endif %} data-nav="progress">功能进度</a>
-      <a href="{{ '/guides/' | relative_url }}"{% if nav_id == 'guides' %} aria-current="page"{% endif %} data-nav="guides">教程</a>
+      <a href="{{ '/installer/' | relative_url }}"{% if nav_id == 'installer' %} aria-current="page"{% endif %} data-nav="installer">安装器</a>
+      <a href="{{ '/guides/' | relative_url }}"{% if nav_id == 'guides' %} aria-current="page"{% endif %} data-nav="guides">教程与文档</a>
+      <a href="{{ '/about/' | relative_url }}"{% if nav_id == 'about' %} aria-current="page"{% endif %} data-nav="about">关于</a>
     </nav>
   </header>
 
