@@ -319,6 +319,10 @@ if (manager) {
       bootNeedsWrite = false;
       setTag(bootBadge, '已是最新', 'is-on');
       if (bootDetail) bootDetail.textContent = targetVersion;
+    } else if (cardInfo.boot.fenestraVersion || (!cardInfo.boot.z63rtVersion && !cardInfo.boot.mentionsRuntime)) {
+      const cur = cardInfo.boot.fenestraVersion || '开发版';
+      setTag(bootBadge, '需替换', 'is-diff');
+      if (bootDetail) bootDetail.textContent = `Fenestra ${cur} → Z63RT ${targetVersion}`;
     } else {
       const cur = cardInfo.boot.z63rtVersion || cardInfo.boot.fenestraVersion || '开发版';
       setTag(bootBadge, '可更新', 'is-diff');
@@ -401,6 +405,10 @@ if (manager) {
       bootNeedsWrite = false;
       setTag(bootBadge, '已是最新', 'is-on');
       if (bootDetail) bootDetail.textContent = targetFenestraVersion;
+    } else if (cardInfo.boot.z63rtVersion || cardInfo.boot.mentionsRuntime) {
+      const cur = cardInfo.boot.z63rtVersion || '开发版';
+      setTag(bootBadge, '需替换', 'is-diff');
+      if (bootDetail) bootDetail.textContent = `Z63RT ${cur} → Fenestra ${targetFenestraVersion}`;
     } else {
       const cur = cardInfo.boot.fenestraVersion || cardInfo.boot.z63rtVersion || '开发版';
       setTag(bootBadge, '可更新', 'is-diff');

@@ -295,10 +295,10 @@ permalink: /installer/
 
         <template data-tab-template="pack-fenestra">
           {% if m6ga.beta_version and m6ga.beta_card_zip %}
-          <p class="installer-note"><strong>公测版（{{ m6ga.beta_version | escape }}）。</strong>兼容 <code>M6GA-Loader v0.1.4</code>，与 Z63RT 共用 <code>FENESTRA/BOOT.BIN</code>；若卡上已装 Z63RT，写入时会自动提示清理 <code>NikonRuntime</code>。4 个 <code>.wlm</code> 插件默认关闭，开机后请到相机 <code>设定菜单 → 扩展功能</code> 中启用。安全格式化功能尚未在真机实测，格式化存储卡前请先备份数据。</p>
+          <p class="installer-note"><strong>公测版（{{ m6ga.beta_version | escape }}）。</strong>兼容 <code>M6GA-Loader v0.1.4</code>，与 Z63RT 同用 <code>FENESTRA/BOOT.BIN</code> 入口路径，但两套框架的 <code>BOOT.BIN</code> 并不通用；若卡上已装 Z63RT，写入时会自动提示清理 <code>NikonRuntime</code> 并替换为 Fenestra 的 <code>BOOT.BIN</code>。4 个 <code>.wlm</code> 插件默认关闭，开机后请到相机 <code>设定菜单 → 扩展功能</code> 中启用。安全格式化功能尚未在真机实测，格式化存储卡前请先备份数据。</p>
           <div class="installer-section">
             <h4>1. 安装 Boot 和 Port</h4>
-            <p class="installer-section-desc">写入共享核心 <code>BOOT.BIN</code>、<code>P_236BBD.BIN</code>，并确保 <code>PLUGINS/</code> 与 <code>SHUTTER_SOUND/</code> 目录存在，不会覆盖已有的插件或自定义快门声。</p>
+            <p class="installer-section-desc">写入 Fenestra 的 <code>BOOT.BIN</code>、<code>P_236BBD.BIN</code>，并确保 <code>PLUGINS/</code> 与 <code>SHUTTER_SOUND/</code> 目录存在，不会覆盖已有的插件或自定义快门声。</p>
             <div class="installer-diff-list">
               <div class="installer-diff-row">
                 <div class="installer-diff-main">
