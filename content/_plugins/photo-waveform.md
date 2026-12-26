@@ -1,19 +1,17 @@
 ---
 title: "拍照/视频实时波形图（Photo/Video Waveform）"
-
 plain_title: "实时亮度波形图（拍照和录像都能用）"
 plain_short: "取景时看亮度分布和过曝列"
 plain: "在拍照和录像取景时叠加实时波形图，能按列显示画面亮度分布，并在过曝的那一列标出小柱子。支持切换大小、位置、透明度，设置重启后自动保存。"
 plain_note: "已在 Z6III 真机（LCD 和 EVF、拍照和录像）实测通过，目前以 PR 形式提交待合入主线；使用前建议先关闭相机原厂直方图或波形图。"
 
 module: photo_waveform
+kind: fenestra
 category: "色彩与监看"
-
-status: hardware_verified
-switch: default-off
-
+status: in_development
+evidence: hardware
 menu: "Fenestra 扩展菜单 > 波形图设置（模式 / 大小 / 位置 / 透明度）"
-updated: 2026-12-24
+updated: 2026-12-25
 summary: "独立于原厂波形图/直方图的双缓冲实时波形图叠加层，支持拍照与视频模式、LCD/EVF 适配、PS 风格过曝列柱与 PWF.CFG 持久化。"
 ---
 
@@ -53,3 +51,4 @@ summary: "独立于原厂波形图/直方图的双缓冲实时波形图叠加层
 ## 更新记录
 
 - **2026-12-24**：新增进度文档，记录 PR #82 真机验证结果与当前状态。
+- **2026-12-25**：统一为开发中口径，补充项目类型与现有验证证据。

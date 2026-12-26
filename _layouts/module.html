@@ -3,6 +3,8 @@ layout: default
 nav_id: progress
 ---
 {%- assign st = site.data.status | where: "id", page.status | first -%}
+{%- assign kind = site.data.kinds | where: "id", page.kind | first -%}
+{%- assign ev = site.data.evidence | where: "id", page.evidence | first -%}
 {%- assign m6ga = site.M6GA | where: "is_readme", true | first -%}
 <article class="wrap doc">
 {% if page.is_readme %}
@@ -32,7 +34,7 @@ nav_id: progress
     {% if page.layer == 'plugins' or page.layer == 'fenestra' %}{% unless m6ga.version %}
     <div>
       <strong>能下载吗</strong>
-      <p>它属于 M6GA 主线，主线还没有发布稳定版。</p>
+      <p>页面只记录研发进展，不代表它已进入当前发布清单或稳定版。</p>
     </div>
     {% endunless %}{% endif %}
   </div>
@@ -44,7 +46,8 @@ nav_id: progress
     {% when 'hidden' %}{% assign sw = '暂时不在菜单里显示' %}
   {% endcase %}
   <dl class="facts">
-    {% if page.menu %}<div><dt>{% if page.status == 'planned' %}打算放在哪里{% else %}在相机里的位置{% endif %}</dt><dd>{{ page.menu | escape }}</dd></div>{% endif %}
+    {% if kind %}<div><dt>项目类型</dt><dd>{{ kind.label | escape }}</dd></div>{% endif %}
+    {% if page.menu %}<div><dt>菜单位置（未定稿）</dt><dd>{{ page.menu | escape }}</dd></div>{% endif %}
     {% if sw != '' %}<div><dt>开关</dt><dd>{{ sw }}</dd></div>{% endif %}
     {% if page.updated %}<div><dt>最近更新</dt><dd>{{ page.updated | escape }}</dd></div>{% endif %}
   </dl>
@@ -55,6 +58,9 @@ nav_id: progress
       <div><dt>模块名称</dt><dd>{{ page.title | escape }}</dd></div>
       {% if page.repo %}<div><dt>归属仓库</dt><dd><code>{{ page.repo | escape }}</code></dd></div>{% endif %}
       {% if page.module %}<div><dt>模块标识</dt><dd><code>{{ page.module | escape }}</code></dd></div>{% endif %}
+      {% if page.current_id %}<div><dt>当前清单标识</dt><dd><code>{{ page.current_id | escape }}</code></dd></div>{% endif %}
+      {% if kind %}<div><dt>项目类型标识</dt><dd><code>{{ kind.id | escape }}</code> · {{ kind.plain | escape }}</dd></div>{% endif %}
+      {% if ev %}<div><dt>现有验证证据</dt><dd><code>{{ ev.id | escape }}</code> · {{ ev.label | escape }}。{{ ev.plain | escape }}</dd></div>{% endif %}
       {% if page.category %}<div><dt>功能域</dt><dd>{{ page.category | escape }}</dd></div>{% endif %}
       {% if page.switch %}<div><dt>默认开关</dt><dd><code>{{ page.switch | escape }}</code></dd></div>{% endif %}
       {% if page.status %}<div><dt>状态标识</dt><dd><code>{{ page.status | escape }}</code></dd></div>{% endif %}

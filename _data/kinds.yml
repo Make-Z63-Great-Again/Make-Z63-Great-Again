@@ -1,0 +1,17 @@
+# 插件研发条目的项目类型。所有条目统一显示“开发中”，这里只说明工作归属。
+- id: portable
+  label: "独立插件"
+  short: "可对应到当前 M6GA-Plugins 清单"
+  plain: "当前 M6GA-Plugins 清单中可以找到对应的 portable 插件标识，页面记录的是研发进展。"
+- id: fenestra
+  label: "Fenestra 功能"
+  short: "仍在功能分支，尚未迁移为插件"
+  plain: "目前在 M6GA-Fenestra 的功能分支或 PR 中推进，尚不属于独立 .wlm 插件。"
+- id: research
+  label: "研究原型"
+  short: "尚无独立 .wlm 实现"
+  plain: "已有实验或电脑端原型，但还没有做成相机内的独立 .wlm 插件。"
+- id: legacy
+  label: "旧路线条目"
+  short: "未进入当前 M6GA-Plugins 清单"
+  plain: "来自旧 Fenestra 路线或早期计划，当前 M6GA-Plugins 清单中没有同名 portable 插件。"

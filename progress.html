@@ -4,36 +4,36 @@ title: 功能进度
 nav_id: progress
 permalink: /progress/
 ---
-{% comment %} 进度页只列插件，不列 Loader 和 Fenestra 框架 {% endcomment %}
+{% comment %} 研发进度页列出插件文档集里的全部条目，不列 Loader 和框架 {% endcomment %}
 {% assign all_items = site.plugins | where_exp: "item", "item.is_readme != true" %}
 {% assign m6ga = site.M6GA | where: "is_readme", true | first %}
 
 <div class="wrap page-head">
   <h1>功能进度</h1>
-  <p class="lead">M6GA 主线的 {{ all_items.size }} 个插件，各自做到了哪一步。{% unless m6ga.version %}主线还没有发布稳定版，现在能下载的是 <a href="{{ '/#z63rt' | relative_url }}">Z63RT</a>。{% endunless %}{% if m6ga.version %}当前版本 {{ m6ga.version | escape }}{% if m6ga.release_url %}，<a href="{{ m6ga.release_url }}">去下载页</a>{% endif %}。{% endif %}N-RAW、ProRes、Log 这些词的意思，见<a href="{{ '/guides/glossary/' | relative_url }}">名词解释</a>。</p>
+  <p class="lead">这里记录 {{ all_items.size }} 项功能研发进展。它们目前都标记为“开发中”，还没有进入当前稳定版；其中既有可以对应到当前清单的独立插件，也有旧路线条目、Fenestra 功能分支和研究原型。研发记录不等于现在可以直接下载或使用。{% unless m6ga.version %}目前首页可下载的是 <a href="{{ '/#z63rt' | relative_url }}">Z63RT</a>。{% endunless %}{% if m6ga.version %}主线当前版本 {{ m6ga.version | escape }}{% if m6ga.release_url %}，<a href="{{ m6ga.release_url }}">去下载页</a>{% endif %}。{% endif %}N-RAW、ProRes、Log 这些词的意思，见<a href="{{ '/guides/glossary/' | relative_url }}">名词解释</a>。</p>
 </div>
 
 <div class="wrap" data-filter-scope>
-  <div class="filters" role="group" aria-label="按进度筛选">
-    <button type="button" data-filter="all" aria-pressed="true">
+  <div class="filters" role="group" aria-label="按项目类型筛选">
+    <button type="button" data-kind-filter="all" aria-pressed="true">
       <span class="filter-top">全部 <span class="num">{{ all_items.size }}</span></span>
-      <span class="filter-text">所有插件</span>
+      <span class="filter-text">全部研发条目</span>
     </button>
-    {% for st in site.data.status %}
-    {% assign hits = all_items | where: "status", st.id %}
-    <button type="button" data-filter="{{ st.id }}" aria-pressed="false">
-      <span class="filter-top">{% include status.html status=st.id %} <span class="num">{{ hits.size }}</span></span>
-      <span class="filter-text">{{ st.short }}</span>
+    {% for kind in site.data.kinds %}
+    {% assign hits = all_items | where: "kind", kind.id %}
+    <button type="button" data-kind-filter="{{ kind.id }}" aria-pressed="false">
+      <span class="filter-top">{{ kind.label | escape }} <span class="num">{{ hits.size }}</span></span>
+      <span class="filter-text">{{ kind.short | escape }}</span>
     </button>
     {% endfor %}
   </div>
-  <p class="sr" role="status" data-filter-status></p>
+  <p class="sr" role="status" data-result-status></p>
 
   {% assign known = "" %}
   {% for topic in site.data.topics %}
   {% assign count = 0 %}
-  {% capture rows %}{% for st in site.data.status %}{% for item in all_items %}{% if item.status == st.id and topic.categories contains item.category %}{% assign known = known | append: item.url | append: "|" %}{% assign count = count | plus: 1 %}
-      {% include feature.html item=item %}{% endif %}{% endfor %}{% endfor %}{% endcapture %}
+  {% capture rows %}{% for item in all_items %}{% if topic.categories contains item.category %}{% assign known = known | append: item.url | append: "|" %}{% assign count = count | plus: 1 %}
+      {% include feature.html item=item kinds=site.data.kinds %}{% endif %}{% endfor %}{% endcapture %}
   {% assign rows_text = rows | strip %}
   {% if rows_text != "" %}
   <section class="topic" data-topic>
@@ -43,7 +43,7 @@ permalink: /progress/
   {% endif %}
   {% endfor %}
 
-  {% capture others %}{% for item in all_items %}{% assign key = item.url | append: "|" %}{% unless known contains key %}{% include feature.html item=item %}{% endunless %}{% endfor %}{% endcapture %}
+  {% capture others %}{% for item in all_items %}{% assign key = item.url | append: "|" %}{% unless known contains key %}{% include feature.html item=item kinds=site.data.kinds %}{% endunless %}{% endfor %}{% endcapture %}
   {% assign others_text = others | strip %}
   {% if others_text != "" %}
   <section class="topic" data-topic>

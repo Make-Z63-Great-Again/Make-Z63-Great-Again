@@ -1,5 +1,6 @@
-{%- comment -%} 功能列表里的一行：名称、一句话简介和进度。完整介绍在各自的功能页里。没有写 plain_title 的文件会退回 title {%- endcomment -%}
-<a class="feature" href="{{ include.item.url | relative_url }}" data-status="{{ include.item.status | escape }}">
+{%- comment -%} 功能列表里的一行：名称、一句话简介和项目类型。完整介绍在各自的功能页里。没有写 plain_title 的文件会退回 title {%- endcomment -%}
+{%- assign item_kind = include.kinds | where: "id", include.item.kind | first -%}
+<a class="feature" href="{{ include.item.url | relative_url }}" data-kind="{{ include.item.kind | escape }}">
   <span class="feature-name"><strong>{{ include.item.plain_title | default: include.item.title | escape }}</strong>{% if include.item.plain_short %}<small>{{ include.item.plain_short | escape }}</small>{% endif %}</span>
-  {% include status.html status=include.item.status %}
+  {% if item_kind %}<span class="feature-kind">{{ item_kind.label | escape }}</span>{% endif %}
 </a>

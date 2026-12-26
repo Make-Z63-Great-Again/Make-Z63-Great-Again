@@ -15,10 +15,22 @@
 | M6GA 主线发布了稳定版 | 在 `content/_M6GA/README.md` 开头加上 `version` 和 `release_url`，再改一下 `plain`，“还没有稳定版”的提示会自动消失 |
 | 四种进度的叫法和解释 | `_data/status.yml` |
 | 功能怎样分类 | `_data/topics.yml` |
+| 插件研发条目的项目类型 | `_data/kinds.yml`、各插件文档的 `kind` |
+| 现有验证证据的叫法和解释 | `_data/evidence.yml`、各插件文档的 `evidence` |
 
 ## 两层文字
 
 - `plain_title`、`plain_short`、`plain`、`plain_note` 给没有固件知识的读者看。前两项显示在进度页，后两项显示在功能页开头。
 - `title`、`summary` 和正文给开发者看，收在功能页的“技术细节”里，照原来的写法写就行。
 
-没有写 `plain` 的文件也能正常显示，会自动用 `title` 和 `summary`。进度页只列 `content/_plugins/` 里的插件，不列 Loader 和框架；数量都是自动数出来的，不用手改。
+没有写 `plain` 的文件也能正常显示，会自动用 `title` 和 `summary`。进度页只列 `content/_plugins/` 里的研发条目，不列 Loader 和框架；数量都是自动数出来的，不用手改。
+
+## 插件研发条目的口径
+
+- `content/_plugins/` 的条目统一标记 `status: in_development`。“开发中”是交付状态，表示尚未进入当前稳定版；即使正文有旧版本的真机或模拟测试记录，也不会再把页面顶部标成“真机确认”或“模拟测试通过”。
+- `evidence` 单独记录现有证据类型：`hardware`、`emulator`、`host`、`prototype`、`source` 或 `none`。它只说明做过哪类验证，不表示当前版本已经通过。
+- `kind` 区分项目所属：`portable`（可对应当前 `M6GA-Plugins` 清单）、`fenestra`（Fenestra 功能分支或 PR）、`research`（研究原型）和 `legacy`（旧路线或未进入当前清单）。
+- `current_id` 只在当前 `M6GA-Plugins` 清单中存在明确的 portable 插件标识时填写。旧标识仍写在 `module`，两者不要混用。
+- 开发中的插件不公开展示默认开关。稳定版发布前，默认值可能随版本改变；需要核对时以对应版本的 `plugin.json` 为准。
+
+进度页按 `kind` 筛选，不再按验证进度筛选。功能分类仍由 `category` 和 `_data/topics.yml` 决定。

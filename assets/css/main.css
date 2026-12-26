@@ -124,17 +124,16 @@ code { font-family: ui-monospace, SFMono-Regular, Consolas, Menlo, monospace; fo
 
 .feature-text { color: var(--muted); font-size: 16px; line-height: 1.6; }
 
-/* 功能列表：分类名最大，真机确认的功能最亮，其余退后一级 */
+/* 功能列表：用项目类型区分当前独立插件、Fenestra 功能、研究原型和旧架构条目 */
 .features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(28px, 3.5vw, 52px); }
 .feature { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-block: 13px; border-bottom: 1px solid var(--line); color: var(--ink-2); text-decoration: none; }
 .feature strong { display: block; font-size: 17px; line-height: 1.4; font-weight: 500; }
 .feature small { display: block; margin-top: 2px; font-size: 14px; line-height: 1.5; color: var(--muted); }
-.feature[data-status="hardware_verified"] { color: var(--ink); }
-.feature[data-status="hardware_verified"] strong { font-weight: 650; }
 .feature:hover { color: var(--ink); }
 .feature:hover strong { text-decoration: underline; text-underline-offset: 4px; }
-.feature .status { flex: none; width: 10.8em; font-size: 13px; }
-.feature .status:not([data-level="4"]) b { opacity: .55; }
+.feature-kind { flex: none; padding: 3px 9px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--muted); font-size: 12.5px; line-height: 1.35; white-space: nowrap; }
+.feature[data-kind="portable"] .feature-kind { color: var(--main); border-color: var(--main); }
+.feature[data-kind="fenestra"] .feature-kind, .feature[data-kind="research"] .feature-kind { color: var(--accent); border-color: var(--accent); }
 .status i { flex: none; }
 
 /* 步骤 */
@@ -307,8 +306,8 @@ code { font-family: ui-monospace, SFMono-Regular, Consolas, Menlo, monospace; fo
   .how strong { font-size: 17px; align-self: end; }
   .how span { font-size: 15px; line-height: 1.6; }
   .features { grid-template-columns: minmax(0, 1fr); }
-  .feature .status { width: auto; } .feature .status i { display: none; }
-  .filters { gap: 8px; } .filters button { padding: 12px; } .filters .status i { display: none; }
+  .feature { align-items: flex-start; }
+  .filters { gap: 8px; } .filters button { padding: 12px; }
   .installer-tabs { border-radius: 22px; } .installer-tabs button { border-radius: 18px; padding: 9px 10px; }
   .installer-card-summary { grid-template-columns: minmax(0, 1fr); }
   .guide-list a { grid-template-columns: minmax(0, 1fr); } .who { grid-column: 1; grid-row: auto; }

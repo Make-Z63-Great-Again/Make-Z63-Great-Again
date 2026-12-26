@@ -8,25 +8,32 @@ plain_short: "进度页名称下面的一句话，15 个字左右"
 plain: "一两句话说清楚它能帮拍摄者做什么。"
 plain_note: "还要提醒读者的事，例如哪部分没在真机上试过、有什么已知问题。没有就删掉这一行。"
 
-module: module_id              # 代码或 FEATURES.txt 中的模块标识符（没有可删掉这一行）
-category: "视频录制与编码"       # 功能域：视频录制与编码 | 照片与连拍 | 色彩与监看 | AI 识别与对焦 | 系统与界面 | 调试与诊断
+module: module_id                # 旧代码或 FEATURES.txt 中的标识符；没有就删掉
+current_id: current_plugin_id    # M6GA-Plugins 当前清单中的 portable 插件标识；没有就删掉
 
-# 【开发与验证进度】只能填下面 4 个之一，严禁跨档虚报：
-# - hardware_verified : 已实机验证（实体 Z6III C2.01 实测通过）
-# - emulator_verified : 已通过模拟器验证（QEMU 冷启/菜单通过，真机未验）
-# - in_development    : 开发中（有源码/宿主单测或补丁，待合入与终验）
-# - planned           : 规划中（仅评估或暂缓，未写代码）
+# 【项目类型】四选一：
+# - portable  : 当前 M6GA-Plugins 清单中有对应 portable 插件
+# - fenestra  : Fenestra 功能分支或 PR，尚未迁移为独立插件
+# - research  : 研究原型，尚无独立 .wlm 实现
+# - legacy    : 旧路线条目，未进入当前 M6GA-Plugins 清单
+kind: legacy
+
+category: "视频录制与编码"       # 功能域取值与归类规则见 _data/topics.yml
+
+# 本进度页追踪的条目统一标记为开发中。验证到了哪一步写在 evidence 和正文，不用它代替交付状态。
 status: in_development
 
-# 【卡包默认开关口径】对应 FEATURES.txt，只能填下面 4 个之一：
-# - default-on        : 卡包中默认开启
-# - default-off       : 卡包中默认关闭，需手动开启
-# - hidden            : 菜单中隐藏，不向用户暴露
-# - n/a               : 无独立开关（如底层底座或未开发规划项）
-switch: default-off
+# 【现有验证证据】只说明做过哪类验证，不代表当前版本已经通过：
+# - hardware  : 有真机测试记录（可能通过，也可能记录了故障）
+# - emulator  : 有 QEMU 或其他模拟环境记录
+# - host      : 有宿主测试、契约测试、构建或源码记录
+# - prototype : 有真机只读实验或电脑端研究原型
+# - source    : 已有代码或补丁，但现有文档没有完整验证结果
+# - none      : 尚无实现证据
+evidence: none
 
 menu: "相机菜单入口路径"
-updated: 2026-12-23
+updated: 2026-12-25
 summary: "一句话说明这个模块解决什么问题。"
 ---
 
@@ -50,4 +57,4 @@ summary: "一句话说明这个模块解决什么问题。"
 
 ## 更新记录
 
-- **2026-12-23**：首次创建文档。
+- **2026-12-25**：首次创建文档。
