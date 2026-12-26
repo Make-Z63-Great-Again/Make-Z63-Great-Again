@@ -156,7 +156,10 @@ permalink: /installer/
     <div class="prose installer-release installer-card-box" data-card-manager
          data-z63rt-version="{{ z63rt.version | escape }}"
          data-boot-sha256="{{ z63rt.boot_bin_sha256 | escape }}"
-         data-port-sha256="{{ z63rt.port_sha256 | escape }}">
+         data-port-sha256="{{ z63rt.port_sha256 | escape }}"
+         data-fenestra-version="{{ m6ga.beta_version | escape }}"
+         data-fenestra-boot-sha256="{{ m6ga.beta_boot_bin_sha256 | escape }}"
+         data-fenestra-port-sha256="{{ m6ga.beta_port_sha256 | escape }}">
       <div class="installer-card-head">
         <h3>选择存储卡</h3>
         <span class="installer-card-name" data-card-name hidden></span>
@@ -181,7 +184,7 @@ permalink: /installer/
           </button>
           {% endif %}
           <button type="button" role="tab" id="tab-pack-fenestra" aria-controls="panel-pack-fenestra" aria-selected="false" data-tab="pack-fenestra">
-            <strong>Fenestra</strong><span>{% if m6ga.version %}{{ m6ga.version | escape }}{% else %}暂未发布稳定固件{% endif %}</span>
+            <strong>Fenestra{% if m6ga.version %} {{ m6ga.version | escape }}{% elsif m6ga.beta_version %} {{ m6ga.beta_version | escape }}{% endif %}</strong><span>{% if m6ga.version %}稳定版{% elsif m6ga.beta_version %}公测版{% else %}暂未发布稳定固件{% endif %}</span>
           </button>
         </div>
 
@@ -291,6 +294,99 @@ permalink: /installer/
         {% endif %}
 
         <template data-tab-template="pack-fenestra">
+          {% if m6ga.beta_version and m6ga.beta_card_zip %}
+          <p class="installer-note"><strong>公测版（{{ m6ga.beta_version | escape }}）。</strong>兼容 <code>M6GA-Loader v0.1.4</code>，与 Z63RT 共用 <code>FENESTRA/BOOT.BIN</code>；若卡上已装 Z63RT，写入时会自动提示清理 <code>NikonRuntime</code>。4 个 <code>.wlm</code> 插件默认关闭，开机后请到相机 <code>设定菜单 → 扩展功能</code> 中启用。安全格式化功能尚未在真机实测，格式化存储卡前请先备份数据。</p>
+          <div class="installer-section">
+            <h4>1. 安装 Boot 和 Port</h4>
+            <p class="installer-section-desc">写入共享核心 <code>BOOT.BIN</code>、<code>P_236BBD.BIN</code>，并确保 <code>PLUGINS/</code> 与 <code>SHUTTER_SOUND/</code> 目录存在，不会覆盖已有的插件或自定义快门声。</p>
+            <div class="installer-diff-list">
+              <div class="installer-diff-row">
+                <div class="installer-diff-main">
+                  <strong>BOOT</strong>
+                  <code>FENESTRA/BOOT.BIN</code>
+                </div>
+                <div class="installer-diff-side">
+                  <span class="installer-diff-detail" data-fenestra-diff-detail="boot"></span>
+                  <span class="installer-tag" data-fenestra-diff-badge="boot">待选存储卡</span>
+                </div>
+              </div>
+              <div class="installer-diff-row">
+                <div class="installer-diff-main">
+                  <strong>Port</strong>
+                  <code>FENESTRA/PORTS/P_236BBD.BIN</code>
+                </div>
+                <div class="installer-diff-side">
+                  <span class="installer-diff-detail" data-fenestra-diff-detail="port"></span>
+                  <span class="installer-tag" data-fenestra-diff-badge="port">待选存储卡</span>
+                </div>
+              </div>
+            </div>
+            <div class="actions installer-actions">
+              <button type="button" class="btn"
+                      data-install-fenestra-core
+                      data-pack-url="{{ m6ga.beta_card_zip | relative_url }}"
+                      data-pack-sha256="{{ m6ga.beta_card_zip_sha256 | escape }}"
+                      data-pack-version="{{ m6ga.beta_version | escape }}">安装 Boot 和 Port</button>
+            </div>
+          </div>
+
+          <div class="installer-section">
+            <div class="installer-section-head">
+              <h4>2. 安装插件</h4>
+              <button type="button" class="installer-link-btn" data-fenestra-plugin-toggle-all>全选</button>
+            </div>
+            <div class="installer-check-list">
+              <label class="installer-check-item">
+                <input type="checkbox" data-fenestra-plugin-check value="shutter.wlm" />
+                <span class="installer-check-body">
+                  <span class="installer-check-title"><strong>换快门声</strong><code>shutter.wlm</code></span>
+                  <span class="installer-check-desc">接入原厂 <code>设定菜单 → 相机声音 → 类型</code>（Type A–E 之后），支持即时试听；WAV 放 <code>FENESTRA/SHUTTER_SOUND/</code>（16 位 PCM，≤ 1.5 秒，首次安装自动写入示例 <code>HAJIMI.WAV</code>）。</span>
+                </span>
+                <span class="installer-tag" data-fenestra-diff-plugin="shutter.wlm">待选存储卡</span>
+              </label>
+              <label class="installer-check-item">
+                <input type="checkbox" data-fenestra-plugin-check value="grid_unlock.wlm" />
+                <span class="installer-check-body">
+                  <span class="installer-check-title"><strong>更多网格线</strong><code>grid_unlock.wlm</code></span>
+                  <span class="installer-check-desc">设定 → 扩展功能 → 拍摄辅助中开启后，解锁原厂拍照 <code>d16</code> / 录像 <code>g17</code> 全部 9 种网格参考线。</span>
+                </span>
+                <span class="installer-tag" data-fenestra-diff-plugin="grid_unlock.wlm">待选存储卡</span>
+              </label>
+              <label class="installer-check-item">
+                <input type="checkbox" data-fenestra-plugin-check value="lang_switch.wlm" />
+                <span class="installer-check-body">
+                  <span class="installer-check-title"><strong>切换菜单语言</strong><code>lang_switch.wlm</code></span>
+                  <span class="installer-check-desc">设定 → 扩展功能中开启后，解锁原厂 <code>设定菜单 → 语言（Language）</code> 全部机身语言。</span>
+                </span>
+                <span class="installer-tag" data-fenestra-diff-plugin="lang_switch.wlm">待选存储卡</span>
+              </label>
+              <label class="installer-check-item">
+                <input type="checkbox" data-fenestra-plugin-check value="vorient.wlm" />
+                <span class="installer-check-body">
+                  <span class="installer-check-title"><strong>竖拍方向</strong><code>vorient.wlm</code></span>
+                  <span class="installer-check-desc">设定 → 扩展功能中开启后，录像开始时锁定机身姿态并写入标准旋转元数据。</span>
+                </span>
+                <span class="installer-tag" data-fenestra-diff-plugin="vorient.wlm">待选存储卡</span>
+              </label>
+            </div>
+            <div class="actions installer-actions">
+              <button type="button" class="btn"
+                      data-install-fenestra-plugins="selected"
+                      data-pack-url="{{ m6ga.beta_card_zip | relative_url }}"
+                      data-pack-sha256="{{ m6ga.beta_card_zip_sha256 | escape }}"
+                      data-pack-version="{{ m6ga.beta_version | escape }}"
+                      disabled>安装所选插件</button>
+              <button type="button" class="btn btn-quiet"
+                      data-install-fenestra-plugins="all"
+                      data-pack-url="{{ m6ga.beta_card_zip | relative_url }}"
+                      data-pack-sha256="{{ m6ga.beta_card_zip_sha256 | escape }}"
+                      data-pack-version="{{ m6ga.beta_version | escape }}">全部安装（4）</button>
+              {% if m6ga.beta_release_url %}
+              <a class="btn btn-quiet" href="{{ m6ga.beta_release_url | escape }}" target="_blank" rel="noopener">查看整合包 Release ↗</a>
+              {% endif %}
+            </div>
+          </div>
+          {% else %}
           {% unless m6ga.version %}
           <p class="installer-note"><strong>暂未发布稳定固件。</strong>Fenestra（M6GA 主线）仍在开发与测试中，目前没有可直接下载的稳定版本；如需现在就在真机上使用，请先选择上方的 Z63RT。</p>
           {% endunless %}
@@ -302,6 +398,7 @@ permalink: /installer/
             <a class="btn btn-quiet" href="{{ '/progress/' | relative_url }}">查看功能进度</a>
             {% endif %}
           </div>
+          {% endif %}
         </template>
       </div>
     </div>
