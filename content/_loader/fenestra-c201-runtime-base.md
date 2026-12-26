@@ -4,7 +4,7 @@ title: "Loader"
 # 【给普通读者看的文字】plain_title 显示在进度页，这几行都显示在功能页开头
 plain_title: "启动器（Loader）"
 plain: "写进相机一次，之后相机开机时就会到存储卡上找新功能。它还会拦住对相机内部存储的写入，防止误改。"
-plain_note: "v0.1.4 搭配 Z63RT v0.1.5 已在 Z6III 真机上验证冷启动与关机后热恢复；M6GA 主线完整插件组合尚未在真机上全部验完。"
+plain_note: "v0.1.5 已在 Z6III 真机实测通过，并新增 ABI 3 向后兼容的版本号透传；v0.1.4 搭配 Z63RT v0.1.5 已验证冷启动与关机后热恢复。"
 
 # module: c201_runtime_base  # 代码或 FEATURES.txt 中的模块标识符（没有可删掉这一行）
 category: "系统与界面"  # 功能域：视频录制与编码 | 照片与连拍 | 色彩与监看 | AI 识别与对焦 | 系统与界面 | 调试与诊断
@@ -24,7 +24,7 @@ status: hardware_verified
 switch: n/a
 
 menu: "卡启动引导层"
-updated: 2026-12-23
+updated: 2026-12-26
 summary: "提供 Z6III C2.01 的 Core / Port 启动适配、非阻塞加载与内部 NVM 写保护，防止误改机身内部存储。"
 ---
 ## 功能说明
@@ -37,6 +37,10 @@ summary: "提供 Z6III C2.01 的 Core / Port 启动适配、非阻塞加载与�
 
 ## 验证边界与实测记录
 
+- **v0.1.5（2026-12-26）**：
+  - 在 `v0.1.4` 基础上新增向后兼容 ABI 3 的 Loader 版本号透传（`0x00010500`）。
+  - 宿主机单测 27/27 通过，`check_public_export.py` 0 违规（62 个文件），离线双向回放校验通过（`loader_bytes = 8,168 / 8,192 B`）。
+  - 已在 Nikon Z6III C2.01 真机实测通过；因发布环境无本地 RSA 密钥，仅提供 `.zplugin`（原厂升级方式 `.z63diff` 可继续使用 `v0.1.4`）。
 - **v0.1.4（2026-12-23）**：
   - 宿主机单测 27/27 通过，`check_public_export.py` 0 违规（62 个文件）。
   - 离线 `verify_release.py` 双向回放校验通过（`loader_bytes = 8160 / 8192`，`stock_roundtrip: true`）。
@@ -47,5 +51,6 @@ summary: "提供 Z6III C2.01 的 Core / Port 启动适配、非阻塞加载与�
 
 ## 更新记录
 
+- **2026-12-26**：[v0.1.5](https://github.com/Make-Z63-Great-Again/M6GA-Loader/releases/tag/v0.1.5)
 - **2026-12-23**：[v0.1.4](https://github.com/Make-Z63-Great-Again/M6GA-Loader/releases/tag/v0.1.4)
 - **2026-12-20**：[V0.1.1](https://github.com/Make-Z63-Great-Again/M6GA-Loader/releases/tag/v0.1.1)

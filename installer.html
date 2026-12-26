@@ -29,6 +29,7 @@ permalink: /installer/
         <div class="installer-panel" role="tabpanel" id="panel-loader-2" aria-labelledby="tab-loader-2" data-tab-panel="loader-2" hidden></div>
 
         <template data-tab-template="loader-1">
+          <p class="installer-note"><strong>说明：</strong><code>M6GA-Loader v0.1.5</code> 目前仅提供 ZFlashKit 用的 <code>.zplugin</code>。使用本“原厂升级”方式时，请从下方按钮下载 <code>v0.1.4</code> 的 <code>z63-c201.z63diff</code>（启动、双卡与热恢复行为一致，仅不含 Loader 版本号透传）。</p>
           <p><strong>准备物品与说明</strong>：</p>
           <ul>
             <li>电脑（需安装 Python 3.11 或更高版本，仅使用标准库，无需额外安装依赖）。</li>
@@ -61,7 +62,7 @@ permalink: /installer/
             </li>
           </ol>
           <div class="actions installer-actions">
-            {% if loader.release_url %}<a class="btn" href="{{ loader.release_url | escape }}">获取 M6GA-Loader ↗</a>{% endif %}
+            {% if loader.diff_release_url or loader.release_url %}<a class="btn" href="{{ loader.diff_release_url | default: loader.release_url | escape }}">获取 M6GA-Loader {{ loader.diff_version | default: loader.version | escape }} ↗</a>{% endif %}
           </div>
         </template>
 
@@ -78,7 +79,7 @@ permalink: /installer/
               <p><strong>下载并安装 ZFlashKit 与启动器插件</strong>：</p>
               <ul>
                 <li>前往 <a href="https://github.com/AnyZcam/ZFlashKit/releases/tag/v0.2.2" target="_blank" rel="noopener">ZFlashKit v0.2.2</a> 下载并安装对应系统版本（macOS 选 <code>zflashkit-0.2.2.dmg</code>，Windows 选 <code>zflashkit-setup-0.2.2-amd64.exe</code>）。</li>
-                <li>点击下方“获取 M6GA-Loader ↗”进入发布页，下载 <code>z63-ultra-c201-loader.zplugin</code>（SHA-256：<code>179420b84e9dfae338c7da4a1161cd00e455f1e2e84c1d67184f25431c74c7e5</code>）。</li>
+                <li>点击下方“获取 M6GA-Loader ↗”进入发布页，下载 <code>z63-ultra-c201-loader.zplugin</code>（SHA-256：<code>8f5e070bd0f12ee5d7ea84c091cfe9ceee511f6b0028c5120395472edc88ed61</code>）。</li>
               </ul>
             </li>
             <li>
@@ -295,7 +296,7 @@ permalink: /installer/
 
         <template data-tab-template="pack-fenestra">
           {% if m6ga.beta_version and m6ga.beta_card_zip %}
-          <p class="installer-note"><strong>公测版（{{ m6ga.beta_version | escape }}）。</strong>兼容 <code>M6GA-Loader v0.1.4</code>，与 Z63RT 同用 <code>FENESTRA/BOOT.BIN</code> 入口路径，但两套框架的 <code>BOOT.BIN</code> 并不通用；若卡上已装 Z63RT，写入时会自动提示清理 <code>NikonRuntime</code> 并替换为 Fenestra 的 <code>BOOT.BIN</code>。4 个 <code>.wlm</code> 插件默认关闭，开机后请到相机 <code>设定菜单 → 扩展功能</code> 中启用。安全格式化功能尚未在真机实测，格式化存储卡前请先备份数据。</p>
+          <p class="installer-note"><strong>公测版（{{ m6ga.beta_version | escape }}）。</strong>兼容 <code>M6GA-Loader v0.1.4+</code>（推荐 <code>v0.1.5</code>，可在菜单中显示 Loader 版本号），与 Z63RT 同用 <code>FENESTRA/BOOT.BIN</code> 入口路径，但两套框架的 <code>BOOT.BIN</code> 并不通用；若卡上已装 Z63RT，写入时会自动提示清理 <code>NikonRuntime</code> 并替换为 Fenestra 的 <code>BOOT.BIN</code>。4 个 <code>.wlm</code> 插件默认关闭，开机后请到相机 <code>设定菜单 → 扩展功能</code> 中启用。安全格式化功能尚未在真机实测，格式化存储卡前请先备份数据。</p>
           <div class="installer-section">
             <h4>1. 安装 Boot 和 Port</h4>
             <p class="installer-section-desc">写入 Fenestra 的 <code>BOOT.BIN</code>、<code>P_236BBD.BIN</code>，并确保 <code>PLUGINS/</code> 与 <code>SHUTTER_SOUND/</code> 目录存在，不会覆盖已有的插件或自定义快门声。</p>

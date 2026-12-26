@@ -4,7 +4,7 @@ title: M6GA 当前版本
 
 # 正式稳定版发布后再填写 version 和 release_url；公测版使用 beta_* 字段
 plain_title: "M6GA 主线（Fenestra）"
-plain: "M6GA 主线尚未发布正式稳定版；目前提供公测版 Fenestra v0.4.0-beta.1（兼容 M6GA-Loader v0.1.4，含 4 个已验证便携插件），可在在线安装器中体验。"
+plain: "M6GA 主线尚未发布正式稳定版；目前提供公测版 Fenestra v0.4.0-beta.1（兼容 M6GA-Loader v0.1.4+，推荐 v0.1.5，含 4 个已验证便携插件），可在在线安装器中体验。"
 beta_version: "v0.4.0-beta.1"
 beta_release_url: "https://github.com/Make-Z63-Great-Again/Make-Z63-Great-Again/releases/tag/v0.4.0-beta.1"
 beta_fenestra_url: "https://github.com/Make-Z63-Great-Again/M6GA-Fenestra/releases/tag/v0.4.0-beta.1"
@@ -27,7 +27,7 @@ M6GA 为项目主线（共享框架 `M6GA-Fenestra` 与便携插件 `M6GA-Plugin
 - 整合包：[Make-Z63-Great-Again v0.4.0-beta.1](https://github.com/Make-Z63-Great-Again/Make-Z63-Great-Again/releases/tag/v0.4.0-beta.1)
 - 核心与端口：[M6GA-Fenestra v0.4.0-beta.1](https://github.com/Make-Z63-Great-Again/M6GA-Fenestra/releases/tag/v0.4.0-beta.1)
 - 便携插件：[M6GA-Plugins v0.4.0-beta.1](https://github.com/Make-Z63-Great-Again/M6GA-Plugins/releases/tag/v0.4.0-beta.1)（`lang_switch`、`grid_unlock`、`shutter`、`vorient`）
-- 兼容启动器：[M6GA-Loader v0.1.4](https://github.com/Make-Z63-Great-Again/M6GA-Loader/releases/tag/v0.1.4)
+- 兼容启动器：[M6GA-Loader v0.1.5](https://github.com/Make-Z63-Great-Again/M6GA-Loader/releases/tag/v0.1.5)（兼容 `v0.1.4+`）
 
 可直接前往 [在线安装器]({{ '/installer/' | relative_url }}) 切换至 Fenestra 选项卡写入存储卡。插件默认关闭，开机后需在相机「设定菜单 → 扩展功能」中启用。
 
