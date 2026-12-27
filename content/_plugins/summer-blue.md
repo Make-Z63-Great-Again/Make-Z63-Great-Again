@@ -1,18 +1,20 @@
 ---
 title: "夏日无尽蓝 1.0.0 · 双声道麦克风电平表"
+epigraph_centered: true
 epigraph: |-
   “而我终将会抵达你梦境的所在，一如盛夏落下最后绚烂的剖白”
   “与你恣意徜徉这天与海，目光所及无尽蓝”
 epigraph_credit: "--《夏日无尽蓝》莱依拉_Elia / 爆音常安 / 洛天依"
 plain_title: "夏日无尽蓝 · 看清左右声道的录音电平"
-plain_short: "在两条电平条末端分别显示峰值"
+plain_short: "独立版 1.0.0 已正式发布 · 在左右电平条末端显示峰值"
 plain: "录采访前，先让对方用拍摄时的音量说几句话。打开「夏日无尽蓝」，看原厂电平条右侧的数字，就能比较左右声道的音量，判断大声说话时还剩多少余量。视频待机和录像时都可以查看。"
 plain_note: "数字越接近 0，录音余量越小。如果经常接近 0，可以调低麦克风灵敏度再试录。电平表只显示读数，不会自动调节音量。1.0.0 的数字位置仍待真机复核。"
 module: sblue
 repo: "Project-LuoTianyi"
-kind: legacy
+kind: portable
 category: "视频录制与编码"
-status: in_development
+status: standalone_released
+version: "1.0.0"
 evidence: hardware
 menu: "扩展功能 > 视频功能 > 夏日无尽蓝 > dBFS"
 switch: default-off
