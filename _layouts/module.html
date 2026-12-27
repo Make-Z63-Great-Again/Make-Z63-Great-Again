@@ -7,6 +7,10 @@ nav_id: progress
 {%- assign ev = site.data.evidence | where: "id", page.evidence | first -%}
 {%- assign m6ga = site.M6GA | where: "is_readme", true | first -%}
 <article class="wrap doc">
+{% if page.epigraph %}
+  <p class="epigraph"><em>{{ page.epigraph | escape }}</em>{% if page.epigraph_credit %}<br>
+    <small><cite>{{ page.epigraph_credit | escape }}</cite></small>{% endif %}</p>
+{% endif %}
 {% if page.is_readme %}
   {% if page.nav_id == 'guides' %}<p class="back"><a href="{{ '/guides/' | relative_url }}">← 教程与文档</a></p>{% else %}<p class="back"><a href="{{ '/' | relative_url }}">← 首页</a></p>{% endif %}
   <h1>{{ page.plain_title | default: page.title | escape }}</h1>
