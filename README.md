@@ -27,7 +27,7 @@
 
 ## 插件研发条目的口径
 
-- `content/_plugins/` 的条目统一标记 `status: in_development`。“开发中”是交付状态，表示尚未进入当前稳定版；即使正文有旧版本的真机或模拟测试记录，也不会再把页面顶部标成“真机确认”或“模拟测试通过”。
+- 插件开发期间使用 `status: in_development`。独立版正式发布后可使用 `status: standalone_released` 并填写 `version`，在 `plain_short` 标明版本。验证记录单独填写 `evidence`。
 - `evidence` 单独记录现有证据类型：`hardware`、`emulator`、`host`、`prototype`、`source` 或 `none`。它只说明做过哪类验证，不表示当前版本已经通过。
 - `kind` 区分项目所属：`portable`（可对应当前 `M6GA-Plugins` 清单）、`fenestra`（Fenestra 功能分支或 PR）、`research`（研究原型）和 `legacy`（旧路线或未进入当前清单）。
 - `current_id` 只在当前 `M6GA-Plugins` 清单中存在明确的 portable 插件标识时填写。旧标识仍写在 `module`，两者不要混用。

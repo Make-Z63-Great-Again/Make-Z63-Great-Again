@@ -20,7 +20,7 @@ kind: legacy
 
 category: "视频录制与编码"       # 功能域取值与归类规则见 _data/topics.yml
 
-# 本进度页追踪的条目统一标记为开发中。验证到了哪一步写在 evidence 和正文，不用它代替交付状态。
+# 独立版正式发布后改为 standalone_released 并填写 version，在 plain_short 标明版本。验证进度写在 evidence 和正文。
 status: in_development
 
 # 【现有验证证据】只说明做过哪类验证，不代表当前版本已经通过：

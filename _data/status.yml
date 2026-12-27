@@ -1,4 +1,9 @@
-# 四种进度的大白话说法。id 与各功能文件里的 status 对应，label 和 short 显示在进度页，plain 显示在功能页。
+# 功能进度的大白话说法。id 与各功能文件里的 status 对应，label 和 short 显示在进度页，plain 显示在功能页。
+- id: standalone_released
+  level: 4
+  label: "独立版已正式发布"
+  short: "已发布独立版本"
+  plain: "使用时需配套的 Port。M6GA 主线的收录情况请以主线发布清单为准。"
 - id: hardware_verified
   level: 4
   label: "真机确认"

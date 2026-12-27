@@ -8,7 +8,7 @@ nav_id: progress
 {%- assign m6ga = site.M6GA | where: "is_readme", true | first -%}
 <article class="wrap doc">
 {% if page.epigraph %}
-  <p class="epigraph"><em>{{ page.epigraph | escape | newline_to_br }}</em>{% if page.epigraph_credit %}<br>
+  <p class="epigraph{% if page.epigraph_centered %} epigraph-centered{% endif %}"><em>{{ page.epigraph | escape | newline_to_br }}</em>{% if page.epigraph_credit %}<br>
     <small><cite>{{ page.epigraph_credit | escape }}</cite></small>{% endif %}</p>
 {% endif %}
 {% if page.is_readme %}
@@ -27,7 +27,9 @@ nav_id: progress
   <div class="now">
     <div>
       {% include status.html status=page.status %}
-      {% if st %}<p>{{ st.plain }}</p>{% endif %}
+      {% if page.status == 'standalone_released' %}
+      <p>正式版 {{ page.version | escape }} · {{ st.plain | escape }}</p>
+      {% elsif st %}<p>{{ st.plain }}</p>{% endif %}
     </div>
     {% if page.plain_note %}
     <div>
@@ -35,7 +37,7 @@ nav_id: progress
       <p>{{ page.plain_note | escape }}</p>
     </div>
     {% endif %}
-    {% if page.layer == 'plugins' or page.layer == 'fenestra' %}{% unless m6ga.version %}
+    {% if page.layer == 'plugins' or page.layer == 'fenestra' %}{% unless m6ga.version or page.status == 'standalone_released' %}
     <div>
       <strong>能下载吗</strong>
       <p>页面只记录研发进展，不代表它已进入当前发布清单或稳定版。</p>

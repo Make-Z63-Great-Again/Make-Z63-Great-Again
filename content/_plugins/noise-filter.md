@@ -1,35 +1,37 @@
 ---
-title: "海边城 1.00 · 录音底噪滤波与真峰值保护"
+title: "海边城 1.0.0 · 录音底噪滤波与真峰值保护"
 epigraph: "“最后一次拥抱我吧，哪怕只有海风”"
+epigraph_centered: true
 epigraph_credit: "--《海边城 》 Atsuko/林墨白citrum/洛天依"
 plain_title: "海边城 · 减轻录像时的机身底噪"
-plain_short: "减轻安静场景里持续的低鸣声"
-plain: "录访谈时，说话声一停，背景里有时会露出一阵持续的低鸣。使用海边城 1.00 和配套组件时，可以在「扩展功能」的「视频功能」里打开「录音底噪滤波」，减轻这类声音。"
+plain_short: "独立版 1.0.0 已正式发布 · 减轻安静场景里的持续低鸣"
+plain: "录访谈时，说话声一停，背景里有时会露出一阵持续的低鸣。使用海边城 1.0.0 和配套组件时，可以在「扩展功能」的「视频功能」里打开「录音底噪滤波」，减轻这类声音。"
 plain_note: "不同机身的底噪可能不一样。建议在同一位置开关各录一段，戴耳机比较说话停顿处。如果大声说话时已经破音，请先调低麦克风灵敏度。"
 module: noise_filter
 current_id: noise_filter
 repo: "Project-LuoTianyi"
 kind: portable
 category: "视频录制与编码"
-status: in_development
+status: standalone_released
+version: "1.0.0"
 evidence: hardware
 menu: "扩展功能 > 视频功能 > 录音底噪滤波"
 switch: default-off
 updated: 2026-12-27
-summary: "海边城 1.00 在录音写入前进行 24 Hz 低切和四处固定陷波，再用 4 倍真峰值检测控制双声道峰值。"
+summary: "海边城 1.0.0 在录音写入前进行 24 Hz 低切和四处固定陷波，再用 4 倍真峰值检测控制双声道峰值。"
 ---
 
 ## 功能说明
 
 海边城针对录音里频率相对固定的机身噪声。它先削弱 24 Hz 以下的低频，再通过四个陷波器压低特定频率附近的声音。频点来自测试机身，风声、路人谈话等随时间变化的环境声仍会录进去。
 
-滤波有时会让短促的声音出现更高的峰值。1.00 会在相邻采样点之间再估算三个位置的电平，遇到过高的峰值时，同时降低左右声道的增益，保持两侧的相对音量。保护随滤波一起启用。
+滤波有时会让短促的声音出现更高的峰值。1.0.0 会在相邻采样点之间再估算三个位置的电平，遇到过高的峰值时，同时降低左右声道的增益，保持两侧的相对音量。保护随滤波一起启用。
 
 ## 菜单入口与使用约束
 
 - **适用范围**　 Nikon Z6III，固件 C2.01。实测使用 48 kHz 双声道、24 位 PCM 录音。
 - **操作步骤**　进入「扩展功能 → 视频功能 → 录音底噪滤波」，打开后再开始录像。开关默认关闭，重启后保留设置。
-- **版本区别**见 [M6GA-Plugins 预发布分支的同名插件](https://github.com/Make-Z63-Great-Again/M6GA-Plugins/tree/pre-release/plugins/noise_filter)。核对时该插件为 0.1.0，使用 `camera.audio.capture_filter`。本文实测的是 Project-LuoTianyi 的海边城 1.00，使用 `camera.audio.record`，需要配套的 Port。两者共用 `noise_filter` 标识，验证结果不能互用。
+- **版本区别**见 [M6GA-Plugins 预发布分支的同名插件](https://github.com/Make-Z63-Great-Again/M6GA-Plugins/tree/pre-release/plugins/noise_filter)。核对时该插件为 0.1.0，使用 `camera.audio.capture_filter`。本文实测的是 Project-LuoTianyi 的海边城 1.0.0（机身日志显示 v1.00），使用 `camera.audio.record`，需要配套的 Port。两者共用 `noise_filter` 标识，验证结果不能互用。
 
 ## 验证边界与实测记录
 
@@ -76,4 +78,4 @@ summary: "海边城 1.00 在录音写入前进行 24 Hz 低切和四处固定陷
 
 ## 更新记录
 
-- **2026-12-26** 海边城 1.00 独立版完成 Z6III C2.01 真机回归。统一音频处理链仍待联合验证。
+- **2026-12-26** 海边城 1.0.0 独立版完成 Z6III C2.01 真机回归。统一音频处理链仍待联合验证。
