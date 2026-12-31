@@ -123,12 +123,12 @@ test('zplugin 通道：还没有 SAPP 时说明原因；有了就一键做好', 
   assert.match(textIn(make.view()), /还没有附带新版 SAPP/);
   await cards.makeCard();
   assert.equal(notice().tone, 'bad');
-  assert.equal(root.get('SAPPLED.BIN'), undefined);
+  assert.equal(root.get('SAPPM6GAPBC.bin'), undefined);
   sapp.BUNDLED.sha256 = await sha256hex(SAPP);
   assert.match(textIn(flash.view()), /还没有做好/);
   await cards.makeCard();
   assert.equal(notice().tone, 'ok', notice().text);
-  assert.deepEqual(root.bytes('SAPPLED.BIN'), SAPP);
+  assert.deepEqual(root.bytes('SAPPM6GAPBC.bin'), SAPP);
   assert.match(textIn(make.view()), /校验一致/);
   // SAPP 只列出根目录里的 .zplugin，所以 Loader 也要放好。
   const [loader] = status().loaders;

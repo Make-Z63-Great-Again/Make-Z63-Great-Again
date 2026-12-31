@@ -14,7 +14,7 @@ import { M6Error, bytesOf, fail, same, sha256hex, wrap } from './util.js';
 
 export const BOOTPKG = 'BOOTPKG.BIN';
 export const BOOT = 'BOOT.BIN';
-export const SAPPLED = 'SAPPLED.BIN';
+export const SAPP_FILE = 'SAPPM6GAPBC.bin';
 export const MANIFEST = 'manifest.json';
 export const BOOT_FLAG = `B_${FENESTRA_TAG}.FLG`;
 export const PORT = `P_${FENESTRA_TAG}.BIN`;
@@ -33,8 +33,8 @@ function underThemes(fenestra, dir) {
   return rest.length >= 1 && rest.length <= 2 && sameName(rest[0], THEMES);
 }
 
-/** 相机从名为 `SAPPLED*.BIN` 的文件启动。 */
-export const isBootFile = (name) => /^SAPPLED.*\.BIN$/i.test(name);
+/** 相机从名为 `SAPP*.BIN` 的文件启动。 */
+export const isBootFile = (name) => /^SAPP.*\.BIN$/i.test(name);
 
 /** 由安装器放在根目录的 Loader，名字里带版本。 */
 export const isLoader = (name) => /^M6GA-Loader-[\w@-]+(\.[\w@-]+)*\.zplugin$/i.test(name);
@@ -215,7 +215,7 @@ class Txn {
       allowed = isTheme(name) && action !== 'move';
     } else if (is(this.card.root)) {
       allowed =
-        (action === 'write' && (upper === SAPPLED || isFirmware(name) || isLoader(name))) ||
+        (action === 'write' && (upper === SAPP_FILE.toUpperCase() || isFirmware(name) || isLoader(name))) ||
         (action === 'move' && (isBootFile(name) || /^PARK\d*\.BIN$/.test(upper) || isFirmware(name) || isOldFirmware(name)));
     }
     if (!allowed) fail('protected', `${name} 受保护，安装器不会改动它`);
