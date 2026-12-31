@@ -3,8 +3,8 @@ layout: default
 ---
 <article class="wrap doc" data-doc>
   <h1>{{ page.heading | default: page.title | escape }}</h1>
+  {% if page.team %}{% include team.html %}{% endif %}
   <section class="prose">
     {{ content }}
   </section>
 </article>
-{% if page.team %}{% include team.html %}{% endif %}
