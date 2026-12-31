@@ -5,44 +5,47 @@ nav_id: stable
 {% assign loader = site.loader | where: "is_readme", true | first %}
 {% assign z63rt  = site.Z63RT  | where: "is_readme", true | first %}
 
-<section class="wrap hero">
-  <h1>给尼康 Z6III 加上原厂没有的功能</h1>
-  <p class="lead">把功能文件放进存储卡，开机后就能多出一些拍照和录像的选项。</p>
-  <p class="actions"><a class="btn" href="#start">怎样开始</a><a class="btn btn-quiet" href="{{ '/progress/' | relative_url }}">查看主线进度</a>{% if site.contact_qq_group and site.contact_qq_group_url %}<a class="btn btn-quiet" href="{{ site.contact_qq_group_url | escape }}" target="_blank" rel="noopener" title="QQ 群 {{ site.contact_qq_group }}">加群交流</a>{% endif %}</p>
-</section>
+<section class="hero"><div class="wrap">
+  <div class="hero-text">
+    <h1><span><b>给尼康 Z6III</b></span> <span><b>加上原厂没有的功能</b></span></h1>
+    <p class="lead">把功能文件放进存储卡，开机后就能多出一些拍照和录像的选项。</p>
+    <p class="actions"><a class="btn btn-key" href="#start">怎样开始</a><a class="btn btn-quiet" href="{{ '/progress/' | relative_url }}">查看主线进度</a>{% if site.contact_qq_group and site.contact_qq_group_url %}<a class="btn btn-quiet" href="{{ site.contact_qq_group_url | escape }}" target="_blank" rel="noopener" title="QQ 群 {{ site.contact_qq_group }}">加群交流</a>{% endif %}</p>
+  </div>
+  {% include hero-camera.html %}
+</div></section>
 
 <section class="wrap block how-block" id="how">
   <h2>它是怎样工作的</h2>
-  <ol class="how">
-    <li>
-      <svg viewBox="0 0 240 150" aria-hidden="true"><path class="d-body" d="M26 46a12 12 0 0 1 12-12h42l12-16h56l12 16h42a12 12 0 0 1 12 12v78a12 12 0 0 1-12 12H38a12 12 0 0 1-12-12z"/><circle class="d-ring" cx="120" cy="82" r="42"/><circle class="d-glass" cx="120" cy="82" r="28"/><circle class="d-dot" cx="188" cy="54" r="7"/></svg>
-      <strong>先给相机写入一个启动器</strong>
-      <span>它叫 Loader，是一小段程序，只需要写一次。</span>
-    </li>
-    <li>
-      <svg viewBox="0 0 240 150" aria-hidden="true"><path class="d-body" d="M72 16h66l30 30v78a10 10 0 0 1-10 10H72a10 10 0 0 1-10-10V26a10 10 0 0 1 10-10z"/><rect class="d-glass" x="78" y="62" width="34" height="24" rx="5"/><rect class="d-dot" x="118" y="62" width="34" height="24" rx="5"/><rect class="d-ring" x="78" y="93" width="34" height="24" rx="5"/><rect class="d-glass" x="118" y="93" width="34" height="24" rx="5"/></svg>
-      <strong>把功能文件放进存储卡</strong>
-      <span>想加功能或换功能，改卡上的文件就行，不用再动相机。</span>
-    </li>
-    <li>
-      <svg viewBox="0 0 240 150" aria-hidden="true"><rect class="d-body" x="38" y="18" width="164" height="114" rx="10"/><rect class="d-ring" x="54" y="36" width="132" height="16" rx="4"/><rect class="d-ring" x="54" y="60" width="132" height="16" rx="4"/><rect class="d-dot" x="54" y="84" width="132" height="16" rx="4"/><rect class="d-ring" x="54" y="108" width="132" height="10" rx="4"/></svg>
-      <strong>开机，在菜单里找到新选项</strong>
-      <span>卡上没有这些文件时，相机不会加载新功能。</span>
-    </li>
-  </ol>
+  <div class="story">
+    <ol class="how">
+      <li class="is-now">
+        <strong>先给相机写入一个启动器</strong>
+        <span>它叫 Loader，是一小段程序，只需要写一次。</span>
+      </li>
+      <li>
+        <strong>把功能文件放进存储卡</strong>
+        <span>想加功能或换功能，改卡上的文件就行，不用再动相机。</span>
+      </li>
+      <li>
+        <strong>开机，在菜单里找到新选项</strong>
+        <span>卡上没有这些文件时，相机不会加载新功能。</span>
+      </li>
+    </ol>
+    {% include story-stage.html %}
+  </div>
 </section>
 
 <section class="wrap block start" id="start">
   <div>
     <div class="start-head">
       <h2>怎样开始</h2>
-      <a class="btn" href="{{ '/installer/' | relative_url }}">进入在线安装器 →</a>
+      <a class="btn" href="{{ '/installer/' | relative_url }}">进入在线安装器</a>
     </div>
     <ol class="steps">
       <li><strong>确认相机</strong><span>机型是尼康 Z6III。其他机型请不要安装。</span></li>
-      {% if loader %}<li><strong>写入启动器 Loader {{ loader.version | escape }}</strong><span>只需要做一次，在在线安装器中选择原厂升级或 ZFlashKit 方式完成。</span>
+      {% if loader %}<li><strong>写入启动器 Loader {{ loader.version | escape }}</strong><span>只需要做一次。在<a href="{{ '/installer/#flash' | relative_url }}">在线安装器</a>里按提示连接相机写入，或照<a href="{{ '/installer/manual/' | relative_url }}">手动安装说明</a>操作。</span>
         <p class="warn">我们的插件会改动相机的固件。写入启动器这一步会修改相机自带的系统，这不是尼康官方提供的做法，请自己权衡。</p></li>{% endif %}
-      {% if z63rt %}<li><strong>写入功能包并开机检查</strong><span>将存储卡通过读卡器连接电脑，在在线安装器中写入 Z63RT 及所需插件；插回相机开机，“我的菜单”最下方出现 Z63RT 即成功。</span></li>{% endif %}
+      {% if z63rt %}<li><strong>制作存储卡并开机检查</strong><span>用读卡器把存储卡接上电脑，在在线安装器的<a href="{{ '/installer/#card' | relative_url }}">制卡</a>页装好 Fenestra，再到<a href="{{ '/installer/#plugins' | relative_url }}">插件</a>页挑选功能。想用稳定版 Z63RT，请到<a href="{{ '/installer/manual/' | relative_url }}">手动安装</a>页写入，开机后“我的菜单”最下方出现 Z63RT 即成功。</span></li>{% endif %}
     </ol>
   </div>
 
@@ -60,3 +63,4 @@ nav_id: stable
   </aside>
   {% endif %}
 </section>
+<script type="module" src="{{ '/assets/js/story.js' | relative_url }}"></script>

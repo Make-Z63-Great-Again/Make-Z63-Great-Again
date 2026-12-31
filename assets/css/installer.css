@@ -1,27 +1,4 @@
-/* 在线安装器。底色和主色沿用 main.css，这里只补状态色、插图的颜色和动效的节奏，同样不用鲜艳的颜色。 */
-#installer {
-  --ease: cubic-bezier(.22, .8, .3, 1);
-  --btn-hover: #34496a; --tint: #eef2f7; --track: #dde1e7; --fill: #5d7ca6;
-  --ok: #2c6350; --ok-bg: #e4efea; --warn: #72551c; --warn-bg: #f4eddd; --bad: #94403c; --bad-bg: #f6e7e5;
-  --hero: #1f2a3a; --hero-ink: #f1f4f8; --hero-muted: #b6c1d0; --hero-line: #55657d;
-  --hero-btn: #f1f4f8; --hero-btn-hover: #ccd9ea; --hero-on-btn: #1b1f26;
-  --art-body: #ffffff; --art-shade: #dce3ec; --art-line: #46566e; --art-soft: #adb9c9; --art-screen: #c3cedc;
-  --art-key: #7f9fca; --art-ink: #1f2a3a; --art-ok: #4a8571; --art-lamp: #58a88c; --art-red: #b45f5a;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) #installer {
-    --btn-hover: #c3d1e6; --tint: #1e2632; --track: #2d323b; --fill: #8ea6c8;
-    --ok: #8fc7b1; --ok-bg: #1b2a26; --warn: #d8bd84; --warn-bg: #2b261a; --bad: #e39d97; --bad-bg: #321f1f;
-    --art-body: #38424f; --art-shade: #2b333f; --art-line: #a5b4c8; --art-soft: #66758a; --art-screen: #4a576a;
-    --art-key: #8ea6c8; --art-ink: #10151d; --art-ok: #74b79e; --art-lamp: #7fd0b2; --art-red: #d58680;
-  }
-}
-:root[data-theme="dark"] #installer {
-  --btn-hover: #c3d1e6; --tint: #1e2632; --track: #2d323b; --fill: #8ea6c8;
-  --ok: #8fc7b1; --ok-bg: #1b2a26; --warn: #d8bd84; --warn-bg: #2b261a; --bad: #e39d97; --bad-bg: #321f1f;
-  --art-body: #38424f; --art-shade: #2b333f; --art-line: #a5b4c8; --art-soft: #66758a; --art-screen: #4a576a;
-  --art-key: #8ea6c8; --art-ink: #10151d; --art-ok: #74b79e; --art-lamp: #7fd0b2; --art-red: #d58680;
-}
+/* 在线安装器。颜色和动效的节奏都来自 main.css。 */
 #installer {
   display: grid; grid-template-columns: 224px minmax(0, 1fr); gap: clamp(32px, 5vw, 72px);
   padding-top: 32px; font-size: 16px; line-height: 1.65;

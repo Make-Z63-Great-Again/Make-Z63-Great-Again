@@ -6,7 +6,7 @@ nav_id: progress
 {%- assign kind = site.data.kinds | where: "id", page.kind | first -%}
 {%- assign ev = site.data.evidence | where: "id", page.evidence | first -%}
 {%- assign m6ga = site.M6GA | where: "is_readme", true | first -%}
-<article class="wrap doc">
+<article class="wrap doc" data-doc>
 {% if page.epigraph %}
   <p class="epigraph{% if page.epigraph_centered %} epigraph-centered{% endif %}"><em>{{ page.epigraph | escape | newline_to_br }}</em>{% if page.epigraph_credit %}<br>
     <small><cite>{{ page.epigraph_credit | escape }}</cite></small>{% endif %}</p>
