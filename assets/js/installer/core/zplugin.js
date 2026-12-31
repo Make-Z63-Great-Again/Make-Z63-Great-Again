@@ -1,6 +1,6 @@
 // `.zplugin` / `.spt`（ZPLUGIN v6 单成员、v7 组合包）的离线检查。
 //
-// 修复版 SAPP 不再比较固件号，所以由安装器补上这道门：只接受标明
+// SAPP 不一定比较固件号，所以由安装器补上这道门：只接受标明
 // C2.01（`0x00020001`）的 Z6III 插件。
 
 import { EG_BYTES, FIRMWARE_CODE, LI_LIMIT, MODEL, VENDOR, firmwareLabel } from './profile.js';

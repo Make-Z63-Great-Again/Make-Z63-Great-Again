@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { cardLogs, exportLogs } from '../../assets/js/installer/core/logs.js';
-import { GROUPS, analyze, annotate, byLoader, html, parse, versionIn } from '../../assets/js/installer/core/report.js';
+import { GROUPS, analyze, annotate, byLoader, html, parse } from '../../assets/js/installer/core/report.js';
 import { bytesOf, sha256hex } from '../../assets/js/installer/core/util.js';
 import { extract } from '../../assets/js/installer/core/zip.js';
 import { fakeCard } from './fake-card.mjs';
@@ -89,9 +89,6 @@ test('少见的行，以及不是同一次启动的日志', async () => {
   assert.deepEqual([r.checks[0].label, r.problems.length], ['早期计时', 2]);
   assert.match((await go([PACKAGE[0], DIRECTORY[1], PACKAGE[2]])).problems[0], /不是同一次启动/);
   assert.deepEqual((await go(['', 'stage=9\napp_ready=1', 't_menu=12'])).other, ['stage=9', 'app_ready=1', 't_menu=12']);
-  assert.equal(versionIn('M6GA-Loader-v0.1.7-dev-r7.zplugin'), 'v0.1.7-dev-r7');
-  assert.equal(versionIn('m6ga-loader-v0.1.4.ZPLUGIN'), 'v0.1.4');
-  assert.deepEqual([versionIn('我的.zplugin'), versionIn('dev2.zplugin')], [null, null]);
 });
 
 test('分析卡上的日志，版本注明来源', async () => {
@@ -107,13 +104,12 @@ test('分析卡上的日志，版本注明来源', async () => {
   assert.equal(first.versions.core.sha256, await sha256hex(bytesOf('core')));
   assert.equal(first.plugins.at(-1).tone, 'warn');
   assert.equal(html(first).split('</script>').length, 2);
-  const second = await analyze(card, { loader: { name: 'M6GA-Loader-v0.1.7.zplugin', ms: 0 } });
-  assert.deepEqual([second.id, second.versions.loader.text], [first.id, 'v0.1.7']);
+  assert.match(first.versions.loader.detail, /没有 Loader 版本/);
 
   FILES.forEach((f, i) => root.put(`FENESTRA/${f}`, VERSIONS[i]));
-  const loaderOf = async (v) => (await analyze(card, { loader: { name: `M6GA-Loader-${v}.zplugin`, ms: 0 } })).versions.loader.detail;
-  assert.match(await loaderOf('v0.1.7-dev-r7'), /相机里的文件是/);
-  assert.match(await loaderOf('v0.1.70'), /相机里是/);
+  const { loader } = (await analyze(card)).versions;
+  assert.ok(loader.text);
+  assert.equal(loader.detail, '来自日志');
 });
 
 test('Port 0.5 的 Loader 与 Core 计时', async () => {

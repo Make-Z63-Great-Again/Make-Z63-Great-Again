@@ -16,139 +16,40 @@ permalink: /installer/manual/
     {% if loader %}
     <div class="prose installer-release">
       <h3>M6GA-Loader {{ loader.version | escape }}</h3>
-      <p class="installer-hint">以下方式任选其一即可。</p>
-      <div class="installer-tabgroup" data-tab-group>
-        <div class="installer-tabs" role="tablist" aria-label="启动器安装方式">
-          <button type="button" role="tab" id="tab-loader-1" aria-controls="panel-loader-1" aria-selected="false" data-tab="loader-1">
-            <span>方式一</span><strong>原厂升级</strong>
-          </button>
-          <button type="button" role="tab" id="tab-loader-2" aria-controls="panel-loader-2" aria-selected="false" data-tab="loader-2">
-            <span>方式二</span><strong>ZFlashKit</strong>
-          </button>
-        </div>
-
-        <div class="installer-panel" role="tabpanel" id="panel-loader-1" aria-labelledby="tab-loader-1" data-tab-panel="loader-1" hidden></div>
-        <div class="installer-panel" role="tabpanel" id="panel-loader-2" aria-labelledby="tab-loader-2" data-tab-panel="loader-2" hidden></div>
-
-        <template data-tab-template="loader-1">
-          <p class="installer-note"><strong>先看这里：</strong>用差分合成的升级包还没有在真机上试过升级，建议优先用<a href="{{ '/installer/#flash' | relative_url }}">在线安装器</a>或方式二。</p>
-          <p><strong>准备物品与说明</strong>：</p>
+      <p class="installer-note"><strong>先看这里：</strong>用差分合成的升级包还没有在真机上试过升级。不想自己敲命令，可以用<a href="{{ '/installer/#card' | relative_url }}">在线安装器</a>合成。</p>
+      <p><strong>准备物品与说明</strong>：</p>
+      <ul>
+        <li>电脑（需安装 Python 3.11 或更高版本，仅使用标准库，无需额外安装依赖）。</li>
+        <li>尼康 Z6III 相机（<strong>电池充满电</strong>，升级期间切勿关机、拔电池或拔卡）。</li>
+        <li>内存卡一张（SD 卡或 CFexpress Type B 卡均可）与读卡器。</li>
+        <li>不要求机身当前固件版本。若机身当前已是原厂 <code>C2.01</code>，部分情况下机身可能拒绝同版本升级；如遇相机不提示更新，请改用<a href="{{ '/installer/#card' | relative_url }}">在线安装器</a>里的机内 zplugin 升级通道（要用 CFexpress B 型卡）。</li>
+      </ul>
+      <ol>
+        <li>
+          <p><strong>下载文件</strong>：点击下方“获取 M6GA-Loader ↗”进入发布页，下载<strong>源码压缩包（Source code）</strong>和 <code>z63-c201.z63diff</code>（无需下载 <code>.zplugin</code>）；另从尼康官网获取 Z6III 原厂 <code>C2.01</code> 更新包并解压出原版 <code>Z6_3_0201.bin</code>。解压 M6GA-Loader 源码压缩包后，将原版 <code>Z6_3_0201.bin</code> 和 <code>z63-c201.z63diff</code> 复制到与 <code>loader.py</code> 同一目录下。</p>
+        </li>
+        <li>
+          <p><strong>在电脑上从差分还原完整固件</strong>：在 <code>loader.py</code> 所在目录打开终端，按系统执行下面对应命令（会在 <code>restored/Z6_3_0201.bin</code> 生成新文件，不会覆盖原版文件）：</p>
+          <p>macOS / Linux：</p>
+          <pre><code>python3 loader.py apply --profile profiles/z63-c201.toml --original Z6_3_0201.bin --patch z63-c201.z63diff --output restored/Z6_3_0201.bin</code></pre>
+          <p>Windows PowerShell：</p>
+          <pre><code>py -3 loader.py apply --profile profiles/z63-c201.toml --original Z6_3_0201.bin --patch z63-c201.z63diff --output restored/Z6_3_0201.bin</code></pre>
+        </li>
+        <li>
+          <p><strong>核对 SHA-256 校验值</strong>：命令会自动校验原版文件、差分包和合成结果，请确认终端输出的 <code>modified_sha256</code> 与下列 <code>{{ loader.version | escape }}</code> 预期值完全一致（任一项不符请立即停止使用）：</p>
           <ul>
-            <li>电脑（需安装 Python 3.11 或更高版本，仅使用标准库，无需额外安装依赖）。</li>
-            <li>尼康 Z6III 相机（<strong>电池充满电</strong>，升级期间切勿关机、拔电池或拔卡）。</li>
-            <li>内存卡一张（SD 卡或 CFexpress Type B 卡均可）与读卡器。</li>
-            <li>不要求机身当前固件版本。若机身当前已是原厂 <code>C2.01</code>，部分情况下机身可能拒绝同版本升级；如遇相机不提示更新，请改用下方“方式二”。</li>
+            <li>原厂 <code>Z6_3_0201.bin</code>：<code>2369c01dcc194c1b9517e91ad2ee8bab8ff03cf52635473404ce8553b59ce131</code></li>
+            <li><code>z63-c201.z63diff</code>：<code>aaef17fb1d1341ef9e67e6844184e3fdd068922d8ef54535f652ee2dc3171b8c</code></li>
+            <li>合成后 <code>restored/Z6_3_0201.bin</code>：<code>6ce6e3019eabac1a7f4173f0a52c91ddfcb36e329bfb4fd06d016718de1bc51a</code></li>
           </ul>
-          <ol>
-            <li>
-              <p><strong>下载文件</strong>：点击下方“获取 M6GA-Loader ↗”进入发布页，下载<strong>源码压缩包（Source code）</strong>和 <code>z63-c201.z63diff</code>（无需下载 <code>.zplugin</code>）；另从尼康官网获取 Z6III 原厂 <code>C2.01</code> 更新包并解压出原版 <code>Z6_3_0201.bin</code>。解压 M6GA-Loader 源码压缩包后，将原版 <code>Z6_3_0201.bin</code> 和 <code>z63-c201.z63diff</code> 复制到与 <code>loader.py</code> 同一目录下。</p>
-            </li>
-            <li>
-              <p><strong>在电脑上从差分还原完整固件</strong>：在 <code>loader.py</code> 所在目录打开终端，按系统执行下面对应命令（会在 <code>restored/Z6_3_0201.bin</code> 生成新文件，不会覆盖原版文件）：</p>
-              <p>macOS / Linux：</p>
-              <pre><code>python3 loader.py apply --profile profiles/z63-c201.toml --original Z6_3_0201.bin --patch z63-c201.z63diff --output restored/Z6_3_0201.bin</code></pre>
-              <p>Windows PowerShell：</p>
-              <pre><code>py -3 loader.py apply --profile profiles/z63-c201.toml --original Z6_3_0201.bin --patch z63-c201.z63diff --output restored/Z6_3_0201.bin</code></pre>
-            </li>
-            <li>
-              <p><strong>核对 SHA-256 校验值</strong>：命令会自动校验原版文件、差分包和合成结果，请确认终端输出的 <code>modified_sha256</code> 与下列 <code>{{ loader.version | escape }}</code> 预期值完全一致（任一项不符请立即停止使用）：</p>
-              <ul>
-                <li>原厂 <code>Z6_3_0201.bin</code>：<code>2369c01dcc194c1b9517e91ad2ee8bab8ff03cf52635473404ce8553b59ce131</code></li>
-                <li><code>z63-c201.z63diff</code>：<code>aaef17fb1d1341ef9e67e6844184e3fdd068922d8ef54535f652ee2dc3171b8c</code></li>
-                <li>合成后 <code>restored/Z6_3_0201.bin</code>：<code>6ce6e3019eabac1a7f4173f0a52c91ddfcb36e329bfb4fd06d016718de1bc51a</code></li>
-              </ul>
-              <p class="installer-note"><strong>切勿将 <code>z63-c201.z63diff</code> 直接拷进存储卡交给相机升级。</strong></p>
-            </li>
-            <li>
-              <p><strong>在相机上完成原厂方式升级</strong>：将合成后的 <code>restored/Z6_3_0201.bin</code> 复制到 SD 卡或 CFB 卡<strong>根目录</strong>（文件名保持为 <code>Z6_3_0201.bin</code>）。把卡插入相机开机，进入 <code>设定菜单 → 固件版本 → 更新</code>，按屏幕提示确认并等待进度走完提示完成；关机后可删掉卡根目录的 <code>Z6_3_0201.bin</code>，然后继续制作存储卡。</p>
-            </li>
-          </ol>
-          <div class="actions installer-actions">
-            {% if loader.release_url %}<a class="btn" href="{{ loader.release_url | escape }}">获取 M6GA-Loader {{ loader.version | escape }} ↗</a>{% endif %}
-          </div>
-        </template>
-
-        <template data-tab-template="loader-2">
-          <p><strong>准备物品与说明</strong>：</p>
-          <ul>
-            <li>电脑（macOS 或 Windows）。</li>
-            <li>尼康 Z6III 相机（<strong>电池充满电</strong>，且当前固件<strong>必须是原厂 <code>C2.01</code> 版本</strong>；若不是 <code>C2.01</code>，请先按尼康官方方式升级到 <code>C2.01</code>）。</li>
-            <li><strong>CFexpress Type B（CFB）内存卡一张</strong>（服务模式启动卡必须使用 CFB 卡，请提前备份卡内数据；日常加载功能时支持 A 槽 CFB 优先、B 槽 SD 回退）。</li>
-            <li>CFB 读卡器与支持数据传输的 USB-C 数据线（确认接口适配，建议直连电脑接口而非不稳定扩展坞）。</li>
-          </ul>
-          <ol>
-            <li>
-              <p><strong>下载并安装 ZFlashKit 与启动器插件</strong>：</p>
-              <ul>
-                <li>前往 <a href="https://github.com/AnyZcam/ZFlashKit/releases/tag/v0.2.2" target="_blank" rel="noopener">ZFlashKit v0.2.2</a> 下载并安装对应系统版本（macOS 选 <code>zflashkit-0.2.2.dmg</code>，Windows 选 <code>zflashkit-setup-0.2.2-amd64.exe</code>）。</li>
-                <li>点击下方“获取 M6GA-Loader ↗”进入发布页，下载 <code>z63-ultra-c201-loader.zplugin</code>（SHA-256：<code>51e061e94ec410514b989c40e768634d049d203fa39dd85da9a8c7a568f23f33</code>）。</li>
-              </ul>
-            </li>
-            <li>
-              <p><strong>使用 ZFlashKit 制作 CFB 启动卡</strong>：</p>
-              <ul>
-                <li>将 CFB 卡通过读卡器连接电脑，打开 ZFlashKit，在“选择你的相机”页面点选 <strong>Z6III</strong> 后点击 <strong>继续</strong>。</li>
-                <li>在“将 CFexpress Type B 卡连接到这台电脑”页面选择对应读卡器/驱动器名称，等待软件自动部署完成；完成后安全弹出并拔掉内存卡，插回相机 CFB 卡槽。</li>
-              </ul>
-              <div class="installer-shots">
-                <figure>
-                  <a href="{{ '/assets/images/guides/installation-z63/01-select-camera.png' | relative_url }}" target="_blank" rel="noopener"><img src="{{ '/assets/images/guides/installation-z63/01-select-camera.png' | relative_url }}" alt="ZFlashKit 选择 Z6III" loading="lazy" /></a>
-                  <figcaption>在 ZFlashKit 中选择 Z6III 并点击“继续”。</figcaption>
-                </figure>
-                <figure>
-                  <a href="{{ '/assets/images/guides/installation-z63/02-prepare-card.png' | relative_url }}" target="_blank" rel="noopener"><img src="{{ '/assets/images/guides/installation-z63/02-prepare-card.png' | relative_url }}" alt="ZFlashKit 选择 CFexpress Type B 驱动器并部署" loading="lazy" /></a>
-                  <figcaption>选择 CFexpress Type B 驱动器并等待软件自动部署完成。</figcaption>
-                </figure>
-              </div>
-            </li>
-            <li>
-              <p><strong>让相机进入服务模式并用数据线连接电脑</strong>：</p>
-              <ul>
-                <li>确认相机关机且已插入刚制作好的 CFB 启动卡。</li>
-                <li>同时按住 <strong><code>AF-ON</code> + <code>ISO</code> + 快门键（全按到底）</strong> 不松手，再拨动开关<strong>开机</strong>；看到相机指示灯开始闪烁后松开按键，用 USB 数据线连接相机和电脑。</li>
-                <li>软件自动识别并显示“我们已连接：Z6III”后，点击 <strong>继续</strong>。</li>
-              </ul>
-              <div class="installer-shots">
-                <figure>
-                  <a href="{{ '/assets/images/guides/installation-z63/03-usb-connect.png' | relative_url }}" target="_blank" rel="noopener"><img src="{{ '/assets/images/guides/installation-z63/03-usb-connect.png' | relative_url }}" alt="ZFlashKit 识别并连接 Z6III" loading="lazy" /></a>
-                  <figcaption>相机进入服务模式后连接数据线，确认识别到 Z6III 后点击“继续”。</figcaption>
-                </figure>
-              </div>
-            </li>
-            <li>
-              <p><strong>刷写 <code>.zplugin</code> 启动器并拔电池重启</strong>：</p>
-              <ul>
-                <li>在 Z6III 信息页点击底部的 <strong>安装</strong>。</li>
-                <li>在“安装”页找到“或使用这台电脑上的 .zplugin 文件”，点击 <strong>浏览文件…</strong>，选择下载好的 <code>z63-ultra-c201-loader.zplugin</code>。</li>
-                <li>核对“开始之前”的 4 项检查全部通过后，勾选左下角 <strong>“相机已充好电，我会让相机保持连接并保持开机”</strong>，点击 <strong>开始安装</strong>（写入过程切勿断电或拔线）。</li>
-                <li>出现绿色对勾“<strong>插件已安装</strong>”后点击 <strong>好</strong>，随后<strong>拔掉相机电池并重新装回电池</strong>再开机，即可制作存储卡。</li>
-              </ul>
-              <div class="installer-shots">
-                <figure>
-                  <a href="{{ '/assets/images/guides/installation-z63/04-click-install.png' | relative_url }}" target="_blank" rel="noopener"><img src="{{ '/assets/images/guides/installation-z63/04-click-install.png' | relative_url }}" alt="ZFlashKit 信息页点击安装" loading="lazy" /></a>
-                  <figcaption>在 Z6III 信息页点击底部的“安装”。</figcaption>
-                </figure>
-                <figure>
-                  <a href="{{ '/assets/images/guides/installation-z63/05-browse-zplugin.png' | relative_url }}" target="_blank" rel="noopener"><img src="{{ '/assets/images/guides/installation-z63/05-browse-zplugin.png' | relative_url }}" alt="ZFlashKit 点击浏览文件选择本地 .zplugin" loading="lazy" /></a>
-                  <figcaption>点击“浏览文件…”，选择下载好的本地 <code>.zplugin</code> 文件。</figcaption>
-                </figure>
-                <figure>
-                  <a href="{{ '/assets/images/guides/installation-z63/06-start-install.png' | relative_url }}" target="_blank" rel="noopener"><img src="{{ '/assets/images/guides/installation-z63/06-start-install.png' | relative_url }}" alt="ZFlashKit 勾选确认项并点击开始安装" loading="lazy" /></a>
-                  <figcaption>确认 4 项检查通过并勾选左下角承诺项后，点击“开始安装”。</figcaption>
-                </figure>
-                <figure>
-                  <a href="{{ '/assets/images/guides/installation-z63/07-plugin-installed.png' | relative_url }}" target="_blank" rel="noopener"><img src="{{ '/assets/images/guides/installation-z63/07-plugin-installed.png' | relative_url }}" alt="ZFlashKit 提示插件已安装" loading="lazy" /></a>
-                  <figcaption>提示“插件已安装”后点击“好”，然后拔掉电池重新装回再开机。</figcaption>
-                </figure>
-              </div>
-            </li>
-          </ol>
-          <p class="installer-note">日后如需恢复原厂固件，可按步骤 3 重新进入服务模式，在 ZFlashKit 信息页点击 <strong>卸载 / 还原</strong> 恢复原厂 NOR。</p>
-          <div class="actions installer-actions">
-            {% if loader.release_url %}<a class="btn" href="{{ loader.release_url | escape }}">获取 M6GA-Loader ↗</a>{% endif %}
-            <a class="btn btn-quiet" href="https://github.com/AnyZcam/ZFlashKit/releases/tag/v0.2.2" target="_blank" rel="noopener">获取 ZFlashKit ↗</a>
-          </div>
-        </template>
+          <p class="installer-note"><strong>切勿将 <code>z63-c201.z63diff</code> 直接拷进存储卡交给相机升级。</strong></p>
+        </li>
+        <li>
+          <p><strong>在相机上完成原厂方式升级</strong>：将合成后的 <code>restored/Z6_3_0201.bin</code> 复制到 SD 卡或 CFB 卡<strong>根目录</strong>（文件名保持为 <code>Z6_3_0201.bin</code>）。把卡插入相机开机，进入 <code>设定菜单 → 固件版本 → 更新</code>，按屏幕提示确认并等待进度走完提示完成；关机后可删掉卡根目录的 <code>Z6_3_0201.bin</code>，然后继续制作存储卡。</p>
+        </li>
+      </ol>
+      <div class="actions installer-actions">
+        {% if loader.release_url %}<a class="btn" href="{{ loader.release_url | escape }}">获取 M6GA-Loader {{ loader.version | escape }} ↗</a>{% endif %}
       </div>
     </div>
     {% endif %}
@@ -197,5 +98,3 @@ permalink: /installer/manual/
     </div>
   </section>
 </div>
-
-<script src="{{ '/assets/js/installer.js' | relative_url }}" defer></script>

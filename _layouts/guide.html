@@ -7,7 +7,8 @@ nav_id: guides
   <h1>{{ page.plain_title | default: page.title | escape }}</h1>
   {% if page.plain %}<p class="lead">{{ page.plain | escape }}</p>{% endif %}
   <p class="meta">{% if page.audience %}适合：{{ page.audience | escape }}{% endif %}{% if page.updated %}<span>更新于 {{ page.updated | escape }}</span>{% endif %}</p>
-  <section class="prose">
+  <section class="prose"{% if page.steps %} data-steps="{{ '/installer/' | relative_url }}"{% endif %}>
     {{ content }}
   </section>
 </article>
+{% if page.steps %}<script src="{{ '/assets/js/steps.js' | relative_url }}"></script>{% endif %}

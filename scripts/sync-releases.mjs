@@ -14,10 +14,11 @@ import { mkdir, readdir, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as catalog from '../assets/js/installer/core/catalog.js';
-import * as loader from '../assets/js/installer/core/loader.js';
 import { OWNER, SUMS, TEXT_LIMIT, apiOf, isStable, sumsOf } from '../assets/js/installer/core/release.js';
+import * as loader from '../assets/js/installer/core/loader.js';
 import * as runtime from '../assets/js/installer/core/runtime.js';
 import * as themes from '../assets/js/installer/core/themes.js';
+import * as upgrade from '../assets/js/installer/core/upgrade.js';
 import { parseSha, sha256hex, sleep, textOf } from '../assets/js/installer/core/util.js';
 import { extract } from '../assets/js/installer/core/zip.js';
 
@@ -52,9 +53,10 @@ const all = ({ base, singles }) => [base, ...singles];
 
 /** 每个仓库留哪些发布、每次发布留哪些附件。 */
 const REPOS = {
-  [loader.REPO]: {
-    keep: (list) => newest(list.filter((r) => has(r, loader.assetOf(r)))),
-    names: (r) => [loader.assetOf(r)],
+  [upgrade.REPO]: {
+    // 差分给官方通道，`.zplugin` 给 SAPP。不是每个版本两样都有。
+    keep: (list) => union(newest(list.filter((r) => has(r, upgrade.ASSET))), newest(list.filter(loader.assetOf))),
+    names: (r) => [has(r, upgrade.ASSET) && upgrade.ASSET, loader.assetOf(r)].filter(Boolean),
   },
   [catalog.REPO]: {
     keep: (list) => {

@@ -80,13 +80,14 @@ export async function list(web, repo) {
 export const newerOf = (repo, release) => ({ tag: release.tag_name, url: pageOf(repo, release.tag_name) });
 
 /**
- * 取最新的稳定版并交给 `fetchOne`；`test` 为真时也考虑测试版。
+ * 取最新的稳定版并交给 `fetchOne`；`test` 为真时也考虑测试版。`fits` 可以只看其中一部分发布。
  *
  * 返回 `{release, test, newer, source}`：`test` 是最新的测试版标签；`newer` 是 GitHub
  * 上已发布、但本站还没有同步的版本；`source` 为 `github` 或 `site`。
  */
-export async function newest(web, repo, test, fetchOne) {
-  const { releases, have, source } = await list(web, repo);
+export async function newest(web, repo, test, fetchOne, fits = () => true) {
+  const { releases: all, have, source } = await list(web, repo);
+  const releases = all.filter(fits);
   const wanted = releases.filter((r) => test || isStable(r));
   const at = wanted.findIndex((r) => have.has(r.tag_name));
   const picked = wanted[at];

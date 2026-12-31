@@ -26,14 +26,14 @@ Release 仅提供补丁文件，不包含完整官方固件或密钥。
 
 | 文件 | SHA-256 |
 |---|---|
-| `z63-ultra-c201-loader.zplugin`（32169 B，ZFlashKit 或在线安装器用） | `51e061e94ec410514b989c40e768634d049d203fa39dd85da9a8c7a568f23f33` |
-| `z63-c201.z63diff`（8250 B，原厂升级方式用） | `aaef17fb1d1341ef9e67e6844184e3fdd068922d8ef54535f652ee2dc3171b8c` |
+| `z63-ultra-c201-loader.zplugin`（32169 B） | `51e061e94ec410514b989c40e768634d049d203fa39dd85da9a8c7a568f23f33` |
+| `z63-c201.z63diff`（8250 B，在线安装器和手动合成都用它） | `aaef17fb1d1341ef9e67e6844184e3fdd068922d8ef54535f652ee2dc3171b8c` |
 | `bootstrap.bin`（8080 B） | `ec35cb0a321d03bd34e598da9be13cfb97068c944ca9422788d3c2e57686db22` |
 | `Z6_3_0201.bin`（原厂 C2.01 更新包） | `2369c01dcc194c1b9517e91ad2ee8bab8ff03cf52635473404ce8553b59ce131` |
 | `restored/Z6_3_0201.bin`（差分合成后预期值） | `6ce6e3019eabac1a7f4173f0a52c91ddfcb36e329bfb4fd06d016718de1bc51a` |
 
-用差分合成的升级包还没有在真机上试过升级，建议优先用在线安装器或 ZFlashKit 写入。
+用差分合成的升级包还没有在真机上试过升级。
 
 ## 安装教程
 
-推荐用[在线安装器]({{ '/installer/#flash' | relative_url }})写入。手动步骤见[手动安装]({{ '/installer/manual/' | relative_url }})。
+推荐用[在线安装器]({{ '/installer/#card' | relative_url }})制作存储卡，再在相机上更新。手动步骤见[手动安装]({{ '/installer/manual/' | relative_url }})。

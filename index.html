@@ -45,7 +45,7 @@ nav_id: stable
     </div>
     <ol class="steps">
       <li><strong>确认相机</strong><span>机型是尼康 Z6III。其他机型请不要安装。</span></li>
-      {% if loader %}<li><strong>写入启动器 Loader {{ loader.version | escape }}</strong><span>只需要做一次。在<a href="{{ '/installer/#flash' | relative_url }}">在线安装器</a>里按提示连接相机写入，或照<a href="{{ '/installer/manual/' | relative_url }}">手动安装说明</a>操作。</span>
+      {% if loader %}<li><strong>写入启动器 Loader {{ loader.version | escape }}</strong><span>只需要做一次。在<a href="{{ '/installer/#card' | relative_url }}">在线安装器</a>里做好升级用的存储卡，再在相机上更新，不用接数据线。也可以照<a href="{{ '/installer/manual/' | relative_url }}">手动安装说明</a>操作。</span>
         <p class="warn">我们的插件会改动相机的固件。写入启动器这一步会修改相机自带的系统，这不是尼康官方提供的做法，请自己权衡。</p></li>{% endif %}
       <li><strong>制作存储卡</strong><span>用读卡器把存储卡接上电脑，在在线安装器的<a href="{{ '/installer/#card' | relative_url }}">制卡</a>页装好底座 Fenestra，再到<a href="{{ '/installer/#plugins' | relative_url }}">插件</a>页挑选功能。</span></li>
       <li><strong>开机，打开需要的功能</strong><span>把卡插回相机开机，“设定菜单”最上面出现“扩展功能”就装好了。插件默认是关的，在这里打开。</span></li>

@@ -98,7 +98,7 @@ const Mine = () => [
   Section({
     title: '.zplugin 检查',
     side: FileBtn({ label: '选择文件…', accept: '.zplugin', disabled: busy(), onFile: openZplugin }),
-  }, offline() ? Offline(offline()) : Note('核对 .zplugin 的结构、机型和固件。可以直接拖进网页。这里只检查，不写入相机')),
+  }, offline() ? Offline(offline()) : Note('核对 .zplugin 的结构、机型和固件。可以直接拖进网页。这里只检查，不写入存储卡和相机')),
 ];
 
 export function view() {

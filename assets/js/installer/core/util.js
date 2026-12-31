@@ -21,6 +21,7 @@ export function wrap(error, what = '操作失败') {
     QuotaExceededError: '卡上空间不足',
     InvalidStateError: '卡的状态已经变化，请重新选择存储卡',
     NetworkError: '网络连接失败',
+    NotReadableError: '文件已经变化或不能读取，请重新选择',
   };
   const text = known[error?.name] ?? error?.message ?? String(error);
   return new M6Error('io', `${what}：${text}`);
@@ -71,19 +72,6 @@ export function crc32(data, previous = 0) {
   let c = ~previous;
   for (let i = 0; i < data.length; i += 1) c = CRC32[(c ^ data[i]) & 255] ^ (c >>> 8);
   return ~c >>> 0;
-}
-
-const CRC16 = Uint16Array.from({ length: 256 }, (_, n) => {
-  let c = n << 8;
-  for (let k = 0; k < 8; k += 1) c = c & 0x8000 ? (c << 1) ^ 0x1021 : c << 1;
-  return c;
-});
-
-/** CRC-16/XMODEM：尼康固件成员尾部的 BE16 校验。 */
-export function crc16(data) {
-  let c = 0;
-  for (let i = 0; i < data.length; i += 1) c = ((c << 8) ^ CRC16[(c >> 8) ^ data[i]]) & 0xffff;
-  return c;
 }
 
 export const hex = (data) => Array.from(data, (b) => b.toString(16).padStart(2, '0')).join('');

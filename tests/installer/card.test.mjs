@@ -15,7 +15,9 @@ import { archive, extract } from '../../assets/js/installer/core/zip.js';
 import { FakeDir, fakeCard } from './fake-card.mjs';
 import { Site, code } from './fakes.mjs';
 
-const SAPP = new Uint8Array(readFileSync(new URL('../../assets/packages/sapp/SAPP-Z6III-0.2.1.bin', import.meta.url)));
+/** 合成的启动文件，登记成站内附带的那一份。 */
+const SAPP = bytesOf('new sapp');
+sapp.BUNDLED.sha256 = await sha256hex(SAPP);
 const TAG = [0x23, 0x6b, 0xbd];
 const seal = (data, at) => {
   put32(data, at, crc32(concat(data.subarray(0, at), data.subarray(at + 4))));
@@ -183,12 +185,13 @@ test('选错文件夹会被拦下', async () => {
 
 // ---- SAPP
 
-test('SAPP：修复恰好是一条指令', async () => {
+test('SAPP：没附带时说明原因，内容不符时不用', async () => {
   await sapp.verify(SAPP);
-  const old = SAPP.slice();
-  put32(old, sapp.FIX_OFFSET, sapp.FIX_BEFORE);
-  assert.equal(await sha256hex(old), sapp.ORIGINAL_SHA256);
-  await assert.rejects(sapp.verify(old), code('sapp-damaged'));
+  await assert.rejects(sapp.verify(bytesOf('old')), code('sapp-damaged'));
+  const { sha256 } = sapp.BUNDLED;
+  sapp.BUNDLED.sha256 = '';
+  await assert.rejects(sapp.verify(SAPP), code('sapp-missing'));
+  sapp.BUNDLED.sha256 = sha256;
 });
 
 test('制卡：其他启动文件改名保留', async () => {

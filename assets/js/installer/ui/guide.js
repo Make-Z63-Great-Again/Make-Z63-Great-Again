@@ -1,4 +1,4 @@
-// 进入 SAPP 的动画：插卡、按键开机、看指示灯、连接电脑，各自循环演示。
+// 进入 SAPP 的动画：插卡、按键开机、在相机屏幕上安装，各自循环演示。
 // 时刻与桌面版的 guide.tsx 相同，用浏览器自带的动画播放。
 
 import { h } from './dom.js';
@@ -17,39 +17,18 @@ const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
  * 返回元素出现时开始循环的函数。`tracks` 每项是 `[时刻 0–1, 值, 从这里到下一刻的缓动]`，
  * 首尾相接。系统要求减少动态效果时，直接停在 `still` 这一刻的样子。
  */
-const loop = (tracks, still = 0.85, duration = CYCLE, delay = 0) => (el) => {
+const loop = (tracks, still = 0.85, duration = CYCLE) => (el) => {
   for (const [name, track] of Object.entries(tracks)) {
     const css = CSS[name];
     if (calm()) el.style[name] = css(track.filter(([t]) => t <= still).at(-1)[1]);
     else {
-      el.animate(track.map(([offset, value, easing = smooth]) => ({ offset, easing, [name]: css(value) })), { duration, delay, iterations: Infinity });
+      el.animate(track.map(([offset, value, easing = smooth]) => ({ offset, easing, [name]: css(value) })), { duration, iterations: Infinity });
     }
   }
 };
 
 /** 在 `from`–`to` 之间从 a 变到 b，保持到接近一轮结束，再回到 a。 */
 const swing = (a, b, from, to) => [[0, a], [from, a], [to, b], [0.93, b], [1, a]];
-
-/** 指示灯亮的时长与间隔，毫秒，与 ZFlashCore 的节奏一致。 */
-const FLASH = 250;
-const BLINK = FLASH + 175;
-
-/** 指示灯：先在 `steady` 这段时间常亮，再从 `from` 一直闪到 `to`，中间不停顿。单位毫秒。 */
-function lampTrack(steady, [from, to], duration) {
-  const flashes = Array.from({ length: Math.floor((to - from) / BLINK) }, (_, i) => [from + i * BLINK, from + i * BLINK + FLASH]);
-  const at = (ms) => ms / duration;
-  const lit = [...(steady ? [steady] : []), ...flashes].flatMap(([on, off]) => [
-    [at(on), 0], [at(on + 30), 1], [at(off), 1], [at(off + 30), 0],
-  ]);
-  return [[0, 0], ...lit, [1, 0]];
-}
-/** 一直闪，不停。 */
-const blink = (delay) => loop({ opacity: lampTrack(null, [10, 10 + BLINK], BLINK + 20) }, 0.3, BLINK + 20, delay);
-
-/** 只在 `from`–`to` 毫秒之间显示。 */
-const during = (from, to, duration) => [
-  [0, 0], [from / duration, 0], [(from + 150) / duration, 1], [(to - 150) / duration, 1], [to / duration, 0], [1, 0],
-];
 
 const Layer = (art, onMount, ...kids) => h('div', { class: 'layer', onMount }, art && Art(art), kids);
 const At = (left, top, onMount, ...kids) => h('div', { class: 'at', style: `left:${left}px;top:${top}px`, onMount }, kids);
@@ -101,7 +80,7 @@ function InsertCard() {
   ];
 }
 
-/** 三个键依次亮起并保持，表示一直按住；然后开关转到 ON，背面的指示灯先常亮，再一直闪。 */
+/** 三个键依次亮起并保持，表示一直按住；然后开关转到 ON。 */
 function PowerOn() {
   const cycle = 7600;
   const play = (tracks) => loop(tracks, 0.5, cycle);
@@ -110,9 +89,6 @@ function PowerOn() {
     Layer('power-camera'),
     Layer('power-shutter-glow', light(0.19)),
     At(263.5, 151.9, play({ rotate: swing(0, 47, 0.31, 0.38) }), Art('power-collar')),
-    Layer('power-lamp', play({ opacity: lampTrack([3100, 4900], [5250, 5250 + 5 * BLINK], cycle) })),
-    Layer(null, play({ opacity: during(3100, 5000, cycle) }), Chip(330, 62, '指示灯先常亮')),
-    Layer(null, play({ opacity: during(5150, 7350, cycle) }), Chip(330, 62, '再一直闪烁')),
     Layer('power-afon', light(0.07), Chip(330, 30, 'AF-ON')),
     Layer('power-iso', light(0.13), Chip(330, 180, 'ISO')),
     Layer('power-shutter', light(0.19), Chip(330, 154, '快门')),
@@ -120,29 +96,31 @@ function PowerOn() {
   ];
 }
 
-/** 只有指示灯在变：先常亮一次，之后一直闪，不再回到常亮。其余保持开机时的样子。 */
-const STEADY = 2400;
-const swap = (from, to) => (el) => {
-  if (calm()) el.style.opacity = to;
-  else el.animate({ opacity: [from, to] }, { delay: STEADY, duration: 1, fill: 'both' });
-};
-const Lamp = () => [
-  Layer('power-camera'),
-  h('div', { class: 'at', style: 'left:263.5px;top:151.9px;rotate:47deg' }, Art('power-collar')),
-  Layer('power-lamp', blink(STEADY)),
-  Layer(null, swap(1, 0), Chip(330, 62, '先常亮')),
-  Layer(null, swap(0, 1), Chip(330, 62, '再一直闪烁')),
+const Key = (x, y, w, text, on) => h('span', { class: on ? 'key on' : 'key', style: `left:${x}px;top:${y}px;width:${w}px` }, text);
+const Line = (y, text, x) => h('span', { class: x ? 'line-at' : 'line-at mid', style: `left:${x ?? 0}px;top:${y}px` }, text);
+
+/** 依次出现的画面，前两项是这一屏要点的位置。文字与排布照着 SAPP v1.0 画，1024×682 缩到 384×256。 */
+const screens = (file) => [
+  [192, 193, Line(50, '免费软件声明'), Line(92, '该软件为免费软件（Freeware）'), Line(116, '请按确定继续'), Key(102, 176, 180, '确定', true)],
+  [192, 179, Line(12, 'M6GA Z6iii 机内 Loader 安装器', 12), Key(312, 6, 62, '关于'),
+    Line(54, '当前机内 EG 版本：2.01', 18), Line(80, '当前Loader版本：未安装', 18), Line(122, '请安装loader后再使用社区框架'),
+    Key(87, 162, 210, '安装 loader', true), Key(12, 210, 174, '导出NOR备份'), Key(198, 210, 174, '刷写EG固件')],
+  [192, 227, Key(12, 6, 62, '返回'), Line(12, '安装 Loader', 112),
+    h('span', { class: 'key on pick', style: 'left:12px;top:50px;width:360px' }, file), Key(80, 210, 224, '安装 zplugin 插件', true)],
+  [276, 189, Line(46, '安装 zplugin 插件'), Line(82, '将写入并回读校验'), Line(108, '请保持电源稳定，完成前勿关机'),
+    Key(33, 172, 150, '返回'), Key(201, 172, 150, '开始刷写', true)],
+  [null, null, Line(116, 'loader安装完成')],
 ];
 
-const PlugIn = () => [
-  Layer('usb-cable', loop({ translate: swing(-26, 0, 0.1, 0.32) })),
-  Layer('usb-camera'),
-  Layer('usb-lamp', blink()),
-  Layer('usb-tick', loop({ opacity: swing(0, 1, 0.46, 0.54) })),
-];
+/** SAPP 里的一屏，圆点反复点在该点的按钮上。 */
+function SappScreen(index, file) {
+  const [x, y, ...kids] = screens(file)[index];
+  return h('div', { class: 'lcd' }, kids,
+    x && h('i', { class: 'tap', style: `left:${x - 14}px;top:${y - 14}px`, onMount: loop({ opacity: swing(0, 1, 0.3, 0.42) }, 0.85, 2400) }));
+}
 
-const SCENES = { insert: InsertCard, power: PowerOn, lamp: Lamp, plug: PlugIn };
+const SCENES = { insert: InsertCard, power: PowerOn };
 
-/** 演示一个动作的画面。旁边的文字说的是同一件事，所以读屏时跳过。 */
-export const Stage = (scene) =>
-  h('div', { class: 'stage', key: scene, 'aria-hidden': 'true' }, h('div', { class: 'stage-in' }, SCENES[scene]()));
+/** 演示一个动作的画面：动画名，或者 SAPP 的第几屏。旁边的文字说的是同一件事，所以读屏时跳过。 */
+export const Stage = (scene, file) =>
+  h('div', { class: 'stage', key: scene, 'aria-hidden': 'true' }, h('div', { class: 'stage-in' }, SCENES[scene]?.() ?? SappScreen(scene, file)));

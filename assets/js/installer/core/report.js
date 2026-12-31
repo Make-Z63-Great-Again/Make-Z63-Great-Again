@@ -23,7 +23,6 @@ const FONT = '字体读取';
 const CORE = 'Core 读取并装入 Port';
 export const GROUPS = [MOMENTS, CORE, STAGES, PREPARE, CARD, FONT];
 export const isMoments = (group) => group === MOMENTS;
-export const isStages = (group) => group === STAGES;
 
 const OFF = '自动启动已关闭，没有加载插件';
 const ABORTED = '启动中途停止，没有加载插件';
@@ -463,12 +462,7 @@ function marked(data, mark) {
   return null;
 }
 
-/** `M6GA-Loader-v0.1.7-dev-r7.zplugin` 里的 `v0.1.7-dev-r7`。 */
-export const versionIn = (name) => /(?<![0-9a-z])v\d.*/i.exec(name.replace(/\.zplugin$/i, ''))?.[0] ?? null;
-/** 日志里的开发版只写 `v0.1.7`，文件名里可能还有 `-dev-r7`。 */
-const sameVersion = (inLog, inName) => inName === inLog || !!inName?.startsWith(`${inLog}-`);
-
-async function versions(card, out, loader) {
+async function versions(card, out) {
   const v = out.versions;
   const [present, binary] = [await onCard(card), await portFile(card)];
   const inLog = v.port.text;
@@ -495,25 +489,11 @@ async function versions(card, out, loader) {
     detail: [(v.core.text ? '版本来自日志，文件' : '') + where, v.core.detail].filter(Boolean).join('。'),
     sha256: core,
   };
-  const found = loader?.name && versionIn(loader.name);
-  if (v.loader.text) {
-    v.loader.detail = !loader?.name
-      ? '来自日志'
-      : sameVersion(v.loader.text, found)
-        ? `来自日志。相机里的文件是 ${loader.name}`
-        : `来自日志。${local(loader.ms)} 相机里是 ${loader.name}`;
-  } else if (!loader) {
-    v.loader.detail = '日志里没有 Loader 版本。在「刷写」页连接一次相机，再重新分析就会补上';
-  } else if (loader.name) {
-    v.loader = { text: found || loader.name, detail: `日志里没有，取自 ${local(loader.ms)} 相机里的 ${loader.name}`, sha256: null };
-  } else v.loader.detail = `${local(loader.ms)} 读取相机时，机内没有安装 Loader`;
+  v.loader.detail = v.loader.text ? '来自日志' : '日志里没有 Loader 版本，较新的 Port 才会写';
 }
 
-/**
- * 分析这张卡上的日志。卡只读。`loader` 是最近一次读到的机内 Loader `{name, ms}`，
- * 旧版 Port 的日志里没有它的版本。
- */
-export async function analyze(card, { loader = null, names = {}, installer = '' } = {}) {
+/** 分析这张卡上的日志。卡只读。 */
+export async function analyze(card, { names = {}, installer = '' } = {}) {
   const logs = (await cardLogs(card)).filter((l) => FILES.some((f) => sameName(f, l.name)));
   if (!logs.length) fail('no-logs', '这张卡上没有启动日志。请先用它在相机上启动一次，再插到电脑上');
   const files = FILES.flatMap((f) => logs.filter((l) => sameName(l.name, f)).map((l) => [f, l.text]));
@@ -521,7 +501,7 @@ export async function analyze(card, { loader = null, names = {}, installer = '' 
   if (files[0][0] === 'BOOTREC.TXT') await absent(card, names, out);
   out.atMs = Date.now();
   out.installer = installer;
-  await versions(card, out, loader);
+  await versions(card, out);
   return out;
 }
 

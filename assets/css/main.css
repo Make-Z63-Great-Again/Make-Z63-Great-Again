@@ -255,25 +255,6 @@ code { font-family: ui-monospace, SFMono-Regular, Consolas, Menlo, monospace; fo
 .prose.installer-release h3 { margin-top: 0; }
 .prose .installer-hint { margin-top: 6px; font-size: 14.5px; color: var(--muted); }
 .installer-release .btn { margin-top: 20px; }
-.installer-tabgroup { margin-top: 14px; }
-.installer-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; background: var(--bg); border: 1px solid var(--line); border-radius: 999px; }
-.installer-tabs button { font: inherit; color: var(--ink-2); background: transparent; border: 0; border-radius: 999px; padding: 10px 14px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-align: center; transition: background .15s, color .15s; }
-@media (hover: hover) { .installer-tabs button:hover { background: var(--panel); color: var(--ink); } }
-.installer-tabs button[aria-selected="true"] { background: var(--btn); color: var(--on-btn); }
-.installer-tabs strong { font-size: 15px; line-height: 1.35; font-weight: 650; }
-.installer-tabs span { font-size: 12.5px; line-height: 1.35; color: var(--muted); }
-.installer-tabs button[aria-selected="true"] span { color: var(--on-btn); opacity: .78; }
-.installer-panel { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 15.5px; }
-.installer-panel > :first-child { margin-top: 0; }
-.installer-panel > * + * { margin-top: 12px; }
-.installer-panel h4 { margin: 16px 0 0; font-size: 16px; font-weight: 650; }
-.installer-panel ol { margin-block: 12px 0; }
-.installer-panel ul { margin-block: 8px 0; }
-.installer-panel pre { font-size: 13.5px; line-height: 1.55; margin: 10px 0; background: var(--bg); border: 1px solid var(--line); }
-.installer-shots { display: grid; gap: 12px; margin-top: 10px; }
-.installer-shots a { display: block; }
-.installer-shots figure { margin: 0; display: grid; gap: 6px; }
-.installer-shots figcaption { font-size: 13px; color: var(--muted); line-height: 1.5; }
 .prose .installer-files { list-style: none; padding: 0; display: grid; gap: 8px; }
 .installer-note { background: var(--bg); border: 1px solid var(--line); padding: 12px 14px; border-radius: 10px; font-size: 14.5px; color: var(--ink-2); }
 .installer-actions { margin-top: 16px; }
@@ -320,6 +301,13 @@ code { font-family: ui-monospace, SFMono-Regular, Consolas, Menlo, monospace; fo
 .prose { font-size: 16.5px; }
 .prose > * + * { margin-top: 14px; }
 .prose h2 { font-size: 24px; margin-top: 44px; }
+.stepped > div:not(.step-go) { min-height: 260px; }
+.stepped > div:not(.step-go) > * + * { margin-top: 14px; }
+.stepped h2 { margin-top: 0; outline: none; }
+.step-count { color: var(--muted); font-size: 14px; }
+.step-go { display: flex; justify-content: space-between; gap: 12px; }
+.step-go > :not(:first-child) { margin-left: auto; }
+.step-go [hidden] { display: none; }
 .prose h3 { font-size: 19px; margin-top: 30px; }
 .tech .prose { font-size: 15.5px; } .tech .prose h2 { font-size: 18px; margin-top: 28px; }
 .prose ul, .prose ol { padding-left: 1.5em; } .prose li + li { margin-top: 6px; } .prose li > p + * { margin-top: 10px; }
@@ -381,7 +369,6 @@ code { font-family: ui-monospace, SFMono-Regular, Consolas, Menlo, monospace; fo
   .features { grid-template-columns: minmax(0, 1fr); }
   .feature { align-items: flex-start; }
   .filters { gap: 8px; } .filters button { padding: 12px; }
-  .installer-tabs { border-radius: 22px; } .installer-tabs button { border-radius: 18px; padding: 9px 10px; }
   .guide-list a { grid-template-columns: minmax(0, 1fr); } .who { grid-column: 1; grid-row: auto; }
   .repos { justify-items: start; }
   .prose table, .prose tbody, .prose tr, .prose td { display: block; }

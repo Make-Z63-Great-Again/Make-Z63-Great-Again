@@ -129,6 +129,9 @@
 .tabs button { padding: 7px 16px; border: 0; border-radius: 8px; background: none; color: var(--ink-2); font: inherit; font-size: 15px; cursor: pointer; white-space: nowrap; }
 @media (hover: hover) { .tabs button:hover { color: var(--ink); } }
 .tabs [aria-selected="true"] { background: var(--bg); color: var(--ink); font-weight: 650; }
+.channels { border-radius: 999px; }
+.channels button { flex: 1 1 0; display: grid; justify-items: center; gap: 1px; padding: 9px 18px; border-radius: 999px; white-space: normal; }
+.channels small { color: var(--muted); font-size: 13px; font-weight: 400; }
 .tabs-steps { flex-wrap: wrap; background: none; padding: 0; gap: 8px; }
 .tabs-steps button { display: flex; align-items: center; gap: 8px; padding: 7px 14px 7px 8px; }
 .tabs-steps [aria-selected="true"] { background: var(--panel); }
@@ -204,43 +207,40 @@
 .guide :is(th, td) { padding: 7px 12px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
 
 /* 刷写 */
-.step-count { color: var(--muted); font-size: 15px; }
-#page-flash { gap: 14px; }
-.choices { display: grid; gap: 10px; }
-.choice { display: flex; align-items: center; gap: 16px; width: 100%; padding: 14px 18px; border: 1.5px solid var(--line); border-radius: 12px; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
-.choice > div, .choice > span:not(.mark, .tag) { flex: 1; }
-.choice strong { display: block; }
-.choice { transition: background .25s, border-color .2s, scale .25s var(--ease); }
-@media (hover: hover) { .choice:hover:not(:disabled) { border-color: var(--main); } }
-.choice:active:not(:disabled) { scale: .985; }
-.choice[aria-pressed="true"] { border-color: var(--main); background: var(--tint); }
-.choice:disabled { opacity: .55; cursor: default; }
-.move { display: grid; justify-items: start; gap: 14px; }
 .stage { display: grid; place-items: center; min-height: 302px; padding: 16px; border-radius: 16px; background: var(--panel); overflow: hidden; }
 .stage-in { position: relative; width: 440px; height: 270px; }
 .stage-in .art { max-width: none; overflow: visible; }
-.stage-hints { place-items: center start; align-content: center; gap: 10px; padding: 24px; }
 .layer { position: absolute; inset: 0; }
 .at { position: absolute; }
 .clip { overflow: hidden; }
+.walk { display: grid; gap: 20px; }
+.walk-at { display: flex; align-items: center; gap: 14px; color: var(--muted); font-size: 14px; }
+.dots { display: flex; gap: 6px; }
+.dots i { width: 6px; height: 6px; border-radius: 3px; background: var(--line); transition: width .25s var(--ease), background-color .25s; }
+.dots .past { background: var(--muted); }
+.dots .on { width: 22px; background: var(--main); }
+.walk-step { display: grid; gap: 18px; }
+.walk-text { display: grid; align-content: start; gap: 6px; min-height: 88px; }
+.walk-text h2 { font-size: 22px; }
+.walk .stage { height: 302px; }
+.walk .walk-help { place-items: center start; align-content: center; gap: 14px; }
+.walk-help li { padding: 0 32px; }
+.words { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.words b { padding: 12px 20px; border-radius: 12px; background: var(--bg); font-size: 18px; }
+.walk .gap { flex: 1; }
+.lcd { position: absolute; left: 28px; top: 7px; width: 384px; height: 256px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #101010; color: #ececec; font-size: 14px; }
+.lcd span { position: absolute; line-height: 20px; white-space: nowrap; }
+.lcd .mid { right: 0; text-align: center; }
+.lcd .key { display: grid; place-items: center; height: 34px; border: 1px solid #777; }
+.lcd .on { border-color: #ececec; background: #ececec; color: #101010; }
+.lcd .pick { place-items: center start; padding: 0 8px; overflow: hidden; }
+.tap { position: absolute; width: 28px; height: 28px; border: 2px solid var(--main); border-radius: 50%; background: color-mix(in srgb, var(--main) 45%, transparent); }
 .chip { position: absolute; padding: 1px 9px; border-radius: 6px; background: var(--ink); color: var(--bg); font-size: 13px; white-space: nowrap; }
-.flow { display: grid; }
-.flow > li { position: relative; display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 14px; padding-bottom: 18px; color: var(--muted); }
-.flow > li:not(:last-child)::before { content: ""; position: absolute; left: 11px; top: 26px; bottom: 0; width: 2px; background: var(--line); }
-.flow .flow-now { color: var(--ink); font-weight: 650; }
-.flow .flow-done { color: var(--ink-2); }
-.flow .flow-failed, .flow .flow-unsure { color: var(--ink); }
-.flow-dot { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; }
-.flow-wait .flow-dot::before { content: ""; width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--main-soft); }
-.flow-much { margin-left: 12px; font-size: 14px; font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
-.meter { display: block; height: 6px; margin-top: 8px; border-radius: 3px; background: var(--track); overflow: hidden; }
-.meter i { display: block; height: 100%; background: var(--fill); transition: width .2s; }
 
 /* 贴在底部的消息和步骤按钮 */
 .dock { position: sticky; bottom: 0; z-index: 5; margin-top: auto; background: var(--bg); }
 .notices { display: grid; gap: 8px; }
 .notices:not(:empty) { padding-block: 10px; }
-.wizard-bar { padding-block: 14px; border-top: 1px solid var(--line); }
 
 /* 弹出的内容 */
 .confirm { width: min(500px, calc(100vw - 32px)); padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--bg); color: var(--ink); }
@@ -275,11 +275,13 @@
   .detail-head { flex-wrap: wrap; }
   .stage { min-height: 0; padding: 12px 0; }
   .stage-in { zoom: .72; }
+  .walk .stage { height: 226px; }
+  .walk .walk-help { height: auto; min-height: 226px; }
+  .walk-help li { padding: 0 20px; }
   .tour { right: 16px; bottom: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .spin { animation-duration: 3s !important; }
-  .meter i { transition: none; }
 }
 
 /* 动效：换页、消息和弹窗出现时交代从哪里来；当前项的底色滑过去。 */
@@ -293,7 +295,6 @@
   .mark-ok path { stroke-dasharray: 14; animation: draw .45s ease-out .15s backwards; }
   .confirm[open], .tour { animation: pop-in .4s var(--ease) backwards; }
   .confirm::backdrop { animation: fade-in .3s backwards; }
-  .flow-now .flow-dot { animation: pulse 1.8s ease-out infinite; }
   .theme-shot img { transition: scale .6s var(--ease); }
   @media (hover: hover) { .themes li:hover .theme-shot img { scale: 1.02; } }
   .theme-screen > div { animation: fade-in .35s; }
@@ -312,6 +313,7 @@
   }
   #installer .side nav::before { background: var(--main); }
   .tabs:not(.tabs-steps)::before { background: var(--bg); }
+  .channels.channels::before { border-radius: 999px; }
   :is(.side nav a[aria-current], .tabs:not(.tabs-steps) [aria-selected="true"]) { anchor-name: --now; background: none; }
 }
 @media (prefers-reduced-motion: reduce) { :is(.side nav, .tabs)::before { transition: none; } }
@@ -320,4 +322,3 @@
 @keyframes pop-in { from { opacity: 0; translate: 0 20px; scale: .97; } }
 @keyframes fade-in { from { opacity: 0; } }
 @keyframes draw { from { stroke-dashoffset: 14; } to { stroke-dashoffset: 0; } }
-@keyframes pulse { from { box-shadow: 0 0 0 0 var(--spot); } to { box-shadow: 0 0 0 10px transparent; } }

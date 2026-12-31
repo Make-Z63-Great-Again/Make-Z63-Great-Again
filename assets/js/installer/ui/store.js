@@ -12,14 +12,12 @@ export const TARGET = `${MODEL} ${FIRMWARE}`;
 export const env = {
   /** 官方发布，见 core/release.js 的 `browserWeb`。 */
   web: null,
-  /** 站内的修复版 SAPP。 */
+  /** 站内的 SAPP。 */
   sapp: async () => { throw new Error('没有 SAPP'); },
-  /** 相机的端口：`ports()`、`ask()`、`open(port)`。 */
-  serial: null,
   /** 把文件交给用户下载。 */
   save: () => {},
-  /** 浏览器能不能读写存储卡、连接相机。 */
-  support: { card: true, serial: true },
+  /** 浏览器能不能读写存储卡。 */
+  support: { card: true },
   storage: typeof localStorage === 'undefined' ? null : localStorage,
 };
 
@@ -41,8 +39,6 @@ export function keep(key, value) {
 }
 
 export const page = signal('status');
-/** 刷写向导停在哪一步：`start`、`file` 或 `write`。换页后仍然保留。 */
-export const flashStep = signal('start');
 /** 插件页在看市场 `market`、卡上的插件 `mine`，还是某个插件的详情。 */
 export const pluginTab = signal('market');
 export const pluginDetail = signal(null);
@@ -53,10 +49,6 @@ export const themeDetail = signal(null);
 export function go(to) {
   if (to !== page() && notice()?.tone === 'ok') notice.set(null);
   page.set(to);
-}
-export function openFlash(step) {
-  flashStep.set(step);
-  go('flash');
 }
 export function openPlugins(tab) {
   pluginTab.set(tab);
@@ -72,8 +64,6 @@ export const status = signal(null);
 export const notice = signal(null);
 /** 正在对存储卡做的操作；同一时刻只做一件事。 */
 export const busy = signal(null);
-/** 正在对相机做的操作，与存储卡互不影响。 */
-export const cameraBusy = signal(null);
 
 export const say = (tone, text, undo) => notice.set({ tone, text, undo });
 export const reason = (error) => wrap(error).message;
@@ -105,9 +95,9 @@ export async function logged(action, work, describe = () => '完成') {
  * 运行一个操作，失败时把原因显示在页面下方。返回是否成功。
  * `quiet`：不是用户点的，留着已有的消息。
  */
-export async function act(name, work, quiet = false, lane = busy) {
-  if (lane()) return false;
-  lane.set(name);
+export async function act(name, work, quiet = false) {
+  if (busy()) return false;
+  busy.set(name);
   if (!quiet) notice.set(null);
   try {
     await work();
@@ -117,7 +107,6 @@ export async function act(name, work, quiet = false, lane = busy) {
     say('bad', reason(error));
     return false;
   } finally {
-    lane.set(null);
+    busy.set(null);
   }
 }
-export const actCamera = (name, work, quiet = false) => act(name, work, quiet, cameraBusy);
