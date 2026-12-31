@@ -31,13 +31,18 @@ function open(view = '') {
   meter.hidden = false;
   cover.inert = true;
   stage.classList.add('is-loading');
-  const total = Number(stage.dataset.files);
+  const total = Number(stage.dataset.bytes);
   const bar = meter.querySelector('progress');
   const count = setInterval(() => {
-    try { bar.value = Math.min(0.96, frame.contentWindow.performance.getEntriesByType('resource').length / total); } catch { /* 还没有开始载入 */ }
+    try {
+      const done = frame.contentWindow.performance.getEntriesByType('resource').reduce((sum, file) => sum + file.encodedBodySize, 0);
+      bar.value = Math.min(0.96, done / total);
+    } catch { /* 还没有开始载入 */ }
   }, 150);
+  const slow = setTimeout(() => { meter.querySelector('span').textContent = '还在下载，网速慢时要多等一会儿'; }, 12000);
   frame.addEventListener('load', () => {
     clearInterval(count);
+    clearTimeout(slow);
     bar.value = 1;
     stage.classList.replace('is-loading', 'is-open');
     stage.scrollIntoView({ block: 'start' });
