@@ -1,4 +1,4 @@
-// 全站的小动效：首屏的快门、文档目录和换页时的标题过渡。没有这个文件，内容照样完整。
+// 全站的小动效：首屏的快门、文档目录。没有这个文件，内容照样完整。
 {
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -96,18 +96,4 @@
     addEventListener('scroll', mark, { passive: true });
     mark();
   }
-
-  // ── 从列表进入详情时，名称移动到标题的位置 ──
-  document.addEventListener('click', (e) => {
-    const name = e.target.closest?.('.feature, .guide-list a')?.querySelector('strong');
-    if (!name) return;
-    document.querySelectorAll('[data-leaving]').forEach((el) => { el.style.viewTransitionName = ''; });
-    name.dataset.leaving = '';
-    name.style.viewTransitionName = 'title';
-  });
-  // 从缓存里退回列表时去掉，免得下次重名。
-  addEventListener('pageshow', () => document.querySelectorAll('[data-leaving]').forEach((el) => {
-    el.style.viewTransitionName = '';
-    delete el.dataset.leaving;
-  }));
 }

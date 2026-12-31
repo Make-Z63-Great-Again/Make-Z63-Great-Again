@@ -331,7 +331,9 @@ code { font-family: ui-monospace, SFMono-Regular, Consolas, Menlo, monospace; fo
 .back a { color: var(--muted); text-decoration: none; font-size: 15px; }
 .back a:hover { color: var(--ink); text-decoration: underline; }
 .doc { position: relative; }
-.doc h1 { view-transition-name: title; font-size: clamp(30px, 4vw, 44px); }
+/* 宽度贴着文字，过渡时大小字才对得上。 */
+:is(.feature, .guide-list) strong { width: fit-content; }
+.doc h1 { width: fit-content; view-transition-name: title; font-size: clamp(30px, 4vw, 44px); }
 .doc .epigraph-centered {
   max-width: 30rem;
   margin-inline: auto;
@@ -454,6 +456,10 @@ code { font-family: ui-monospace, SFMono-Regular, Consolas, Menlo, monospace; fo
 
   ::view-transition-old(root) { animation: leave .18s ease-in both; }
   ::view-transition-new(root) { animation: enter .4s var(--ease) .06s both; }
+  /* 从列表进出详情：名称由过渡带着走，两边的标题不再各自入场；退回时详情页向下退开，列表原地显现。 */
+  .is-carried :is(.page-head h1, .page-head .lead, .doc > h1), .is-carried .mix i { animation: none; }
+  .is-returning::view-transition-old(root) { animation: sink .18s ease-in both; }
+  .is-returning::view-transition-new(root) { animation: show .3s ease-out .1s both; }
   /* 筛选时只有条目在动，页面其余部分不跟着闪。 */
   .is-sorting::view-transition-old(root) { display: none; }
   .is-sorting::view-transition-new(root) { animation: none; }
@@ -475,5 +481,7 @@ code { font-family: ui-monospace, SFMono-Regular, Consolas, Menlo, monospace; fo
 @keyframes card-up { from { translate: 0 60px; } }
 @keyframes develop { from { opacity: .2; filter: saturate(0) brightness(1.3); } }
 @keyframes leave { to { opacity: 0; } }
+@keyframes sink { to { opacity: 0; translate: 0 12px; } }
+@keyframes show { from { opacity: 0; } }
 @keyframes enter { from { opacity: 0; translate: 0 12px; } }
 ::selection { background: var(--main-soft); color: var(--ink); }
