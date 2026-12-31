@@ -1,0 +1,9 @@
+v0.4.0-alpha.5 cold cycle=0 loader_start_uptime_ms=1200 source=BOOTPKG.BIN package_rc=0/ok
+versions port=v0.4.0-alpha.5 loader=v0.1.7 core=unknown core_headers=1.0.0 core_port_abi_required=3
+count=5 worker=0:none,1:loading,2:active,3:stopping,4:stopped,5:fault,6:finished
+#1 cfgmenu load=0/ok worker=2 rc=0/ok rows=2 menu=0/ok dispatch_ms=15
+#2 vidrate load=0/ok worker=2 rc=0/ok rows=5 menu=0/ok dispatch_ms=5
+#3 theme load=12/empty worker=0 rows=0 menu=0/ok dispatch_ms=0
+#4 rawprec load=0/ok resident=2 rc=0/ok rows=1 menu=0/ok dispatch_ms=0
+#5 fn3 load=4/budget worker=0 rows=0 menu=0/ok dispatch_ms=0
+menu: 1=bad descriptor or control for place 2=duplicate id 4=slots full 5=lock busy

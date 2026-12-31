@@ -1,0 +1,130 @@
+{
+ "repos": {
+  "M6GA-Loader": [
+   {
+    "tag_name": "v0.1.8",
+    "prerelease": true,
+    "published_at": "2026-12-28T17:00:32Z",
+    "body": "> [!WARNING]\n> **v0.1.8 存在稳定性问题，已改为预发布版。** 建议使用正式版 [v0.1.7](https://github.com/Make-Z63-Great-Again/M6GA-Loader/releases/tag/v0.1.7)。\n\nM6GA-Loader v0.1.8 面向 Nikon Z6III C2.01，基于 A10（T13，提交 8ded233）。Loader ABI 为 3，本版透传版本号 v0.1.8。\n\n本版包含 P1 有界目录预读、启动交接优化、插卡状态处理与 T13 启动诊断。构建启用 `--p1 --boot-timing`。\n\n验证记录\n\n- 宿主测试 35 项通过，公开导出检查 0 违规。\n- 新构建的 v0.1.8 在 exFAT QEMU 冷启动通过，12 个插件运行，字体就绪，版本号透传正确。QEMU 时间不代表真机耗时。\n- A10 原始二进制有一次真机冷启动记录，Core 入口 1862 ms，插件加载完成 1910 ms。P1 预读一次、缓存命中零次。\n- 本版为调整版本号后的重新构建，尚未在真机验证。双卡、拔插、热恢复及 PTP 场景仍需验证。近期一次 T16 热启动出现 budget 错误，原因尚未确认，不能据此认定 A10 存在或不存在同一问题。\n\n## 两种加载方式（任选其一）\n\n1. **ZFlashKit** · 使用 CFexpress B 卡和 SAPP 加载 `M6GA_C201_Loader_v0.1.8.zplugin`。\n2. **机内固件升级** · 使用 `z63-c201.z63diff` 和 Nikon Z6III C2.01 原厂包在电脑上合成完整固件。可使用 SD 卡，无需 CFexpress 卡。\n\n### 从差分合成固件\n\n下载本页的 Source code (zip) 并解压，将原厂 `Z6_3_0201.bin` 和差分放在 `loader.py` 所在目录。使用 Python 3.11 或更高版本在该目录运行以下命令，输出文件须不存在。\n\n```sh\npython3 loader.py apply --profile profiles/z63-c201.toml --original Z6_3_0201.bin --patch z63-c201.z63diff --output restored/Z6_3_0201.bin\n```\n\n核对输出的 `modified_sha256` 与下表的合成固件摘要。若校验失败或摘要不符，请停止。机内升级只使用 `restored/Z6_3_0201.bin`，请勿将差分直接用于升级。运行时与插件需另行准备。\n\n**验证范围** · 已确认源码构建与发布补丁回放生成的 EG 逐字节一致，其他四个组件未变，差分还原结果与重封包逐字节一致。修改版仍标为 C2.01，机身可能拒绝同版本升级。此包尚未通过真机升级验证。上一正式版 [v0.1.7](https://github.com/Make-Z63-Great-Again/M6GA-Loader/releases/tag/v0.1.7) 仍可下载。\n\n### SHA-256\n\n| 文件 | SHA-256 |\n| --- | --- |\n| `M6GA_C201_Loader_v0.1.8.zplugin` | `1087754aae141f20867ae249c11ed747d84e3ea3d8f675b7b28e4c7b1d2e9c40` |\n| `z63-c201.z63diff` | `1c369db50ccabdecf25fe579bef7220cb51055c78336ce67172c312e11231d66` |\n| 原厂包 | `2369c01dcc194c1b9517e91ad2ee8bab8ff03cf52635473404ce8553b59ce131` |\n| 合成固件 | `cce1eb1e86eafd736f869fe6c800f49badf273f8cf65e72675ac2db2e7249dd9` |\n",
+    "assets": [
+     {
+      "name": "M6GA_C201_Loader_v0.1.8.zplugin",
+      "digest": "sha256:1087754aae141f20867ae249c11ed747d84e3ea3d8f675b7b28e4c7b1d2e9c40"
+     }
+    ]
+   },
+   {
+    "tag_name": "v0.1.7",
+    "prerelease": false,
+    "published_at": "2026-12-28T07:16:43Z",
+    "body": "**正式发布版（`v0.1.7`）**：适用于 Nikon Z6III C2.01，兼容 [`M6GA-Fenestra v0.4.0+`](https://github.com/Make-Z63-Great-Again/M6GA-Fenestra/releases) / [`v0.5.0-beta.1`](https://github.com/Make-Z63-Great-Again/M6GA-Fenestra/releases/tag/v0.5.0-beta.1)（交接身份 `P_236BBD`，ABI 3，版本号透传 `0x00010700`）。\n\n### 主要改动（相对 `v0.1.5`）\n- **USB 供电唤醒与空启防重入（`v0.1.7`）**：\n  - 充电期间若先收到 `APP_READY`，电源恢复后即使仅收到取消关机事件（16），空闲状态的 Loader 也能继续正常启动。\n  - 关机时清理空闲状态下的旧事件，忽略重复通知，防止二次创建启动任务。\n- **撤回实验性启动提速改动**：\n  - 合并 PR #5，仅保留经验证的 USB 供电唤醒修复与 `v0.1.6` 稳态基线，确保冷启动与双卡兼容性优先。\n- **启动门控与零拷贝安全读取（源自 `v0.1.6`）**：\n  - 挂卡先到时仅记录事件，等待原厂 `APP_READY` 才允许启动读卡任务（挂卡确认期 `150 ms`，仅盘状态保留 `500 ms`）。\n  - `BOOT.BIN` 每次最多直读 `64 KiB`，遇到短读最多中转 `511 B` 恢复对齐；Core 接口继续保留独立的 `32 KiB` 中转缓冲区。\n  - 主机打包器按完整文件严格检查 `16 MiB` 上限，并拒绝重复或未严格递增的 PIE 重定位项。\n- **版本号透传**：\n  - 保持 `FX_CARD_BOOT_FLAG_LOADER_VERSION`（bit 7）与 `FX_LOADER_VERSION_PACK(0, 1, 7, 0) = 0x00010700`，供运行时在「关于 Fenestra」及 `BOOTDIAG.TXT` / `LOADTIME.TXT` 中识别显示 `v0.1.7`。\n\n### 验证\n- 宿主机单测 `tests`：**29/29 通过**。\n- 公开导出脱敏检查 `tools/check_public_export.py`：**0 违规**（62 个 UTF-8 文本文件）。\n- 离线构建与双向回放校验：`loader_bytes = 8,080 / 8,192 B`（余 `112 B`），`from-raw.bi` 与 `from-patch.bi` 逐字节一致（`8bc94159...`）。\n- 产物与已完成 QEMU 冷启及 USB 早唤醒验证（`phase=4, stage=8, result=0`）的 `cb5675d` 构建逐字节一致。\n\n## 两种加载方式（任选其一）\n\n1. **ZFlashKit** · 使用 CFexpress B 卡和 SAPP 加载 `z63-ultra-c201-loader.zplugin`。\n2. **机内固件升级** · 使用 `z63-c201.z63diff` 和 Nikon Z6III C2.01 原厂包在电脑上合成完整固件。可使用 SD 卡，无需 CFexpress 卡。\n\n### 从差分合成固件\n\n下载本页的 Source code (zip) 并解压，将原厂 `Z6_3_0201.bin` 和差分放在 `loader.py` 所在目录。使用 Python 3.11 或更高版本在该目录运行以下命令，输出文件须不存在。\n\n```sh\npython3 loader.py apply --profile profiles/z63-c201.toml --original Z6_3_0201.bin --patch z63-c201.z63diff --output restored/Z6_3_0201.bin\n```\n\n核对输出的 `modified_sha256` 与下表的合成固件摘要。若校验失败或摘要不符，请停止。机内升级只使用 `restored/Z6_3_0201.bin`，请勿将差分直接用于升级。运行时与插件需另行准备。\n\n**验证范围** · 已确认源码构建与发布补丁回放生成的 EG 逐字节一致，其他四个组件未变，差分还原结果与重封包逐字节一致。修改版仍标为 C2.01，机身可能拒绝同版本升级。此包尚未通过真机升级验证。\n\n### SHA-256\n```text\nec35cb0a321d03bd34e598da9be13cfb97068c944ca9422788d3c2e57686db22  bootstrap.bin (8080 B)\n51e061e94ec410514b989c40e768634d049d203fa39dd85da9a8c7a568f23f33  z63-ultra-c201-loader.zplugin (32169 B)\n8bc9415953a1da2107f781a187bd8f72e41255150eb4a2dedbdcf0aad3619f89  eg2010_0201i0.bi (injected, 88830367 B)\n2369c01dcc194c1b9517e91ad2ee8bab8ff03cf52635473404ce8553b59ce131  Z6_3_0201.bin (原厂包)\naaef17fb1d1341ef9e67e6844184e3fdd068922d8ef54535f652ee2dc3171b8c  z63-c201.z63diff (v0.1.7)\n6ce6e3019eabac1a7f4173f0a52c91ddfcb36e329bfb4fd06d016718de1bc51a  restored/Z6_3_0201.bin (v0.1.7 合成固件)\n```\n",
+    "assets": [
+     {
+      "name": "z63-ultra-c201-loader.zplugin",
+      "digest": "sha256:51e061e94ec410514b989c40e768634d049d203fa39dd85da9a8c7a568f23f33"
+     }
+    ]
+   }
+  ],
+  "M6GA-Plugins": [
+   {
+    "tag_name": "v0.4.0-beta.1",
+    "prerelease": true,
+    "published_at": "2026-12-26T10:53:52Z",
+    "body": "与 **`M6GA-Fenestra v0.4.0-beta.1`**（Z6III C2.01）配套发布的插件公测包。\n\n### 包含内容\n解压后将 `FENESTRA/` 覆盖到存储卡根目录即可（自动适配 CFexpress `A:` 与 SD `B:`）：\n\n- **`FENESTRA/PLUGINS/lang_switch.wlm`**（v0.1.0）：多语言解锁\n- **`FENESTRA/PLUGINS/grid_unlock.wlm`**（v0.1.0）：取景参考线比例解锁（d16/g17）\n- **`FENESTRA/PLUGINS/shutter.wlm`**（v0.3.0）：自定义快门声（接入原厂「相机声音 › 类型」菜单，支持自动遍历 `FENESTRA/SHUTTER_SOUND/` 与试听，无需额外配置文件）\n- **`FENESTRA/PLUGINS/vorient.wlm`**（v0.1.0）：视频方向元数据（录制开始时锁定姿态并写入带 `tx`/`ty` 平移的标准矩阵）\n- **`FENESTRA/SHUTTER_SOUND/HAJIMI.WAV`**：默认示例快门声\n\n### 注意事项\n- 以上插件默认状态均为关闭，开机后请到相机「设定菜单 › 扩展功能」中按需开启。\n- 当前尚未包含 `qr_scan` 插件；如需该功能请暂用 `Z63RT v0.1.5`。\n\n### 校验信息（SHA-256）\n\n| 文件 | 大小 | SHA-256 |\n|---|---|---|\n| `FENESTRA/PLUGINS/grid_unlock.wlm` | 21,287 B | `81cd0f27fa512d50a0978dbaa11998951633a14d01cc81d2ec5700f960239850` |\n| `FENESTRA/PLUGINS/lang_switch.wlm` | 22,024 B | `82136cecf3bbf95df1a1f0c1aaa3ea64231911f7b031abec789030b9b40404c2` |\n| `FENESTRA/PLUGINS/shutter.wlm` | 31,045 B | `375ba6e6fe5a7b53f4c0e5248db12c5ef1b6e1ebd6c24b0caeb279f3251c58bb` |\n| `FENESTRA/PLUGINS/vorient.wlm` | 21,291 B | `6d624e8f3f0a4288ef78ac85e34c5117e551256973d2cd302a0617e52f100cd7` |\n| `FENESTRA/SHUTTER_SOUND/HAJIMI.WAV` | 109,484 B | `e221cc14d11a326cef05f02a971011e2c352682a90f91444ef805edba9054e22` |\n\n> 配套 Port 版本：[M6GA-Fenestra v0.4.0-beta.1](https://github.com/Make-Z63-Great-Again/M6GA-Fenestra/releases/tag/v0.4.0-beta.1)",
+    "assets": [
+     {
+      "name": "M6GA-Plugins-v0.4.0-beta.1.zip",
+      "digest": "sha256:11a637b5b1d6644db794e5aef5011b1fb67e7bcb0da5abcb556cd98fa2cdb6d1"
+     },
+     {
+      "name": "SHA256SUMS.txt",
+      "digest": "sha256:09dbf1d939a0a66f5ff8c639b61ccfcafc27a834ae009d4e3b40cf099e1ee2be"
+     }
+    ]
+   },
+   {
+    "tag_name": "nraw_tier-v0.3.0-beta.1",
+    "prerelease": true,
+    "published_at": "2026-12-28T07:12:01Z",
+    "body": "**`nraw_tier` 独立预发布版（Pre-release）**：提供 Nikon Z6III C2.01 的 N-RAW 压缩档位扩展插件（`High / Fine / Normal / Basic`）。本版本为独立 Pre-release，**暂未合入 `M6GA-Plugins` `main` 分支**。\n\n### 配套要求\n- 机型 / 固件：**Nikon Z6III C2.01**\n- 运行时底座：[`M6GA-Fenestra v0.5.0-beta.1`](https://github.com/Make-Z63-Great-Again/M6GA-Fenestra/releases/tag/v0.5.0-beta.1)（需 `camera.video.codec_nraw` v2、`z63.menu` v3、`camera.card.config` v1）\n- 启动器：[`M6GA-Loader v0.1.7`](https://github.com/Make-Z63-Great-Again/M6GA-Loader/releases/tag/v0.1.7)（或 `v0.1.5+`）\n\n### 功能与菜单入口\n- **扩展开关（默认关闭）**：`设定菜单 › 扩展功能 › 视频功能 › N-RAW 档位`\n- **原厂菜单选择**：`视频拍摄菜单 › 视频品质（N-RAW）`，按原厂顺序提供 **`高品质 → 精细 → 标准 → 基本`**（英文界面 `High → Fine → Normal → Basic`），父页右侧实时联动显示 `Fine` / `Basic`（选回原厂恢复 `HIGH` / `NORM`）。\n- 仅在内存与存储卡中运行，不写入机身闪存 / NVM。\n\n### 安装方式\n- 解压 `M6GA-Plugin-nraw_tier-v0.3.0-beta.1.zip`，将 `FENESTRA/PLUGINS/nrawtier.wlm` 复制到存储卡对应路径（也可直接下载单个 `nrawtier.wlm` 放入 `FENESTRA/PLUGINS/`）。\n- 若使用合并 `BOOTPKG.BIN` 启动包，请通过配套 Port 工具重新打包。\n\n### 已知待复测项（Pre-release 提示）\n- **切档偶发死机重启**：上轮内测中有反馈在原厂画质页切换档位时偶发重启；本版已合入延迟确认防覆盖修复（`901c214`，宿主机连续 32 轮切换回放通过），真机稳定性仍在持续复测。\n- **「我的菜单」外显固定显示 `MOV`**：将「视频文件类型」加入「我的菜单」后右侧外显不刷新的现象属于 Port 底座克隆页虚表已知限制，待底座侧修复。\n\n### 校验信息（SHA-256）\n\n| 文件 | 大小 | SHA-256 |\n|---|---|---|\n| `FENESTRA/PLUGINS/nrawtier.wlm` | 9,563 B | `7675f155b722a06f4be45230d5613b9b9997917b37999e58f27ab96bf1eef11a` |\n| `M6GA-Plugin-nraw_tier-v0.3.0-beta.1.zip` | 6,931 B | `3e61d75e8ad126b81db57624d1a5e5c392a9455aa28f9dc15126c21eeb7411ef` |\n\n> 构建环境：基于 `M6GA-Fenestra v0.5.0-beta.1`（`522f6b35`）交叉编译，宿主机单测 3/3 通过，`check_public_export.py` 0 违规（84 个 UTF-8 文本文件），5 个平台目标预检全部通过。\n",
+    "assets": [
+     {
+      "name": "M6GA-Plugin-nraw_tier-v0.3.0-beta.1.zip",
+      "digest": "sha256:3e61d75e8ad126b81db57624d1a5e5c392a9455aa28f9dc15126c21eeb7411ef"
+     },
+     {
+      "name": "SHA256SUMS.txt",
+      "digest": "sha256:60bcda1843f083758015c7fea63d77bf0e7826e5ac0368f4ba41b2affb1f0870"
+     }
+    ]
+   }
+  ],
+  "M6GA-Fenestra": [
+   {
+    "tag_name": "v0.5.2-beta.3",
+    "prerelease": true,
+    "published_at": "2026-12-28T17:41:54Z",
+    "body": "**Z6III C2.01 Public Beta (`v0.5.2-beta.3`)**\n\n基于 `v0.5.2-beta.2`（不含任何彩蛋），修复第三轮内测日志与真机截图暴露的 5 项关键问题，并配套更新 `M6GA-Plugins`（`dev`）。\n\n### 主要修复与更新\n- **修复多插件并发启动 `load=4/budget` 内存枯竭**：\n  - 非回收常驻静态插件改为复用 `fx_port_allocate_session()` 预留池，避免挤占普通堆。\n  - 静态启动包 `FXBPKG02` 在遇到 `FX_BUDGET` 且仍有预载主体时，等待已启动 worker 就绪后通过 `fx_port_bootpkg_drop_preload()` 释放预载主体并重开为稀疏读重试当前插件，成功时清回 `s->error = FX_OK`。\n- **修复 `nlog_nr.level` 泄露进 `0x117` 色调模式根目录**：\n  - 新增 `fx_z63_menu3_row_targets_own_page()`，splice 时跳过所有正向 `PARENT_ROW_EQ` 条件全部命中本页行的 `INSERT_ROW` / `VALUE_SLIDER`。\n  - 暴露 `fx_z63_video_native_tone_parent()` 并在 `prepare_extra_rows` / `native_refresh` 同步父行，消除从 `OWN_PAGE` 返回 `0x117` 后残留的 `0x30FF` 父行状态。\n- **修复 `0x116`/`0x117` 色调回显与幽灵选项**：\n  - 新增 `fx_z63_log_display_menu_changed()`，在 `log_display` `COMMIT` / `CLEAR` 成功后置菜单脏刷新。\n  - `vn_tone_logs_mask()` 在 `videocol` 尚未发布 UI 视图且未注册 `menu3` 时返回 `0`，避免露出幽灵假选项；放行 `Z63_VN_IDENT_FILE` 刷新。\n- **补齐 `CONTROL_LIST` 标题回显**：\n  - `resolve_m2_label()` 为 `FX_Z63_MENU2_CONTROL_LIST` 拼接当前选中项（剥离前导 `'*'`，越界退化为纯标题）。\n- **字体发布顺序加固与简体缺字修正**：\n  - `font_publish_block()` 改为先写 `SIZES_SLOT`、`dsb sy`、再写 `PTRS_SLOT`、`dsb sy; isb`，避免切换瞬间按旧尺寸截断。\n  - 简体帮助文案「内存探测」改为「内存查看」，复检 `284,876 B` `ZH_CN.HIF` 简体字已 0 缺字。\n- **配套 `M6GA-Plugins`（`dev`）同步更新**：\n  - `ai_model_switch`：补齐 `FX_EVENT_STOP` 停机恢复（`restore_all` + `detach` + `FX_LIFE_FINISH`）防热启 `FX_STALE`，无增强模型且加载失败时第 0 项显示 `原厂模型(加载失败)`。\n  - `video_color_lut`：新增 `m3_events_drained`，在 `menu3` 注册及收到 `FX_OK` 后先持续 `POLL_EVENT` 排空队列再执行 `SET_VALUE`，防止覆盖待消费的 S-Log3 / Log3G10 选择。\n  - `debug_bridge`：`FS_WRITE_BEGIN` 写入嵌套子目录前自动逐级调用 `FS_MKDIR` 创建缺失的父目录。\n\n### 发布包说明\n- **`M6GA-Fenestra-z63-c201-v0.5.2-beta.3.zip`**：标准独立模式（含 `FENESTRA/BOOT.BIN` 与 `FENESTRA/PORTS/P_236BBD.BIN`）。\n- **`M6GA-Fenestra-z63-c201-v0.5.2-beta.3-fpb1.zip`**：FPB1 单文件组合包（仅含内嵌 Port 的 `FENESTRA/BOOT.BIN`），使用该模式时请移除旧的 `FENESTRA/PORTS/P_236BBD.BIN`。\n- **启动器兼容性**：兼容 [M6GA-Loader](https://github.com/Make-Z63-Great-Again/M6GA-Loader)（`v0.1.5+`，ABI 3，交接身份 `P_236BBD`）。\n\n### 校验信息（SHA-256）\n\n| 文件 | 大小 | SHA-256 |\n|---|---|---|\n| `FENESTRA/BOOT.BIN`（独立 Core） | 351,160 B | `4f227f3696cfacdbb9a7a4cb250858c1c2a54c8b6043921e34f828c2a9399a57` |\n| `FENESTRA/PORTS/P_236BBD.BIN`（独立 Port） | 663,688 B | `53b6db5c926f1ce35620d33ca330244002e35a526c22f87895f926b2642c80c4` |\n| `FPB1/FENESTRA/BOOT.BIN`（单文件组合包） | 1,018,944 B | `984db65f6da3ac0038debd6f0aafe5e15b183c1301ea0f67daabad18024a49bc` |\n| `M6GA-Fenestra-z63-c201-v0.5.2-beta.3.zip` | 570,870 B | `9fbef9ccfe3fa60c289401fb9468fe771cae4b9e6bb19b7135757a32acc6e41a` |\n| `M6GA-Fenestra-z63-c201-v0.5.2-beta.3-fpb1.zip` | 569,786 B | `f08f47a182b605b35f3aec89acc7c51fb5fc6ed40afe8fa4a6c555194414a9e9` |\n\n### 验证状态与已知局限\n- **验证状态**：宿主机单元测试（12/12 通过）、架构边界检查（`cycles=0 sdk_leaks=0 loader_closure=20 abi_words=14`）、AArch64 freestanding 编译检查（9/9）及干净 worktree 公开导出脱敏检查（0 违规）均已通过；**待 Z6III C2.01 真机验收**。\n- **已知局限**：取景器/EVF 右下角原厂 `N-RAW` 独立 OSD 图标暂未替换；`vorient` 竖屏 OSD 适配待后续跟进；U 模式快速开关机热唤醒窗口待进一步排查。",
+    "assets": [
+     {
+      "name": "M6GA-Fenestra-z63-c201-v0.5.2-beta.3-fpb1.zip",
+      "digest": "sha256:f08f47a182b605b35f3aec89acc7c51fb5fc6ed40afe8fa4a6c555194414a9e9"
+     },
+     {
+      "name": "M6GA-Fenestra-z63-c201-v0.5.2-beta.3.zip",
+      "digest": "sha256:9fbef9ccfe3fa60c289401fb9468fe771cae4b9e6bb19b7135757a32acc6e41a"
+     }
+    ]
+   }
+  ],
+  "M6GA-Themes": []
+ },
+ "known": [
+  {
+   "sha256": "7675f155b722a06f4be45230d5613b9b9997917b37999e58f27ab96bf1eef11a",
+   "tag": "nraw_tier-v0.3.0-beta.1",
+   "stable": false
+  },
+  {
+   "sha256": "81cd0f27fa512d50a0978dbaa11998951633a14d01cc81d2ec5700f960239850",
+   "tag": "v0.4.0-beta.1",
+   "stable": false
+  },
+  {
+   "sha256": "82136cecf3bbf95df1a1f0c1aaa3ea64231911f7b031abec789030b9b40404c2",
+   "tag": "v0.4.0-beta.1",
+   "stable": false
+  },
+  {
+   "sha256": "375ba6e6fe5a7b53f4c0e5248db12c5ef1b6e1ebd6c24b0caeb279f3251c58bb",
+   "tag": "v0.4.0-beta.1",
+   "stable": false
+  },
+  {
+   "sha256": "6d624e8f3f0a4288ef78ac85e34c5117e551256973d2cd302a0617e52f100cd7",
+   "tag": "v0.4.0-beta.1",
+   "stable": false
+  },
+  {
+   "sha256": "81cd0f27fa512d50a0978dbaa11998951633a14d01cc81d2ec5700f960239850",
+   "tag": "v0.4.0-alpha.3",
+   "stable": false
+  },
+  {
+   "sha256": "82136cecf3bbf95df1a1f0c1aaa3ea64231911f7b031abec789030b9b40404c2",
+   "tag": "v0.4.0-alpha.3",
+   "stable": false
+  },
+  {
+   "sha256": "375ba6e6fe5a7b53f4c0e5248db12c5ef1b6e1ebd6c24b0caeb279f3251c58bb",
+   "tag": "v0.4.0-alpha.3",
+   "stable": false
+  },
+  {
+   "sha256": "6d624e8f3f0a4288ef78ac85e34c5117e551256973d2cd302a0617e52f100cd7",
+   "tag": "v0.4.0-alpha.3",
+   "stable": false
+  }
+ ]
+}

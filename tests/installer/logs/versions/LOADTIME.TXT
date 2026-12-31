@@ -1,0 +1,14 @@
+v0.4.0-alpha.5 cold cycle=0 loader_start_uptime_ms=1200 source=BOOTPKG.BIN package_rc=0/ok
+versions port=v0.4.0-alpha.5 loader=v0.1.7 core=unknown core_headers=1.0.0 core_port_abi_required=3
+install_uptime_ms=1000 pre_claim_ms=10 claim_ms=40 routes_ms=30 attach_uptime_ms=1100 attach_to_loader_ms=100
+report_after_loader_ms=300 pre_load_ms=100 load_ms=100
+pre_task_ms=10 pre_card_ready_ms=15 pre_gate_ms=25 pre_slot0_ms=10 pre_slot0_attempts=1 pre_slot1_ms=20 pre_slot1_attempts=2 pre_other_ms=20
+discover_ms=10 read_ms=0 preflight_ms=0 worker_start_ms=0 wait_ms=0
+nvm_guard_ms=12 replay_pairs=0 finish_ms=0
+bootpkg_bytes=146748 enumerated=5 accepted=3
+pkg_open_ms=5 pkg_open_calls=1 pkg_card_read_ms=15 pkg_read_calls=3 pkg_close_ms=7 pkg_close_calls=1
+nvm_dir_scan_ms=9 nvm_other_ms=3
+pkg_dispatch_ms=20 pkg_asset_stage_ms=25 pkg_finish_ms=8 pkg_load_other_ms=25
+gate_ms=25 native_menu_ms=0 font_ms=0
+gate_open_ms=9 gate_read_ms=10 gate_close_ms=5
+font_opens=0 reads=0 bytes=0 cached=0 open_ms=0 seek_ms=0 read_ms=0 close_ms=0 prepare_ms=0 publish_ms=0

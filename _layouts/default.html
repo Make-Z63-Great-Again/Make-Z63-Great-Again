@@ -9,6 +9,12 @@
   <meta name="description" content="{{ page.plain | default: page.summary | default: site.description | escape }}" />
   <link rel="icon" href="{{ '/assets/icon.svg' | relative_url }}" type="image/svg+xml" />
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}" />
+  {%- if page.css %}
+  <link rel="stylesheet" href="{{ page.css | relative_url }}" />
+  {%- endif %}
+  {%- if page.modules %}{% for file in site.static_files %}{% if file.extname == '.js' and file.path contains page.modules %}
+  <link rel="modulepreload" href="{{ file.path | relative_url }}" />
+  {%- endif %}{% endfor %}{% endif %}
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>

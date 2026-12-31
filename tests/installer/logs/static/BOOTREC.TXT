@@ -1,0 +1,34 @@
+v0.4.0-alpha.5 cold cycle=0 loader_start_uptime_ms=1489260 source=BOOTPKG.BIN package_rc=0/ok
+count=31 worker=0:none,1:loading,2:active,3:stopping,4:stopped,5:fault,6:finished
+#1 cfgmenu load=12/empty worker=0 rows=0 menu=0/ok
+#2 dbgbrdg load=12/empty worker=0 rows=0 menu=0/ok
+#3 afoverly load=0/ok worker=2 rc=0/ok rows=1 menu=0/ok
+#4 aimodels load=0/ok worker=2 rc=0/ok rows=1 menu=0/ok
+#5 batguard load=12/empty worker=0 rows=0 menu=0/ok
+#6 blklvl load=12/empty worker=0 rows=0 menu=0/ok
+#7 compose load=12/empty worker=0 rows=0 menu=0/ok
+#8 desq load=12/empty worker=0 rows=0 menu=0/ok
+#9 facereg load=12/empty worker=0 rows=0 menu=0/ok
+#10 fn3 load=0/ok worker=2 rc=0/ok rows=4 menu=0/ok
+#11 gridunlk load=12/empty worker=0 rows=0 menu=0/ok
+#12 guide load=12/empty worker=0 rows=0 menu=0/ok
+#13 gyroside load=12/empty worker=0 rows=0 menu=0/ok
+#14 hlrange load=12/empty worker=0 rows=0 menu=0/ok
+#15 langsw load=12/empty worker=0 rows=0 menu=0/ok
+#16 nlog_nr load=0/ok worker=2 rc=0/ok rows=1 menu=0/ok
+#17 nrawtier load=0/ok worker=2 rc=0/ok rows=1 menu=0/ok
+#18 opengate load=0/ok worker=2 rc=0/ok rows=1 menu=0/ok
+#19 photenh load=0/ok worker=2 rc=0/ok rows=1 menu=0/ok
+#20 photlook load=12/empty worker=0 rows=0 menu=0/ok
+#21 phottool load=0/ok worker=2 rc=0/ok rows=1 menu=0/ok
+#22 pixshift load=12/empty worker=0 rows=0 menu=0/ok
+#23 r3d_ne load=12/empty worker=0 rows=0 menu=0/ok
+#24 rawprec load=0/ok worker=2 rc=0/ok rows=1 menu=0/ok
+#25 recfx load=12/empty worker=0 rows=0 menu=0/ok
+#26 safefmt load=12/empty worker=0 rows=0 menu=0/ok
+#27 shutter load=12/empty worker=0 rows=0 menu=0/ok
+#28 theme load=12/empty worker=0 rows=0 menu=0/ok
+#29 videocol load=0/ok worker=2 rc=0/ok rows=8 menu=0/ok
+#30 vidrate load=12/empty worker=0 rows=0 menu=0/ok
+#31 vorient load=0/ok worker=2 rc=0/ok rows=4 menu=0/ok
+menu: 1=bad descriptor or control for place 2=duplicate id 4=slots full 5=lock busy

@@ -1,0 +1,12 @@
+v0.4.0-alpha.5 cold cycle=0 loader_start_uptime_ms=1489260 source=BOOTPKG.BIN package_rc=0/ok
+install_uptime_ms=1489257 pre_claim_ms=0 claim_ms=0 routes_ms=0 attach_uptime_ms=1489258 attach_to_loader_ms=1
+report_after_loader_ms=398 pre_load_ms=57 load_ms=26 load_finish_after_loader_ms=84 report_after_load_ms=314
+pre_task_ms=0 pre_card_ready_ms=0 pre_gate_ms=57 pre_slot0_ms=0 pre_slot0_attempts=1 pre_slot1_ms=0 pre_slot1_attempts=1 pre_other_ms=0
+gate_open_ms=57 slot0_open_ms=0 slot1_open_ms=0 pkg_open_ms=0 nvm_dir_open_ms=0 parent_scans=1 parent_hits=4 replay_opens=0
+gate_parent_ms=57 gate_other_open_ms=0 root_reads=27 root_sectors=6144 root_hits=6057 root_window_sectors=256 root_io_ms=12 root_other_ms=44
+discover_ms=1 read_ms=8 preflight_ms=0 worker_start_ms=0 wait_ms=7
+nvm_guard_ms=0 replay_pairs=0 finish_ms=0
+nvm_dir_scan_ms=0 nvm_other_ms=0
+bootpkg_bytes=575919 enumerated=31 accepted=11 wlm_reads=7 wlm_seeks=7
+gate_ms=57 native_menu_ms=0 font_ms=7
+font_opens=0 reads=1 bytes=284876 cached=0 open_ms=0 seek_ms=0 font_read_ms=0 close_ms=0 prepare_ms=0 publish_ms=0 font_verify_ms=6 font_ready_after_loader_ms=90

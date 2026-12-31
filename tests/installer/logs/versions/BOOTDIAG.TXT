@@ -1,0 +1,6 @@
+v0.4.0-alpha.5 cold cycle=0 loader_start_uptime_ms=1200 source=BOOTPKG.BIN package_rc=0/ok
+versions port=v0.4.0-alpha.5 loader=v0.1.7 core=unknown core_headers=1.0.0 core_port_abi_required=3
+startup=4 auto=1 inspections=0 journal_rc=0/ok config_rc=0/ok
+master=1 setup=1 font=1 font_rc=0/ok
+native_ready_mask=31 pending_mask=0 bits=1:video,2:i,4:photo,8:monitor,16:ai
+phase=2 loader_rc=0/ok

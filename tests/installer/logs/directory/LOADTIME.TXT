@@ -1,0 +1,8 @@
+v0.4.0-alpha.5 cold cycle=0 loader_start_uptime_ms=1515 source=directory package_rc=12/empty
+install_uptime_ms=1510 pre_claim_ms=1 claim_ms=0 routes_ms=2 attach_uptime_ms=1514 attach_to_loader_ms=1
+report_after_loader_ms=324 pre_load_ms=0 load_ms=16
+discover_ms=0 read_ms=0 preflight_ms=2 worker_start_ms=0 wait_ms=3
+nvm_guard_ms=1 replay_pairs=11 finish_ms=0
+bootpkg_bytes=0 enumerated=5 accepted=5
+gate_ms=0 native_menu_ms=0 font_ms=1
+font_opens=1 reads=8 bytes=258567 cached=0 open_ms=0 seek_ms=0 read_ms=1 close_ms=0 prepare_ms=0 publish_ms=0

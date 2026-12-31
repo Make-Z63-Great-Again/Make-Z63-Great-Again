@@ -1,0 +1,168 @@
+{
+ "grid_unlock": {
+  "dir": "grid_unlock",
+  "info": {
+   "schema": "m6ga.plugin/v1",
+   "id": "grid_unlock",
+   "version": "0.1.0",
+   "kind": "portable",
+   "target": "portable",
+   "maintainers": [
+    "@Ran-ying"
+   ],
+   "entry": "src/module.c",
+   "sources": [
+    "src/common/fxhost.c",
+    "src/common/fxswitch.S"
+   ],
+   "includes": [
+    "include/common",
+    "include"
+   ],
+   "required": "0x370000",
+   "optional": "0x0",
+   "feature_id": "org.m6ga.grid_unlock",
+   "requires": [
+    "service:card.files",
+    "service:camera.display.grid",
+    "service:z63.menu"
+   ],
+   "provides": [],
+   "conflicts": [],
+   "switch": {
+    "id": "grid_unlock",
+    "name_zh": "参考线解锁",
+    "description": "会话级覆盖拍照/视频参考线比例（含 2.35:1、1.85:1、4:3、1:1 等），不写闪存",
+    "default": false,
+    "group": "assist"
+   }
+  },
+  "guide": "# 参考线解锁（grid_unlock）\n\n仅在内存中解锁 Nikon Z6III（C2.01）原厂 **d16（拍照网格）** 与 **g17（视频网格）** 中的全部 9 种参考线选项，不写 SNOR / Flash / NVM。\n\n## 维护者\n\n- @Ran-ying\n\n## 支持环境与依赖\n\n- 机型 / 固件：Nikon Z6III C2.01\n- 最低底座：`M6GA-Fenestra` v0.4.0-alpha.2-dev（ABI 3，需支持 `GRID_SET_UNLOCK` 的 `camera.display.grid` v1；旧版 Port 自动提示「需要新版 Port」）\n- 依赖服务：`card.files`、`camera.display.grid` v1、`z63.menu`\n- 冲突插件：无\n- 闪存 / NVM：不写入，仅会话级 RAM 生效（Port 拦截扩展枚举写回原厂 setter）\n\n## 功能与使用\n\n- 插件放置：`FENESTRA/PLUGINS/grid_unlock.wlm`\n- 菜单位置：设定 -> 扩展功能 -> 拍摄辅助 -> **参考线解锁**（两行：开关、状态）\n  - **参考线解锁**：按 OK 切换 **开启 / 关闭**\n  - 开启后，直接回原厂 **d16（拍照网格）** / **g17（视频网格）** 菜单选择全部 9 种参考线（`3×3` / `4×4` / `2.35:1` / `1.85:1` / `5:4` / `4:3` / `1:1` / `16:9` / `90%`）\n- 配置文件与日志：\n  - `GRID.CFG`：格式为 `\"<0|1> <p> <v>\\r\\n\"`（开关 + 拍照/视频索引，`'_'` 为默认，`'0'..'8'` 为 9 种参考线），在 d16/g17 中切换约 1 秒内自动记忆；同时兼容旧版 2 字符格式\n  - `GRID_UNLOCK.LOG`：启动状态日志\n- 停用与回滚：切到「关闭」或退出 / 关机时自动调用 `GRID_SET_UNLOCK {0, GRID_OFF, GRID_OFF, 0}` 还原原厂 d16/g17 菜单与显示，且**不会**覆盖 `GRID.CFG`\n\n## 测试记录\n\n- 宿主机测试：`python3 -B -m unittest discover -s plugins/grid_unlock/tests -v`（通过，3/3，含 5 组 C 测试：默认关闭与还原、开关开启与 d16/g17 自动记忆、`GRID.CFG` 恢复与退出保留、旧版格式与损坏配置安全回退、`GRID_TAKEN`/`GRID_FAILED`/旧版 Port `FX_ARGUMENT` 降级）\n- 构建校验：`FENESTRA_SDK_DIR=../M6GA-Fenestra make plugins PLUGINS=grid_unlock`（通过，`grid_unlock.wlm` 21,300 B，portable EL0，`required=0x370000`）\n- 真机测试（Nikon Z6III C2.01，SD 卡槽 `B:`，底座 `M6GA-Fenestra` v0.4.0-alpha.2-dev `e2896b3`）：\n  - 与 `lang_switch.wlm` 同启多插件稳定加载、无 `E9` / 缺字 / 截断：通过（开启状态显示为「`d16/g17 已解锁`」）\n  - 开关开启后原厂 d16 / g17 全部 9 档显示、预览图与自动记忆：通过\n  - 关闭开关与关机自动还原原厂菜单（不触发安全模式）：通过\n  - 卡槽读写（`GRID.CFG` / `GRID_UNLOCK.LOG`）：通过\n\n## 更新日志\n\n### v0.1.0 (2026-12-26)\n\n- 初始版本，接入 M6GA-Plugins v1 规范与 `camera.display.grid` v1（`GRID_SET_UNLOCK`）。\n- 交互对齐 `z63rt`：插件菜单仅提供「开启 / 关闭」开关，具体参考线在原厂 d16 / g17 菜单选择并自动记忆到 `GRID.CFG`。\n- 开启状态文案精简为 `状态: d16/g17 已解锁`（避开 Z6III 原厂字库缺失的 `厂` 字与 `menu2` 选项槽位截断）。\n- 菜单挂载到「拍摄辅助」（`FXH_PLACE_ASSIST`），并在旧版 Port 返回 `FX_ARGUMENT` 时自动回退到「照片功能」。\n- `GRID_SET_UNLOCK` 失败时补调 `GRID_STATUS` 区分 `GRID_TAKEN` 与 `GRID_FAILED`；旧版 Port 不支持时明确提示「需要新版 Port」。\n- 随插件内置 `port_grid.h` 线协议头文件与宿主机单元测试。\n"
+ },
+ "lang_switch": {
+  "dir": "lang_switch",
+  "info": {
+   "schema": "m6ga.plugin/v1",
+   "id": "lang_switch",
+   "version": "0.1.0",
+   "kind": "portable",
+   "target": "portable",
+   "maintainers": [
+    "@Ran-ying"
+   ],
+   "entry": "src/module.c",
+   "sources": [
+    "src/common/fxhost.c",
+    "src/common/fxswitch.S"
+   ],
+   "includes": [
+    "include/common",
+    "include"
+   ],
+   "required": "0x370000",
+   "optional": "0x0",
+   "feature_id": "org.m6ga.lang_switch",
+   "requires": [
+    "service:card.files",
+    "service:camera.system.language",
+    "service:z63.menu"
+   ],
+   "provides": [],
+   "conflicts": [],
+   "switch": {
+    "id": "lang_switch",
+    "name_zh": "语言切换",
+    "description": "仅在内存中切换菜单语言并解锁 36 种语言选项，不写闪存",
+    "default": false,
+    "group": "system"
+   }
+  },
+  "guide": "# 语言切换（lang_switch）\n\n仅在内存中切换 Nikon Z6III（C2.01）菜单语言并解锁设定菜单里的全部 36 种语言选项，不写 SNOR / Flash / NVM。\n\n## 维护者\n\n- @Ran-ying\n\n## 支持环境与依赖\n\n- 机型 / 固件：Nikon Z6III C2.01\n- 最低底座：`M6GA-Fenestra` v0.4.0-alpha.1（ABI 3）\n- 依赖服务：`card.files`、`camera.system.language` v1、`z63.menu`\n- 冲突插件：无\n- 闪存 / NVM：不写入，仅会话级 RAM 生效\n\n## 功能与使用\n\n- 插件放置：`FENESTRA/PLUGINS/lang_switch.wlm`\n- 菜单位置：设定 -> 扩展功能 -> 系统设置 -> **语言切换**（两行：语言、状态）\n- 预设循环（按 OK 切换）：\n  1. 关闭（机身默认）\n  2. 仅解锁 36 种语言\n  3. 简体中文（zh-CN）\n  4. 繁體中文（zh-TW）\n  5. English\n  6. 日本語\n- 配置文件与日志：`LANG.CFG`（预设模式保存单数字 `\"0..5\"`；在解锁状态下通过原厂 36 种语言菜单手选语言后，约 1 秒内自动记忆为 `\"1 <prop_hex> <locale_dec>\"` 并在下次开机自动恢复；需搭配支持 `LANG_SET_CUSTOM` 的 `M6GA-Fenestra` v0.4.0-alpha.2+，在 v0.4.0-alpha.1 上自动降级为仅解锁模式）、`LANG_SWITCH.LOG`（启动状态日志）\n- 停用与回滚：在菜单中切回“关闭”或关闭扩展功能总开关 / 关机卸载时，自动调用 `LANG_RESTORE` 还原开机时的原厂 RAM 语言设置，且**不会**覆盖 `LANG.CFG`\n\n## 测试记录\n\n- 宿主机测试：`python3 -B -m unittest discover -s plugins/lang_switch/tests -v`（通过，3/3，含 9 项 C 断言：默认关闭与还原、6 档循环、手选记忆与开机恢复、`unlocked==0` 回滚保护、旧版 Port `FX_ARGUMENT` 降级兼容）\n- 构建校验：`FENESTRA_SDK_DIR=../M6GA-Fenestra make plugins PLUGINS=lang_switch`（通过，`lang_switch.wlm` 22,024 B，portable EL0，`required=0x370000`）\n- 真机测试（Nikon Z6III C2.01，SD 卡 `B:` 槽，`M6GA-Fenestra` v0.4.0-alpha.2-dev）：\n  - 冷启动加载与 `LANG.CFG` 自动恢复：通过（2026-12-26）\n  - 6 档切换即时刷新与 36 种语言解锁：通过（2026-12-26）\n  - 关机清理 `B_236BBD.FLG` 与重启重新加载：通过（2026-12-26）\n  - 卡槽读写（`LANG.CFG` / `LANG_SWITCH.LOG`）：通过（2026-12-26）\n  - 关闭总开关自动回滚：已合入新菜单设计（默认常开），待单独验证\n\n## 更新日志\n\n### v0.1.0 (2026-12-25)\n\n- 初始版本，接入 M6GA-Plugins v1 规范与 `M6GA-Fenestra` v0.4.0-alpha.1。\n- 移除未使用的 `preset_to_idx()`；在 `LANG_SET` 失败时补调 `LANG_STATUS` 获取准确的失败原因（如 `LANG_TAKEN`）。\n- 支持自动记忆原厂 36 种语言菜单中手选的 `(prop, locale)` 并写入 `LANG.CFG`（配合 `LANG_SET_CUSTOM` 开机自动恢复，旧版 Port 自动降级为仅解锁）。\n- 随插件内置 `port_language.h` 线协议头文件与宿主机单元测试。\n"
+ },
+ "shutter": {
+  "dir": "shutter",
+  "info": {
+   "schema": "m6ga.plugin/v1",
+   "id": "shutter",
+   "version": "0.3.0",
+   "kind": "portable",
+   "target": "portable",
+   "maintainers": [
+    "@Ran-ying"
+   ],
+   "entry": "src/module.c",
+   "sources": [
+    "src/common/fxhost.c",
+    "src/common/fxswitch.S",
+    "src/wav.c"
+   ],
+   "includes": [
+    "include/common",
+    "include",
+    "src"
+   ],
+   "required": "0x370000",
+   "optional": "0x0",
+   "feature_id": "org.m6ga.shutter",
+   "requires": [
+    "service:card.files",
+    "service:camera.photo.wav_shutter",
+    "service:z63.menu"
+   ],
+   "provides": [],
+   "conflicts": [
+    "wav_shutter"
+   ],
+   "switch": {
+    "id": "shutter",
+    "name_zh": "快门声",
+    "description": "在原厂声音类型菜单中列出 FENESTRA/SHUTTER_SOUND 下的 WAV 自定义快门声，并支持 3 种播放方式",
+    "default": false,
+    "group": "assist"
+   }
+  },
+  "guide": "# 自定义快门声 (`shutter`)\n\n在尼康 Z6III 原厂「设定菜单 › 相机声音 › 类型」菜单中直接列出 `FENESTRA/SHUTTER_SOUND/` 下的自定义 WAV 文件（排在原厂 Type A–E 之后），同时支持试听、开关机自动恢复和 3 种播放方式。\n\n## 维护者\n\n- @Ran-ying\n\n## 支持环境与依赖\n\n- 机身与固件：Nikon Z6III C2.01（EL0 Portable 模块）\n- 依赖服务：\n  - `service:card.files`\n  - `service:camera.photo.wav_shutter`（v2，含原生类型菜单扩展操作 `NATIVE_SET_LIST` / `NATIVE_POLL` / `PREVIEW`）\n  - `service:z63.menu`\n- 音频目录：`<启动盘>:\\FENESTRA\\SHUTTER_SOUND\\`（自动适配 CFexpress `A:` 与 SD `B:`）\n- WAV 格式：16-bit PCM、8–48 kHz、单声道或立体声、最长 1.5 秒（自动线性重采样为 48 kHz 立体声并加 32 帧淡出）\n- 文件名：纯 ASCII，扩展名 `.wav`（不区分大小写），按字母序排列，最多列出 13 个（5 原厂 + 13 自定义 = 18 行）\n\n## 功能与使用\n\n1. 将 `shutter.wlm` 放入 `<启动盘>:\\FENESTRA\\PLUGINS\\`。\n2. 新建 `<启动盘>:\\FENESTRA\\SHUTTER_SOUND\\`，放入 `.wav` 文件（仓库默认随附 `plugins/shutter/assets/HAJIMI.WAV`）。\n   - 插件启动时自动遍历该目录下的所有 `.wav` 文件（最多 13 个，纯 ASCII 文件名），**无需填写任何配置文件**。\n3. 开机后进入原厂 **设定菜单 › 相机声音 › 类型**：\n   - 前 5 项仍为原厂 Type A–E，选中即切回机身原厂快门声。\n   - 后续条目为卡上的 `.wav` 文件，选中后立即应用并试听，且上级菜单摘要显示当前文件名。\n4. 在 **Fenestra › 拍摄辅助 › 快门声** 可切换播放方式与查看状态：\n   - `间隔后完整播放`（默认，模式 4）\n   - `立即完整播放`（模式 3）\n   - `仅机身声音长度`（模式 1）\n5. 选择自动保存在 `<启动盘>:\\FENESTRA\\SHUTSND.CFG`，运行日志写入 `SHUTTER.LOG`。\n6. 若在未包含原厂菜单扩展的旧版 Port 上运行，插件会自动回退为仅在 Fenestra 菜单中选择。\n\n## 测试记录\n\n- 宿主机单元测试：`make -C plugins/shutter test`（覆盖 48 kHz 立体声直通、16 kHz 单声道上采样、22.05 kHz 立体声重采样、192 B 对齐、尾部淡出、非法格式拒绝、`port_wav_shutter.h` ABI 尺寸校验）。\n- 实机测试：**已通过**（2026-12-26，Nikon Z6III C2.01，配合含原生 `0x2f1`/`0x2ef` 扩展的 `P_236BBD.BIN`）。\n\n## 更新日志\n\n- **0.3.0**（2026-12-26）：目录改为 `FENESTRA/SHUTTER_SOUND/`；接入原厂「相机声音 › 类型」菜单（Type A–E + 最多 13 个自定义 WAV）与即时试听；Fenestra 控制面板迁至「拍摄辅助」。\n- **0.2.2**：历史社区分支版本（`FENESTRA/SOUNDS/` + 8–48 kHz 重采样）。\n"
+ },
+ "vorient": {
+  "dir": "vorient",
+  "info": {
+   "schema": "m6ga.plugin/v1",
+   "id": "vorient",
+   "version": "0.1.0",
+   "kind": "portable",
+   "target": "portable",
+   "maintainers": [
+    "@Ran-ying"
+   ],
+   "entry": "src/module.c",
+   "sources": [
+    "src/common/fxhost.c",
+    "src/common/fxswitch.S"
+   ],
+   "includes": [
+    "include/common",
+    "include"
+   ],
+   "required": "0x370000",
+   "optional": "0x0",
+   "feature_id": "org.m6ga.vorient",
+   "requires": [
+    "service:card.files",
+    "service:camera.video.orientation",
+    "service:z63.menu"
+   ],
+   "provides": [],
+   "conflicts": [
+    "video_orientation"
+   ],
+   "switch": {
+    "id": "vorient",
+    "name_zh": "视频方向数据",
+    "description": "录制开始时锁定机身姿态并在视频头写入带 tx/ty 平移的旋转矩阵，使竖拍视频自动正向显示",
+    "default": false,
+    "group": "video"
+   }
+  },
+  "guide": "# 视频方向数据 (`vorient`)\n\n在录制新视频时向 MP4/MOV `tkhd` 头写入带 `tx`/`ty` 平移分量的 ISO/IEC 14496-12 标准旋转矩阵，使竖拍视频在播放器、手机和剪辑软件中自动正向显示，不重编码画面数据。\n\n## 维护者\n\n- @Ran-ying\n\n## 支持环境与依赖\n\n- 机身与固件：Nikon Z6III C2.01（EL0 Portable 模块）\n- 依赖服务：\n  - `service:card.files`\n  - `service:camera.video.orientation`（v1）\n  - `service:z63.menu`\n- Port 侧已内置三处写入时机挂钩：\n  1. `sample`：开始录制时按当前机身姿态锁定方向（防止录中晃动翻转）；\n  2. `copy`：写入显示矩阵时填入旋转参数及 `width`/`height` 对应的 `tx`/`ty` 平移；\n  3. `close`：视频收尾时清理对应 writer 槽位。\n\n## 功能与使用\n\n1. 将 `vorient.wlm` 放入 `<启动盘>:\\FENESTRA\\PLUGINS\\`（自动适配 CFexpress `A:` 与 SD `B:`）。\n2. 开机后进入 **Fenestra › 视频功能 › 视频方向数据**：\n   - `方向`：按 OK 循环切换 `关闭 (横向)` → `自动按机身方向` → `顺时针 90 度` → `逆时针 90 度` → `旋转 180 度`。\n   - `状态`：显示生效状态；自动模式下每 500 ms 实时刷新当前检测到的机身姿态。\n3. 选择自动保存到 `<启动盘>:\\FENESTRA\\VORIENT.CFG`，开机自动恢复；运行日志写入 `VORIENT.LOG`。\n4. 仅影响设置之后新开始录制的视频，不改动已有文件，不写相机闪存。\n\n## 测试记录\n\n- 宿主机单元测试：`make -C plugins/vorient test`（覆盖配置恢复、模式循环、`VORIENT.CFG` 保存、自动模式实时姿态刷新、`ORIENTATION_TAKEN` 错误提示及 `port_orientation.h` ABI 一致性校验）。\n- 实机测试：**已通过**（2026-12-26，Nikon Z6III C2.01）。\n\n## 更新日志\n\n- **0.1.0**（2026-12-26）：按 `m6ga.plugin/v1` 规范迁入，接入 `M6GA-Fenestra` `camera.video.orientation` v1 三处写入时机 Hook。\n"
+ }
+}

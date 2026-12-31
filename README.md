@@ -13,6 +13,10 @@
 | 首页 Z63RT 卡片里的用法 | `content/_Z63RT/README.md` 开头每个功能的 `use`，补充的要求写在 `more` |
 | 首页的 QQ 群号和加群链接 | `_config.yml` 的 `contact_qq_group` 和 `contact_qq_group_url` |
 | M6GA 主线发布了稳定版 | 在 `content/_M6GA/README.md` 开头加上 `version` 和 `release_url`，再改一下 `plain`，“还没有稳定版”的提示会自动消失 |
+| 在线安装器的页面和功能 | `installer.html`、`assets/js/installer/`、`assets/css/installer.css`；改完运行 `npm test` |
+| 在线安装器里的 Loader、Fenestra、插件版本 | 运行 `node scripts/sync-releases.mjs`，从 GitHub 发布更新站内镜像 |
+| 在线安装器的插图 | 运行 `node scripts/sync-installer-art.mjs <M6GA-Installer 目录>` |
+| 手动安装说明 | `installer-manual.html` |
 | 四种进度的叫法和解释 | `_data/status.yml` |
 | 功能怎样分类 | `_data/topics.yml` |
 | 插件研发条目的项目类型 | `_data/kinds.yml`、各插件文档的 `kind` |
