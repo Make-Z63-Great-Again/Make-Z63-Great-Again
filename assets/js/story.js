@@ -179,12 +179,13 @@ if (scene) {
     frame = moves.length ? requestAnimationFrame(tick) : 0;
   }
 
+  const narrow = matchMedia('(max-width: 800px)');
   let step = 0;
   let pace = 1;
   function play(next) {
     if (next === step) return;
-    // 一下跳过一步时加快，免得画面追不上文字。
-    pace = Math.abs(next - Math.max(1, step)) > 1 ? 1.7 : 1;
+    // 手机上滑得快，画面也快一些；一下跳过一步时再加快，免得画面追不上文字。
+    pace = (Math.abs(next - Math.max(1, step)) > 1 ? 1.7 : 1) * (narrow.matches ? 1.35 : 1);
     step = next;
     scene.dataset.step = next;
     moves = plan(next);
@@ -195,7 +196,6 @@ if (scene) {
   draw(0);
 
   const items = [...document.querySelectorAll('.how li')];
-  const narrow = matchMedia('(max-width: 800px)');
   let watch = null;
   const start = () => {
     watch?.disconnect();

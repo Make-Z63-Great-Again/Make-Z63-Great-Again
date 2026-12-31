@@ -9,7 +9,7 @@
   const nameOf = (to) => rows().find((row) => !row.hidden && path(row.href) === to)?.querySelector('strong');
   const onScreen = (el) => {
     const box = el.getBoundingClientRect();
-    return box.bottom > 70 && box.top < innerHeight;
+    return box.bottom > 56 && box.top < innerHeight;
   };
   /** 过渡期间才起名，结束就去掉，免得下次重名。 */
   const during = (el, name, change) => {
@@ -23,6 +23,7 @@
 
   // 离开这一页
   addEventListener('pageswap', (e) => {
+    try { sessionStorage.setItem('from', location.pathname); } catch { /* 没有存储也只是少一段过渡 */ }
     if (!e.viewTransition) return;
     const head = title();
     if (head) {
@@ -33,7 +34,6 @@
     const name = nameOf(path(e.activation?.entry?.url ?? clicked));
     if (name) during(name, 'title', e.viewTransition);
   });
-  addEventListener('pagehide', () => { try { sessionStorage.setItem('from', location.pathname); } catch { /* 没有存储也只是少一段过渡 */ } });
 
   // 来到这一页
   addEventListener('pagereveal', (e) => {
@@ -42,7 +42,11 @@
     try { from ||= sessionStorage.getItem('from') ?? ''; } catch { /* 同上 */ }
     if (title()) {
       // 从列表进来：标题由过渡带过来，不再自己入场。
-      if (['/progress/', '/guides/'].includes(from)) root.classList.add('is-carried');
+      if (['/progress/', '/guides/'].includes(from)) {
+        root.classList.add('is-carried', 'is-entering');
+        const settled = () => root.classList.remove('is-entering');
+        e.viewTransition.finished.then(settled, settled);
+      }
       return;
     }
     const name = nameOf(from);
@@ -61,7 +65,8 @@
     if (!link || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const nav = window.navigation;
     const last = nav?.entries?.()[nav.currentEntry.index - 1];
-    if (!last?.url || path(last.url) !== path(link.href)) return;
+    // 较旧的 Safari 没有 navigation，用来路代替。
+    if (path(last ? last.url : !nav && document.referrer) !== path(link.href)) return;
     e.preventDefault();
     history.back();
   });
