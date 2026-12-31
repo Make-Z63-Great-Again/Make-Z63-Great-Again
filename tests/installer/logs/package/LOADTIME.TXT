@@ -1,0 +1,8 @@
+v0.4.0-alpha.5 cold cycle=0 loader_start_uptime_ms=2200 source=BOOTPKG.BIN package_rc=0/ok
+install_uptime_ms=2197 pre_claim_ms=0 claim_ms=0 routes_ms=0 attach_uptime_ms=2198 attach_to_loader_ms=1
+report_after_loader_ms=2072 pre_load_ms=648 load_ms=1117
+discover_ms=215 read_ms=1 preflight_ms=0 worker_start_ms=0 wait_ms=7
+nvm_guard_ms=216 replay_pairs=0 finish_ms=0
+bootpkg_bytes=556996 enumerated=11 accepted=11
+gate_ms=217 native_menu_ms=0 font_ms=6
+font_opens=0 reads=0 bytes=284876 cached=0 open_ms=0 seek_ms=0 read_ms=6 close_ms=0 prepare_ms=0 publish_ms=0

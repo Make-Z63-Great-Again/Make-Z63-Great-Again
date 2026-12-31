@@ -1,6 +1,4 @@
 // 安装器页：横向胶囊选项卡按需加载、存储卡检测、差异对比与分步写入。
-const tabMountListeners = [];
-
 document.querySelectorAll('[data-tab-group]').forEach((group) => {
   const tabs = Array.from(group.querySelectorAll('[data-tab]'));
   const panels = Array.from(group.querySelectorAll('[data-tab-panel]'));
@@ -13,7 +11,6 @@ document.querySelectorAll('[data-tab-group]').forEach((group) => {
     if (tpl) {
       panel.appendChild(tpl.content.cloneNode(true));
       panel.dataset.loaded = 'true';
-      for (const fn of tabMountListeners) fn(id, panel);
     }
     return panel;
   }
@@ -238,39 +235,12 @@ if (manager) {
     return Array.from(document.querySelectorAll('[data-plugin-check]'));
   }
 
-  function getFenestraPluginCheckboxes() {
-    return Array.from(document.querySelectorAll('[data-fenestra-plugin-check]'));
-  }
-
   function syncSelectionControls() {
     const boxes = getPluginCheckboxes();
     const checkedCount = boxes.filter((b) => b.checked).length;
     const selBtn = document.querySelector('[data-install-plugins="selected"]');
     const allBtn = document.querySelector('[data-install-plugins="all"]');
     const toggleBtn = document.querySelector('[data-plugin-toggle-all]');
-
-    if (selBtn) {
-      selBtn.textContent = checkedCount > 0 ? `安装所选插件（${checkedCount}）` : '安装所选插件';
-      selBtn.disabled = busy || !supported || checkedCount === 0;
-    }
-    if (allBtn) {
-      allBtn.disabled = busy || !supported;
-    }
-    if (toggleBtn) {
-      toggleBtn.textContent = boxes.length > 0 && checkedCount === boxes.length ? '取消全选' : '全选';
-      toggleBtn.disabled = busy || !supported || boxes.length === 0;
-    }
-    boxes.forEach((b) => {
-      b.disabled = busy || !supported;
-    });
-  }
-
-  function syncFenestraSelectionControls() {
-    const boxes = getFenestraPluginCheckboxes();
-    const checkedCount = boxes.filter((b) => b.checked).length;
-    const selBtn = document.querySelector('[data-install-fenestra-plugins="selected"]');
-    const allBtn = document.querySelector('[data-install-fenestra-plugins="all"]');
-    const toggleBtn = document.querySelector('[data-fenestra-plugin-toggle-all]');
 
     if (selBtn) {
       selBtn.textContent = checkedCount > 0 ? `安装所选插件（${checkedCount}）` : '安装所选插件';
@@ -374,90 +344,6 @@ if (manager) {
     syncSelectionControls();
   }
 
-  function syncFenestraDiffUI() {
-    const bootBadge = document.querySelector('[data-fenestra-diff-badge="boot"]');
-    const bootDetail = document.querySelector('[data-fenestra-diff-detail="boot"]');
-    const portBadge = document.querySelector('[data-fenestra-diff-badge="port"]');
-    const portDetail = document.querySelector('[data-fenestra-diff-detail="port"]');
-    const coreBtn = document.querySelector('[data-install-fenestra-core]');
-
-    if (!bootBadge && !portBadge && getFenestraPluginCheckboxes().length === 0) return;
-
-    if (!cardInfo) {
-      setTag(bootBadge, '待选存储卡');
-      if (bootDetail) bootDetail.textContent = '';
-      setTag(portBadge, '待选存储卡');
-      if (portDetail) portDetail.textContent = '';
-      if (coreBtn) coreBtn.textContent = '安装 Boot 和 Port';
-      for (const file of Object.keys(FENESTRA_TARGET_SHA.plugins)) {
-        setTag(document.querySelector(`[data-fenestra-diff-plugin="${file}"]`), '待选存储卡');
-      }
-      syncFenestraSelectionControls();
-      return;
-    }
-
-    // Boot 差异
-    let bootNeedsWrite = true;
-    if (!cardInfo.boot) {
-      setTag(bootBadge, '未安装', 'is-diff');
-      if (bootDetail) bootDetail.textContent = `将写入 ${targetFenestraVersion}`;
-    } else if (cardInfo.boot.sha === targetFenestraBootSha) {
-      bootNeedsWrite = false;
-      setTag(bootBadge, '已是最新', 'is-on');
-      if (bootDetail) bootDetail.textContent = targetFenestraVersion;
-    } else if (cardInfo.boot.z63rtVersion || cardInfo.boot.mentionsRuntime) {
-      const cur = cardInfo.boot.z63rtVersion || '开发版';
-      setTag(bootBadge, '需替换', 'is-diff');
-      if (bootDetail) bootDetail.textContent = `Z63RT ${cur} → Fenestra ${targetFenestraVersion}`;
-    } else {
-      const cur = cardInfo.boot.fenestraVersion || cardInfo.boot.z63rtVersion || '开发版';
-      setTag(bootBadge, '可更新', 'is-diff');
-      if (bootDetail) bootDetail.textContent = `${cur} → ${targetFenestraVersion}`;
-    }
-
-    // Port 差异
-    let portNeedsWrite = true;
-    const fPort = cardInfo.fenestraPort;
-    if (!fPort) {
-      setTag(portBadge, '未安装', 'is-diff');
-      if (portDetail) portDetail.textContent = `将写入 ${targetFenestraVersion}`;
-    } else if (fPort.sha === targetFenestraPortSha) {
-      portNeedsWrite = false;
-      setTag(portBadge, '已是最新', 'is-on');
-      if (portDetail) portDetail.textContent = targetFenestraVersion;
-    } else {
-      const cur = fPort.version || '开发版';
-      setTag(portBadge, '可更新', 'is-diff');
-      if (portDetail) portDetail.textContent = `${cur} → ${targetFenestraVersion}`;
-    }
-
-    if (coreBtn) {
-      if (!cardInfo.boot && !fPort) coreBtn.textContent = '安装 Boot 和 Port';
-      else if (bootNeedsWrite || portNeedsWrite) coreBtn.textContent = '更新 Boot 和 Port';
-      else coreBtn.textContent = '重新写入 Boot 和 Port';
-    }
-
-    // 插件差异
-    const installedMap = new Map(
-      cardInfo.plugins
-        .filter((p) => p.kind === 'wlm')
-        .map((p) => [p.file.toLowerCase(), p]),
-    );
-    for (const [file, targetSha] of Object.entries(FENESTRA_TARGET_SHA.plugins)) {
-      const tag = document.querySelector(`[data-fenestra-diff-plugin="${file}"]`);
-      const existing = installedMap.get(file.toLowerCase());
-      if (!existing) {
-        setTag(tag, '未安装', 'is-diff');
-      } else if (existing.sha !== targetSha) {
-        setTag(tag, '有差异 · 可更新', 'is-diff');
-      } else {
-        setTag(tag, '已是最新', 'is-on');
-      }
-    }
-
-    syncFenestraSelectionControls();
-  }
-
   function setBusy(next) {
     busy = next;
     pickBtn.disabled = next || !supported;
@@ -465,10 +351,7 @@ if (manager) {
     removeBtn.disabled = next || !supported;
     const coreBtn = document.querySelector('[data-install-core]');
     if (coreBtn) coreBtn.disabled = next || !supported;
-    const fenCoreBtn = document.querySelector('[data-install-fenestra-core]');
-    if (fenCoreBtn) fenCoreBtn.disabled = next || !supported;
     syncSelectionControls();
-    syncFenestraSelectionControls();
   }
 
   async function loadGithubReleaseHashes(repo) {
@@ -801,7 +684,6 @@ if (manager) {
       removeBtn.hidden = true;
       pickBtn.textContent = '选择存储卡目录';
       syncZ63rtDiffUI();
-      syncFenestraDiffUI();
       return;
     }
 
@@ -1004,7 +886,6 @@ if (manager) {
     removeBtn.hidden = !(info.hasFenestraDir || info.hasRuntimeDir);
     pickBtn.textContent = '更换存储卡';
     syncZ63rtDiffUI();
-    syncFenestraDiffUI();
   }
 
   async function inspectCard(handle) {
@@ -1476,136 +1357,6 @@ if (manager) {
     }
   }
 
-  async function installFenestraCore(btn) {
-    if (!supported || busy) return;
-    const url = btn.dataset.packUrl;
-    const expectedSha = (btn.dataset.packSha256 || '').toLowerCase();
-    const version = btn.dataset.packVersion || targetFenestraVersion;
-    if (!url) return;
-
-    if (!cardHandle) {
-      const picked = await pickCard();
-      if (!picked) return;
-    }
-
-    setBusy(true);
-    try {
-      const granted = await ensureReadWrite(cardHandle);
-      if (!granted) {
-        setProgress('未获得存储卡读写权限，写入已取消。', 'err');
-        return;
-      }
-
-      const existingRuntime = await findChild(cardHandle, 'NikonRuntime', 'directory');
-      if (existingRuntime) {
-        const ok = window.confirm(
-          '检测到存储卡上已安装 Z63RT（NikonRuntime 文件夹）。继续写入 Fenestra 将先删除 NikonRuntime，避免两套框架混放。是否继续？',
-        );
-        if (!ok) {
-          setProgress('已取消写入。', '');
-          return;
-        }
-        setProgress('正在清理旧的 NikonRuntime 目录…');
-        await cardHandle.removeEntry(existingRuntime.name, { recursive: true });
-      }
-
-      const fileMap = await loadArchive(url, expectedSha);
-      const targets = [
-        fileMap.get('fenestra/boot.bin'),
-        fileMap.get('fenestra/ports/p_236bbd.bin'),
-      ].filter(Boolean);
-      if (targets.length < 2) {
-        throw new Error('安装包中缺少 BOOT.BIN 或 P_236BBD.BIN。');
-      }
-
-      for (let i = 0; i < targets.length; i += 1) {
-        const entry = targets[i];
-        setProgress(`正在写入（${i + 1}/${targets.length}）：${entry.path}`);
-        await writeFileToCard(cardHandle, entry.parts, entry.data);
-      }
-
-      const fenDir = await cardHandle.getDirectoryHandle('FENESTRA', { create: true });
-      await fenDir.getDirectoryHandle('PLUGINS', { create: true });
-      await fenDir.getDirectoryHandle('SHUTTER_SOUND', { create: true });
-
-      await inspectCard(cardHandle);
-      setProgress(`Fenestra Boot 和 Port（${version}）已写入完成。可继续在下方安装插件，或安全弹出读卡器后插回相机。`, 'ok');
-    } catch (err) {
-      setProgress(`写入失败：${err && err.message ? err.message : String(err)}`, 'err');
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  async function installFenestraPlugins(mode, btn) {
-    if (!supported || busy) return;
-    const url = btn.dataset.packUrl;
-    const expectedSha = (btn.dataset.packSha256 || '').toLowerCase();
-    if (!url) return;
-
-    const boxes = getFenestraPluginCheckboxes();
-    if (mode === 'all') {
-      boxes.forEach((b) => { b.checked = true; });
-    }
-    const selectedFiles = mode === 'all'
-      ? Object.keys(FENESTRA_TARGET_SHA.plugins)
-      : boxes.filter((b) => b.checked).map((b) => b.value);
-
-    if (selectedFiles.length === 0) {
-      setProgress('请先勾选至少一个插件，或点击“全部安装”。', 'err');
-      return;
-    }
-
-    if (!cardHandle) {
-      const picked = await pickCard();
-      if (!picked) return;
-    }
-
-    setBusy(true);
-    try {
-      const granted = await ensureReadWrite(cardHandle);
-      if (!granted) {
-        setProgress('未获得存储卡读写权限，写入已取消。', 'err');
-        return;
-      }
-
-      const fileMap = await loadArchive(url, expectedSha);
-      const targets = [];
-      for (const file of selectedFiles) {
-        const entry = fileMap.get(`fenestra/plugins/${file.toLowerCase()}`);
-        if (entry) targets.push(entry);
-      }
-      if (targets.length === 0) throw new Error('安装包中未找到所选插件。');
-
-      // 若安装快门声插件且卡上尚无 WAV 文件，写入默认示例 HAJIMI.WAV
-      if (selectedFiles.some((f) => f.toLowerCase() === 'shutter.wlm')) {
-        const shutterDir = await findDirPath(cardHandle, ['FENESTRA', 'SHUTTER_SOUND']);
-        const existingWav = shutterDir ? (await listFiles(shutterDir, '.wav')).length : 0;
-        if (existingWav === 0) {
-          const sampleWav = fileMap.get('fenestra/shutter_sound/hajimi.wav');
-          if (sampleWav) targets.push(sampleWav);
-        }
-      }
-
-      for (let i = 0; i < targets.length; i += 1) {
-        const entry = targets[i];
-        setProgress(`正在写入插件（${i + 1}/${targets.length}）：${entry.path}`);
-        await writeFileToCard(cardHandle, entry.parts, entry.data);
-      }
-
-      const info = await inspectCard(cardHandle);
-      if (!info.boot || !info.fenestraPort) {
-        setProgress(`已写入 ${selectedFiles.length} 个插件。卡上尚未安装 Fenestra Boot 或 Port，请先完成上方“1. 安装 Boot 和 Port”。`, 'ok');
-      } else {
-        setProgress(`已写入 ${selectedFiles.length} 个插件。插件默认关闭，安全弹出读卡器插回相机开机后，请在「设定菜单 → 扩展功能」中按需启用。`, 'ok');
-      }
-    } catch (err) {
-      setProgress(`写入失败：${err && err.message ? err.message : String(err)}`, 'err');
-    } finally {
-      setBusy(false);
-    }
-  }
-
   async function removePackages() {
     if (!supported || busy || !cardHandle) return;
     const ok = window.confirm(
@@ -1636,17 +1387,14 @@ if (manager) {
     }
   }
 
-  tabMountListeners.push((id) => {
-    if (id === 'pack-z63rt') syncZ63rtDiffUI();
-    if (id === 'pack-fenestra') syncFenestraDiffUI();
-  });
+  syncZ63rtDiffUI();
 
   if (!supported) {
     introEl.textContent = '当前浏览器不支持直接读写存储卡，请使用桌面版 Chrome 或 Edge 打开本页面。';
     pickBtn.disabled = true;
     refreshBtn.hidden = true;
     removeBtn.hidden = true;
-    tabMountListeners.push(() => setBusy(false));
+    setBusy(false);
   } else {
     if (inIframe) {
       setProgress('当前处于嵌入式预览窗口（如 VS Code 内置浏览器），浏览器会拦截存储卡选择弹窗。请在外部 Chrome / Edge 中打开此页面。', 'err');
@@ -1656,7 +1404,6 @@ if (manager) {
     removeBtn.addEventListener('click', removePackages);
     document.addEventListener('change', (event) => {
       if (event.target.matches('[data-plugin-check]')) syncSelectionControls();
-      if (event.target.matches('[data-fenestra-plugin-check]')) syncFenestraSelectionControls();
     });
     document.addEventListener('click', (event) => {
       const coreBtn = event.target.closest('[data-install-core]');
@@ -1675,24 +1422,6 @@ if (manager) {
         const shouldCheck = boxes.some((b) => !b.checked);
         boxes.forEach((b) => { b.checked = shouldCheck; });
         syncSelectionControls();
-        return;
-      }
-      const fenCoreBtn = event.target.closest('[data-install-fenestra-core]');
-      if (fenCoreBtn) {
-        installFenestraCore(fenCoreBtn);
-        return;
-      }
-      const fenPluginBtn = event.target.closest('[data-install-fenestra-plugins]');
-      if (fenPluginBtn) {
-        installFenestraPlugins(fenPluginBtn.dataset.installFenestraPlugins, fenPluginBtn);
-        return;
-      }
-      const fenToggleBtn = event.target.closest('[data-fenestra-plugin-toggle-all]');
-      if (fenToggleBtn) {
-        const boxes = getFenestraPluginCheckboxes();
-        const shouldCheck = boxes.some((b) => !b.checked);
-        boxes.forEach((b) => { b.checked = shouldCheck; });
-        syncFenestraSelectionControls();
       }
     });
   }

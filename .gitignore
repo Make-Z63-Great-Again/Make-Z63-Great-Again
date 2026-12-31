@@ -23,6 +23,9 @@ __pycache__/
 *.otf
 *.zip
 !assets/packages/**/*.zip
+# 网页安装器用的官方 Loader 与修复版 SAPP，都不是尼康固件
+!assets/packages/releases/**/*.zplugin
+!assets/packages/sapp/SAPP-Z6III-0.2.1.bin
 *.key
 *.pem
 .env

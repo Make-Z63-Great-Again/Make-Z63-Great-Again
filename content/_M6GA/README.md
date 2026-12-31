@@ -29,7 +29,7 @@ M6GA 为项目主线（共享框架 `M6GA-Fenestra` 与便携插件 `M6GA-Plugin
 - 便携插件：[M6GA-Plugins v0.4.0-beta.1](https://github.com/Make-Z63-Great-Again/M6GA-Plugins/releases/tag/v0.4.0-beta.1)（`lang_switch`、`grid_unlock`、`shutter`、`vorient`）
 - 兼容启动器：[M6GA-Loader v0.1.5](https://github.com/Make-Z63-Great-Again/M6GA-Loader/releases/tag/v0.1.5)（兼容 `v0.1.4+`）
 
-可直接前往 [在线安装器]({{ '/installer/' | relative_url }}) 切换至 Fenestra 选项卡写入存储卡。插件默认关闭，开机后需在相机「设定菜单 → 扩展功能」中启用。
+可直接前往 [在线安装器]({{ '/installer/' | relative_url }}) 制卡、刷写启动器和安装插件，不用自己下载这些文件。插件默认关闭，开机后需在相机「设定菜单 → 扩展功能」中启用。
 
 ## 注意事项
 

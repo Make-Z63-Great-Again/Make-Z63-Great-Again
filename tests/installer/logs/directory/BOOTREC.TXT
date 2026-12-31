@@ -1,0 +1,8 @@
+v0.4.0-alpha.5 cold cycle=0 loader_start_uptime_ms=1515 source=directory package_rc=12/empty
+count=5 worker=0:none,1:loading,2:active,3:stopping,4:stopped,5:fault,6:finished
+#1 afoverly load=0/ok worker=2 rc=0/ok rows=1 menu=0/ok
+#2 fn3 load=0/ok worker=2 rc=0/ok rows=4 menu=0/ok
+#3 phottool load=0/ok worker=2 rc=0/ok rows=1 menu=0/ok
+#4 pixshift load=0/ok worker=2 rc=0/ok rows=1 menu=0/ok
+#5 vidrate load=0/ok worker=2 rc=0/ok rows=4 menu=0/ok
+menu: 1=bad descriptor or control for place 2=duplicate id 4=slots full 5=lock busy

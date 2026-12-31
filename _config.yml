@@ -76,6 +76,9 @@ defaults:
       layout: "guide"
 
 exclude:
+  - package.json
+  - scripts/
+  - tests/
   - AGENTS.md
   - CLAUDE.md
   - README.md

@@ -1,0 +1,87 @@
+{
+ "nrawtier": {
+  "dir": "nraw_tier",
+  "info": {
+   "schema": "m6ga.plugin/v1",
+   "id": "nraw_tier",
+   "lifecycle": {
+    "mode": "on_demand",
+    "triggers": [
+     "scene"
+    ]
+   },
+   "card_stem": "nrawtier",
+   "version": "0.3.0",
+   "kind": "portable",
+   "target": "portable",
+   "maintainers": [
+    "@Ran-ying"
+   ],
+   "entry": "src/module.c",
+   "sources": [
+    "src/nraw_tier_policy.c"
+   ],
+   "includes": [
+    "include"
+   ],
+   "required": "0x310000",
+   "optional": "0x0",
+   "feature_id": "org.m6ga.nraw_tier",
+   "requires": [
+    "service:camera.video.codec_nraw",
+    "service:z63.menu",
+    "service:camera.card.config"
+   ],
+   "provides": [],
+   "conflicts": [],
+   "switch": {
+    "id": "nraw_tier",
+    "card_stem": "nrawtier",
+    "name_zh": "N-RAW 档位",
+    "description": "N-RAW 档位映射、6K Open Gate 码率上限与剩余时长行码率策略（纯业务模块，功能默认关闭）",
+    "default": false,
+    "group": "video"
+   },
+   "menu": {
+    "id": "nraw.tier.v3",
+    "place": "native_page:2:0x0119",
+    "order": 15,
+    "title_zh": "N-RAW 档位",
+    "title_en": "N-RAW tier",
+    "help_zh": "在视频品质（N-RAW）中选择压缩档位。",
+    "help_en": "Pick N-RAW quality tier."
+   },
+   "always_keep": true,
+   "native_stack_bytes": 32768,
+   "user_stack_bytes": 8192,
+   "optimize": "z",
+   "period_ms": 100,
+   "min_port_version": "v0.4.0-alpha.4",
+   "name_zh": "N-RAW 压缩档位",
+   "name_en": "N-RAW Quality Tier",
+   "description_zh": "提供 High、Fine、Normal、Basic 多档 N-RAW 压缩选择，灵活平衡画质与存储容量。",
+   "description_en": "Choose among High, Fine, Normal, and Basic N-RAW tiers to balance quality and file size.",
+   "category": "video",
+   "menus": {
+    "extensions_switch": {
+     "place": "cat_video",
+     "path_zh": "设定 › 扩展功能 › 视频 › N-RAW 画质",
+     "path_en": "Setup > Extensions > Video > N-RAW Quality",
+     "control": "toggle"
+    },
+    "native_menus": [
+     {
+      "place": "native_page:2:0x0119",
+      "path_zh": "视频拍摄菜单 › 视频品质（N-RAW）",
+      "path_en": "Video Recording Menu > Video Quality (N-RAW)",
+      "i_menu_path_zh": null,
+      "i_menu_path_en": null,
+      "control": "choice",
+      "note_zh": "通过 z63.menu v3 MUTEX_OPTION 锚点插入原厂「视频品质（N-RAW）」页面 (2:0x0119)，中文显示为 高品质 → 精细 → 标准 → 基本（英文 High → Fine → Normal → Basic），继承原厂单选行样式、黄框选中态与点击即返回，并在 2:0x010a 行 0x31b5 右侧联动显示 Fine / Basic（选回原厂恢复 HIGH / NORM 并保留总开关 KEEP_GATE）"
+     }
+    ]
+   }
+  },
+  "guide": "# N-RAW 档位（nraw_tier）\n\nNikon Z6III C2.01 的 N-RAW 档位映射、码率预算、6K Open Gate 安全上限与剩余时长行策略插件；默认关闭（`switch.default=false`）。\n\n## 维护者\n\n- @Ran-ying\n\n## 支持环境与依赖\n\n- 机型 / 固件：Nikon Z6III C2.01\n- 最低底座：M6GA-Fenestra Port `v0.4.0-alpha.4`（Core ABI 3）。\n- 依赖服务：`service:camera.video.codec_nraw` v2、`service:z63.menu`、`service:camera.card.config` v1\n- 冲突插件：无\n- 闪存 / NVM：不写入。Port 在 APP_READY 后读写本插件的卡内配置。\n\n## 功能与使用\n\n- `make pack` 使用 FAT32 短文件名 `FENESTRA/PLUGINS/nrawtier.wlm`。独立构建仍生成 `nraw_tier.wlm`。\n- 菜单位置：\n  - 扩展功能菜单（仅开关）：`设定 › 扩展功能 › 视频 › N-RAW 画质`（`cat_video`，`nrawtier.gate`，ON/OFF 总开关）。\n  - 原厂菜单选择内容：通过 `z63.menu` v3 `MUTEX_OPTION` 直接挂入原厂 **`视频拍摄菜单 › 视频品质（N-RAW）`（`2:0x0119`）**，通过锚点插入保持 **`高品质 → 精细 → 标准 → 基本`**（英文界面 `High → Fine → Normal → Basic`）原厂顺序；克隆原厂单选行样式与返回事件表，点击即选并立即返回上级菜单，同时以原厂黄框标注当前选中项（无 `[已选]` 文字后缀），切回原厂项保留总开关（`KEEP_GATE`）。并通过联动 `BADGE_BIND` 在父页 **`视频拍摄菜单 › 视频品质（N-RAW）`（`2:0x010a` 行 `0x31b5`）** 右侧实时显示 `Fine` / `Basic`（选回原厂时自动恢复 `HIGH` / `NORM`）。\n- 运行时行为：\n  - 打开 `camera.video.codec_nraw` v2，先读 72 B STATUS，再以 `expected_revision` 发送 396 B `FxZ63NrawPolicySet`（完整参数由插件持有，Port 不保存第二份策略表）。\n  - 先注册菜单，再读取配置。选择 Fine / Basic 后发送 v2 SET，回读确认后保存。重启时等待编码器可写再恢复已保存的档位。配置损坏时不自动应用档位。\n  - 忙时新选的 Fine / Basic 需在空闲后重新选择。切回原厂 High / Normal 或关闭扩展开关会清除保存值，编码器忙时等可写后再发送 CLEAR。\n- 策略与数据（`include/nraw_tier_policy.h` / `src/nraw_tier_policy.c`，纯 C11）：\n  - factor 表 `10,20,30,40,50,60,70,15,25`，按 `factor * width * height / 80` 向上对齐 512 B。\n  - v2 发布的 Basic / Fine / Normal / High 分别映射到索引 0 / 1 / 7 / 2。支持 Open Gate 专用映射的 Port 可使用 High 索引 8 和 6,753,792 B 上限。仅消费普通映射的 Port 不执行该上限，不能据此认定 6K Open Gate 录制安全。\n  - 剩余时长 46 行按 High/Normal 行对插值 `norm + (high - norm) * (factor - 15) / 15`；仅 MovieFileType 6 生效。\n- 停用与回滚：选择原厂 High / Normal 或禁用插件即可恢复原厂 N-RAW 直通。\n\n## 测试记录\n\n- 宿主机测试：`python -B -m unittest discover -s plugins/nraw_tier/tests -v`（通过 3/3，模块测试含选择、拒绝、状态、停用、重新绑定）\n- 构建校验：`python -B scripts/build_plugin.py nraw_tier --compile`（通过，portable EL0，`required=0x310000`）\n- 待 Port / 真机验证：需在含 `camera.video.codec_nraw` v2 服务的扩展 Port 与 Nikon Z6III C2.01 真机上验证真实 N-RAW 录制、Open Gate 录速与回放。\n\n## 更新日志\n\n### 未发布\n\n- [fixed] SET 回读遇忙期间切回原厂档位时，迟到的确认不再覆盖用户最新选择。宿主测试连续回放 32 轮普通及延迟确认切换。真机画质页偶发重启的原因仍待验证。\n\n- [fixed] 先注册菜单，再恢复已确认的 Fine / Basic 档位。切回原厂或关闭扩展时，编码器忙则等空闲后再撤销预算。\n- [fixed] `2:0x0119` 子页中文选项改为 `高品质 → 精细 → 标准 → 基本`（英文界面保持 `High → Fine → Normal → Basic`），父页 `2:0x010a` 行 `0x31b5` 右侧徽章保持 ASCII 短标 `Fine` / `Basic`。\n- [fixed] `2:0x0119` 档位顺序调整为 `High → Fine → Normal → Basic`，继承原厂单选样式、黄框选中态与点击即返回行为（移除 `[已选]` 文字后缀），并在 `2:0x010a` 行 `0x31b5` 右侧联动实时显示 `Fine` / `Basic`（选回原厂恢复 `HIGH` / `NORM`）。\n- [fixed] 核对服务绑定的持有者、代次和阶段，SET 或 CLEAR 后须回读递增的版本和匹配的档位。收到有效帧报告时复算映射、限幅标志和对齐字节数。\n- [compat] 6060×4040 的 High 超出 6,753,792 字节上限，按 Fine 索引 1 估算 6,120,960 字节，剩余时长行也使用索引 1。宿主结果不代表真机录速或剩余时长精度。\n\n### v0.3.0 (2026-12-26)\n\n- 校验档位与生效标志，拦截只读选择。总开关重置后重新绑定，SET 已应答而状态尚未回读时停用也会发送 CLEAR。\n- 迁入并适配 `m6ga.plugin/v1` 规范与 `M6GA-Fenestra` v0.4.0-alpha.3。\n- 内联自包含 `include/fenestra_nraw_service.h` 与 `include/fenestra_z63_sdk.h`，移除外部头路径依赖。\n- 服务依赖统一使用 `service:` 前缀，补充 `Makefile`、标准 `README.md` 与宿主机单元测试。\n"
+ }
+}
