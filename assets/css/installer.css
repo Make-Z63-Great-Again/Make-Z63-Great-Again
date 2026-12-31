@@ -44,7 +44,7 @@
 @media (hover: hover) { .side nav a:hover { background: var(--panel); color: var(--ink); } }
 .side nav a { transition: color .2s, background .2s; }
 .side nav .second { margin-top: 14px; }
-.side nav a[aria-current] { background: var(--main); color: var(--on-btn); font-weight: 650; }
+.side nav a[aria-current] { background: var(--main); color: var(--bg); font-weight: 650; }
 .side nav svg { flex: none; }
 .dot { width: 8px; height: 8px; margin-left: auto; border-radius: 50%; background: var(--bad); }
 .volume { display: grid; gap: 10px; padding: 16px 12px 0; border-top: 1px solid var(--line); }
@@ -107,7 +107,7 @@
 /* 插图 */
 .art { flex: none; display: block; max-width: 100%; }
 .hero-card { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 20px clamp(20px, 4vw, 40px); padding: clamp(20px, 3vw, 32px); border-radius: 20px; background: var(--hero); color: var(--hero-ink);
-  --art-body: #e9eef5; --art-shade: #c3cedd; --art-line: #0f1622; --art-soft: #8c9bb0; --art-screen: #a9b8cb; }
+  --art-body: #f1f1ea; --art-shade: #cfcfc5; --art-line: #12120f; --art-soft: #98988c; --art-screen: #b4b4a9; }
 #installer .hero-card .note { color: var(--hero-muted); }
 .hero-card :focus-visible { outline-color: var(--hero-ink); }
 .hero-card .b-primary { background: var(--hero-btn); border-color: var(--hero-btn); color: var(--hero-on-btn); }
@@ -133,7 +133,7 @@
 .tabs-steps button { display: flex; align-items: center; gap: 8px; padding: 7px 14px 7px 8px; }
 .tabs-steps [aria-selected="true"] { background: var(--panel); }
 .tabs-steps b { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--panel); font-size: 13px; }
-.tabs-steps [aria-selected="true"] b { background: var(--main); color: var(--on-btn); }
+.tabs-steps [aria-selected="true"] b { background: var(--main); color: var(--bg); }
 .more { border-bottom: 1px solid var(--line); }
 .more > summary { display: flex; align-items: center; gap: 12px; padding: 10px 2px; cursor: pointer; list-style: none; font-weight: 600; }
 .more > summary::-webkit-details-marker { display: none; }

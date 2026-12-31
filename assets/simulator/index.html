@@ -1,0 +1,3713 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Z6III · NIKKOR Z 24–120mm f/4 S</title>
+  <meta name="version" content="V16-55" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --silver: #e3e8ed;
+      --quiet: #97a3b1;
+      --hair: #ffffff33;
+    }
+    body {
+      margin: 0;
+      font:
+        14px Arial,
+        "Microsoft YaHei",
+        sans-serif;
+      background: radial-gradient(ellipse at 47% 43%, #19212a 0%, #0b1118 57%, #05080c 96%);
+      color: var(--silver);
+      overflow: hidden;
+    }
+    body.studio {
+      background: radial-gradient(ellipse at 46% 40%, #65717e 0%, #303c48 56%, #0b1118 97%);
+    }
+    body.studio strong,
+    body.studio small {
+      color: #c7d1da;
+    }
+    canvas {
+      display: block;
+      touch-action: none;
+      cursor: grab;
+    }
+    canvas:active {
+      cursor: grabbing;
+    }
+    header,
+    footer {
+      position: absolute;
+      left: 4.4vw;
+      right: 4.4vw;
+      display: flex;
+      justify-content: space-between;
+      pointer-events: none;
+      align-items: center;
+      gap: 13px;
+    }
+    header {
+      top: 5vh;
+      align-items: flex-start;
+    }
+    footer {
+      bottom: 5vh;
+    }
+    h1 {
+      display: flex;
+      align-items: baseline;
+      gap: 0.25em;
+      margin: 0 0 6px;
+      font-size: clamp(29px, 3.1vw, 54px);
+      letter-spacing: -0.065em;
+      font-weight: 600;
+      font-style: italic;
+    }
+    h1 i {
+      font-style: normal;
+      font-weight: 400;
+      letter-spacing: -0.05em;
+    }
+    strong,
+    small {
+      font:
+        12px/1.5 Consolas,
+        monospace;
+      letter-spacing: 0.045em;
+      color: var(--quiet);
+    }
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      pointer-events: auto;
+      border: 0;
+      background: none;
+      min-height: 38px;
+      padding: 0 14px;
+      white-space: nowrap;
+    }
+    button:focus-visible {
+      outline: 2px solid white;
+      outline-offset: 2px;
+    }
+    .modes {
+      padding: 3px;
+      border: 1px solid var(--hair);
+      border-radius: 30px;
+      display: flex;
+      background: #0b1016cb;
+    }
+    .modes button {
+      color: #a6afb9;
+      border-radius: 20px;
+      min-height: 33px;
+      font-size: 13px;
+    }
+    .modes button[aria-pressed="true"] {
+      color: #0b1014;
+      background: #e3e7eb;
+    }
+    .toolbar, .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 9px;
+    }
+    .toolbar { flex-direction: column; align-items: flex-end; min-width: 0; }
+    .controls { row-gap: 6px; }
+    .controls .modes { align-items: center; }
+    .controls button:hover { color: white; background-color: #ffffff18; }
+    .controls button[aria-pressed="true"]:hover { color: #101315; background-color: white; }
+    .controls button.icon { display: grid; width: 36px; padding: 0; place-items: center; }
+    .controls button[hidden] { display: none; }
+    .icon svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+    #audioToggle[aria-pressed="true"] { background: transparent; color: #e3e7eb; }
+    #audioToggle[aria-pressed="false"] .waves, #audioToggle[aria-pressed="true"] .cross { display: none; }
+    #cameraToggle[aria-pressed="true"] { background: #263d34; color: #b6fbd3; }
+    #cameraToggle[aria-pressed="true"]::before { content:""; display:inline-block; width:6px; height:6px; background:#80e6a7; border-radius:50%; margin-right:6px; vertical-align:2px; }
+    #shoot { padding: 0 11px; color: #f0f1f2; }
+    #shoot::before { content:""; display:inline-block; width: 12px; height: 12px; margin-right:7px; border-radius:50%; background:currentColor; box-shadow:0 0 0 2px #121922,0 0 0 3px currentColor; vertical-align:-1px; }
+    #shoot:active::before { transform:scale(.76); }
+    #uiStatus { max-width: min(90vw, 660px); font-size: 12px; line-height: 1.6; color: #e1e7ed; text-align:right; text-shadow:0 1px 4px #05070a, 0 0 6px #05070a; }
+    #uiStatus:empty { display:none; }
+    #screenLabel { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden; }
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .actions button {
+      padding: 0 10px;
+      color: #c8d2dd;
+      font-size: 13px;
+    }
+    .actions button:hover {
+      color: white;
+      background: #ffffff14;
+      border-radius: 6px;
+    }
+    .actions button:last-child {
+      margin-right: -10px;
+    }
+    .actions span {
+      height: 15px;
+      width: 1px;
+      background: var(--hair);
+      margin: 0 8px;
+    }
+    .actions button[aria-pressed="true"] { color: #fff; background: #ffffff20; border-radius: 6px; }
+    #powerToggle::before {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      border: 1px solid #98a5b0;
+      margin-right: 6px;
+    }
+    #powerToggle[aria-pressed="true"]::before { background: #83dfa4; border-color: #83dfa4; }
+    #hint { text-shadow: 0 1px 5px #101418; }
+    .actions button:disabled { pointer-events: none; opacity: .4; }
+    @media (max-width: 1240px) {
+      footer { flex-direction: column; gap: 5px; bottom: 2vh; }
+      .actions { gap: 1px; flex-wrap: wrap; justify-content: center; }
+      .actions span { margin: 0 4px; }
+    }
+    @media (max-width: 620px) {
+      header {
+        flex-wrap: wrap;
+        top: 4vh;
+      }
+      footer {
+        bottom: 4vh;
+        flex-direction: column;
+      }
+      small {
+        font-size: 11px;
+      }
+      strong {
+        font-size: 10px;
+      }
+      .modes button {
+        padding: 0 10px;
+        font-size: 12px;
+      }
+      .actions {
+        gap: 1px;
+        font-size: 12px;
+      }
+      .actions button {
+        padding: 0 6px;
+      }
+      .actions button:last-child {
+        margin: 0;
+      }
+    }
+    @media (max-width: 620px) {
+      .actions span { display: none; }
+      .actions::before { content: ""; order: 1; flex-basis: 100%; }
+      .actions #viewFinder, .actions #viewFinder ~ button { order: 2; }
+    }
+    @media (max-width: 420px) {
+      header {
+        flex-direction: column;
+      }
+      .actions button { font-size: 12px; padding: 0 5px; }
+      footer { left: 1vw; right: 1vw; }
+    }
+    @media (max-height: 500px) {
+      small,
+      strong {
+        display: none;
+      }
+      footer {
+        justify-content: flex-end;
+        bottom: 1vh;
+      }
+      header {
+        top: 2vh;
+      }
+    }
+    .finder-actions { display: none; }
+    .in-finder .finder-actions { display: flex; align-items: center; }
+    .in-finder .actions { padding: 3px; background: #080b11db; border-radius: 10px; }
+    .in-finder .actions button { margin: 0; min-width: 34px; }
+    .in-finder #hint { color: white; background: #080b11b8; padding: 4px 6px; border-radius: 5px; }
+    .in-finder .actions > :is(button,span):not(#viewFinder,#powerToggle) { display: none; }
+    .in-finder #viewFinder { order: -1; }
+    .in-finder:not(.studio) header::before {
+      content: "";
+      position: absolute;
+      inset: -6vh -4.4vw -16px;
+      max-width: 100vw;
+      background: linear-gradient(#04080ded 25%, #04080db8 76%, transparent);
+      z-index: -1;
+    }
+    .in-finder header { isolation: isolate; }
+    .in-finder #diopterReset { min-width: 65px; font-variant-numeric: tabular-nums; }
+    .in-finder .finder-actions button:disabled { opacity: .48; cursor: default; }
+    .in-finder #diopterLock { color: #f5d148; }
+    @media (max-width: 620px) {
+      .in-finder .actions::before { display: none; }
+      .in-finder .finder-actions { order: 3; flex-basis: 100%; justify-content: center; }
+    }
+    @media (max-width: 370px) {
+      .actions button { padding: 0 4px; }
+    }
+    #legend {
+      position: absolute;
+      bottom: calc(100% + clamp(8px, 2vh, 22px));
+      left: 50%;
+      transform: translateX(-50%);
+      color: var(--quiet);
+      font-size: 12px;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    #opticalZoom { width: min(26vw, 225px); accent-color: #ecf0f4; vertical-align: middle; }
+    #opticalReadout { display: inline-block; min-width: 128px; text-align: right; font-variant-numeric: tabular-nums; }
+    #legend label { display: block; margin: 0 auto 10px; pointer-events: auto; }
+    #legend b {
+      display: inline-block;
+      margin: 0 5px 0 12px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+    @media (max-height: 630px) {
+      #legend { font-size: 0; }
+      #legend:not([hidden]) + #hint { display: none; }
+      #legend b { display: none; }
+      #legend label { font-size: 11px; margin: 0; }
+    }
+    @media (max-width: 620px) and (min-height: 631px) {
+      #legend { font-size: 11px; }
+    }
+    @media (max-width: 620px) {
+      header { flex-direction: row; align-items:flex-start; top: 2.6vh; gap: 12px; }
+      .toolbar { align-items:flex-start; gap:6px; }
+      .controls { justify-content:flex-start; }
+      #uiStatus { text-align:left; font-size:11px; }
+      .controls button.icon { width: 31px; }
+      .modes button { padding:0 8px; }
+    }
+    @media (max-width: 410px) {
+      .controls { column-gap: 4px; }
+      .modes button { padding:0 7px; }
+    }
+    @media (max-width: 370px) {
+      .controls .modes button { padding:0 5px; }
+      #shoot { width: 32px; padding:0; font-size:0; }
+      #shoot::before { margin:0; }
+    }
+    @media (max-height: 500px) {
+      header { flex-wrap:nowrap; left:2vw; right:2vw; }
+      header h1 { white-space:nowrap; font-size:22px; }
+      .toolbar { align-items:flex-end; gap:3px; }
+      .controls { justify-content:flex-end; gap:4px; }
+      .modes button { font-size:11px; padding:0 6px; min-height:28px; }
+      #uiStatus { max-width:80vw; font-size:10px; }
+      .actions button { font-size:11px; min-height:27px; padding:0 5px; }
+    }
+    .servicing .actions, .servicing #hint, .servicing .controls .modes:nth-child(2),
+    .servicing #uiStatus, .servicing header strong { display: none; }
+    .servicing footer { justify-content: center; bottom: 3.3vh; }
+    .servicing.studio { background: radial-gradient(ellipse at 50% 44%, #5f6c79, #25323f 63%, #0b131e); }
+    .servicing.service-dots { background: radial-gradient(ellipse at 47% 43%, #19212a, #070b11); }
+    #serviceControls:not([hidden]) { display:flex; flex-direction:column; align-items:center; gap:10px; width:100%; }
+    #serviceInfo { max-width:min(92vw,570px); line-height:1.6; margin-top:4px; color:#d1dbe3; font-size:13px; }
+    #serviceName { display:block; font-size:16px; letter-spacing:.04em; color:white; }
+    #serviceText { text-shadow:0 1px 5px #131b22; }
+    #serviceInfo::after { display:block; content:"结构复原 · 非测绘尺寸"; font-size:11px; opacity:.72; margin-top:3px; }
+    .serviceBar { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:2px; pointer-events:auto; }
+    .serviceBar button { font-size:13px; min-height:34px; padding:0 12px; border-radius:7px; }
+    .serviceBar button:hover { background:#ffffff19; }
+    #serviceNav { border:1px solid #ffffff30; border-radius:12px; padding:4px; background:#0c131de8; }
+    #serviceNav [aria-pressed=true] { background:#e6edf2; color:#0d1720; }
+    #serviceRange { color:#ccd9e3; font-size:12px; margin-right:12px; }
+    #serviceSpread { width:min(21vw,202px); vertical-align:middle; accent-color:#eeb641; cursor:ew-resize; }
+    #serviceSpreadValue { display:inline-block; text-align:right; width:38px; font-variant-numeric:tabular-nums; }
+    #serviceTools { background:#101c27bf; padding:2px 8px; border-radius:9px; }
+    #serviceDots[aria-pressed=true] { color:#fbc55d; }
+    #serviceExit { color:#efc367; }
+    @media(max-width:840px) {
+      .serviceBar button { padding:0 8px; font-size:12px; }
+      #serviceInfo { font-size:12px; }
+      .servicing header { align-items:flex-start; gap:6px; }
+      .servicing .toolbar { order:-1; }
+      .servicing header { flex-direction:column; }
+      .servicing header h1 { display:none; }
+      .servicing footer { left:2vw;right:2vw;bottom:2vh; }
+      #serviceControls:not([hidden]) {gap:5px}
+      #serviceRange { margin-right:3px; }
+      #serviceTools { padding:1px 3px; }
+      #serviceNav { border-radius:11px; }
+    }
+    @media(max-height:560px) {
+      .servicing header { left:2vw; right:2vw; flex-direction:row; align-items:center; }
+      .servicing .toolbar { order:0; }
+      #serviceInfo {margin:0}
+      #serviceText, .servicing header h1 { display:none; }
+      #serviceInfo::after { margin:0; font-size:10px; }
+      #serviceName {font-size:13px}
+      .serviceBar button {min-height:27px; padding:0 7px; font-size:11px}
+      #serviceControls:not([hidden]) { gap:3px; }
+      .servicing footer {bottom:1.4vh}
+    }
+    .servicing .controls .modes:has(#cameraToggle[aria-pressed="true"]) {display:flex}
+    .servicing .controls .modes:nth-child(2) button:not(#cameraToggle){display:none}
+
+    #explodeKit { color:#ffda8b; }
+    #explodeKit[aria-pressed=true] { background:#ffcd64; color:#101821; }
+    #blastNav:not([hidden]) { display:flex; gap:3px; padding:4px; border:1px solid #ffffff26; background:#101b27ee; border-radius:12px; }
+    #blastNav[hidden], .exploding #serviceNav { display:none; }
+    #blastNav button[aria-pressed=true] { background:#e7edf2; color:#0f1820; }
+    #blastNav button:hover { outline:1px solid #ffffff4d; }
+    .exploding #serviceInfo::after { content:none; }
+    .exploding #serviceName { font:600 15px/1.55 Arial,"Microsoft YaHei",sans-serif; color:#ffda8b; }
+    .exploding #serviceText { display:block; font-size:12px; line-height:1.5; }
+    .exploding #serviceHome { color:#ffd27b; }
+    .exploding #serviceControls { gap:8px; }
+    .exploding.studio:not(.service-dots) { background:radial-gradient(ellipse at 54% 45%,#82909e 0%,#485867 48%,#192737 83%,#0a131f 100%); }
+    @media(max-width:1070px) {
+      .controls .modes:first-child button { padding:0 9px; }
+      .exploding header h1 { display:none; }
+    }
+    @media(max-width:760px) {
+      .controls .modes:first-child { max-width:100%; box-sizing:border-box; }
+      .controls .modes:first-child button { padding:0 6px; font-size:12px; }
+      .exploding #serviceText { font-size:11px; }
+      #blastNav:not([hidden]) { gap:1px; }
+      #blastNav button { padding:0 7px; min-height:31px; }
+    }
+    @media(max-width:620px) {
+      #blastNav:not([hidden]) { display:grid; grid-template-columns:1.2fr repeat(3,1fr) 1.55fr 1fr 1fr; width:100%; box-sizing:border-box; }
+      #blastNav button { padding:0 2px; }
+    }
+    @media(max-width:440px) {
+      .controls .modes:first-child { width:100%; justify-content:space-evenly; }
+      header .toolbar, .servicing header .controls { max-width:100%; }
+      .exploding #serviceName { font-size:13px; }
+      .exploding #serviceControls { gap:5px; }
+      .exploding #serviceTools button { padding:0 6px; min-height:32px; }
+    }
+    @media(max-height:560px) {
+      .exploding #serviceText { display:none; }
+      .exploding #serviceName { max-width:35vw; font-size:12px; line-height:1.35; }
+      .exploding #serviceControls { gap:3px; }
+      .exploding #blastNav button { min-height:27px; }
+    }
+    /* Keep the 3D stage clear of the guide, including on phones in landscape. */
+    #openGuide { color:#ffcf74; }
+    #openGuide[aria-pressed=true] { background:#ffcd64; color:#1a2028; }
+    .guiding #serviceControls, .guiding #serviceInfo { display:none !important; }
+    .guiding.studio { background:radial-gradient(ellipse at 36% 48%, #566575 0%, #24313f 51%, #0c141d 95%); }
+    .guiding header { z-index:2; }
+    .guiding #guideStage {
+      position:absolute; pointer-events:none; overflow:hidden; inset:0;
+    }
+    .guidePin {
+      position:absolute; top:0; left:0; width:21px; height:21px; box-sizing:border-box; color:#ffcd64;
+      border:1.5px solid currentColor; border-radius:50%;
+      box-shadow:0 0 0 1px #16181996, inset 0 0 0 1px #16181996;
+    }
+    .guideAlignment {
+      position:absolute; top:0; left:0; transform-origin:left center;
+      border-top:1.5px dashed #ffda84; filter:drop-shadow(0 1px 1px #141c24);
+    }
+    .guidePin.bad { color:#ff9179; }
+    .guidePin i { position:absolute; transform-origin:0 50%; height:1px; top:50%; left:50%; background:currentColor; }
+    .guidePin b {
+      position:absolute; top:50%; left:50%; font:600 12px/21px Consolas,monospace; letter-spacing:.02em;
+      border-radius:4px; padding:0 7px; background:#07111df2; white-space:nowrap; border:1px solid currentColor;
+    }
+    @media(max-width:550px),(max-height:440px) {
+      .guidePin { width:16px; height:16px; }
+      .guidePin b { font-size:10px; line-height:18px; padding:0 5px; }
+    }
+    #guidePanel {
+      --accent:#ffd075; position:absolute; right:4.4vw; top:52%; transform:translateY(-50%);
+      width:clamp(310px,25vw,390px); box-sizing:border-box; max-height:76vh; overflow:auto;
+      color:#e9eff3; background:#0c151ff7; border:1px solid #95abb436;
+      border-radius:18px; padding:clamp(20px,1.8vw,30px); box-shadow:0 20px 54px #0309112b;
+      scrollbar-width:thin; scrollbar-color:#8f9aa8 transparent;
+    }
+    .guideRow:not([hidden]) { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    #guidePanel button { min-height:34px; border-radius:8px; font-size:13px; padding:0 10px; }
+    #guidePanel button:hover:not(:disabled) { background-color:#ffffff16; }
+    #guidePanel button:disabled { opacity:.38; cursor:default; }
+    #guidePanel button:focus-visible, #guidePanel select:focus-visible, #guidePanel input:focus-visible {
+      outline:2px solid var(--accent); outline-offset:2px;
+    }
+    #guideOptics { width:100%; margin:12px 0; color:var(--accent); border:1px solid #ffd07566; }
+    #guideGrades { margin-top:8px; font-size:12px; color:#d9e3ed; }
+    #guideGrades summary { cursor:pointer; color:var(--accent); line-height:2; }
+    #guideGrades div { display:grid; grid-template-columns:repeat(auto-fit,minmax(62px,1fr)); gap:4px; }
+    #guideGrades span { border-radius:4px; background:#ffffff0c; text-align:center; font:12px/1.9 Consolas,monospace; }
+    #guideSource { color:inherit; text-underline-offset:3px; }
+    #guideSource:hover, #guideSource:focus-visible { color:var(--accent); }
+    #guideCount, #guidePage { font:13px/1.45 Consolas, monospace; color:var(--accent); white-space:nowrap; }
+    #guideCount { font-weight:700; letter-spacing:.06em; }
+    #guideJump {
+      color:#d5dfe9; background:#182532; border:1px solid #aebdcd44;
+      padding:6px 8px; border-radius:7px; font-family:inherit; font-size:12px; width:100%; min-width:0; cursor:pointer;
+    }
+    #guideSubjects { display:flex; gap:3px; background:#02091173; border-radius:9px; padding:3px; margin-bottom:12px; }
+    #guideSubjects button { flex:1; min-height:32px; font-size:13px; white-space:nowrap; }
+    #guideSubjects [aria-pressed=true] { background:#efc366; color:#111a22; font-weight:600; }
+    #guideSubjects button:hover[aria-pressed=true] { background:#ffda91; }
+    @media(max-height:680px),(max-width:600px) {
+      #guideSubjects { margin-bottom:6px; }
+      #guideSubjects button { min-height:26px; font-size:12px; }
+    }
+    #guideProgress { display:block; height:3px; border:none; width:100%; margin:15px 0 24px; background:#ffffff26; }
+    #guideProgress::-webkit-progress-bar { background:#ffffff10; }
+    #guideProgress::-webkit-progress-value { background:var(--accent); }
+    #guideProgress::-moz-progress-bar { background:var(--accent); }
+    #guideChapter { font-size:12px; color:#b3c2d1; letter-spacing:.075em; }
+    #guideTitle { font-weight:600; font-size:clamp(20px,1.63vw,27px); margin:9px 0 12px; line-height:1.35; }
+    #guideAction, #guideCaution { margin:0; font-size:14px; line-height:1.75; text-wrap:pretty; }
+    #guideAction { color:#d9e3ed; }
+    #guideCaution { color:#ffdb98; margin:14px 0 0; border-left:2px solid #edbd68a8; padding-left:11px; font-size:13px; }
+    #guideMotion { margin:21px 0 15px; padding-top:12px; border-top:1px solid #ffffff1c; }
+    #guideMotion button { padding:0 8px; background:#e4edf010; font-size:12px; }
+    #guideTravel { width:100%; min-width:0; margin:0; accent-color:var(--accent); cursor:ew-resize; }
+    #guidePanel .guideNav button { flex:1; padding:0 5px; min-height:40px; border:1px solid #ffffff3d; }
+    #guidePanel #guideNext { background:var(--accent); color:#171e25; font-weight:600; }
+    #guidePanel #guideNext:hover { background:#ffe0a3; }
+    .guideFine { margin-top:14px; color:#b1bfcd; font-size:11px; line-height:1.55; }
+    #guidePanel #guideExit { font-size:12px; padding:0; min-height:24px; color:#e9eff3; }
+    #guideTools {
+      position:absolute; bottom:4.6vh; display:flex; align-items:center; transform:translateX(-50%);
+      background:#101b27db; border:1px solid #94acbe3d; border-radius:30px; padding:3px;
+    }
+    #guideTools[hidden] { display:none; }
+    #guideTools button { min-height:32px; padding:0 11px; border-radius:20px; font-size:13px; }
+    #guideTools [aria-pressed=true] { color:#ffd075; }
+    #guideTools button:hover { background:#ffffff1a; }
+    #guideTools button + button { border-left:1px solid #ffffff1a; }
+    #guideTools button:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+    @media(max-width:550px), (max-height:440px) {
+      #guideTools { white-space:nowrap; }
+      #guideTools button { padding:0 8px; }
+    }
+    @media(max-width:740px) and (min-height:561px) {
+      .guiding.studio { background:radial-gradient(ellipse at 48% 31%,#506172,#1e2a37 54%,#0b131c); }
+      #guidePanel {
+        top:auto; transform:none; left:3vw; right:3vw; width:auto; bottom:max(1.8vh,env(safe-area-inset-bottom));
+        max-height:49vh; padding:15px 18px; border-radius:15px;
+      }
+      #guidePanel #guideProgress { margin:10px 0 12px; }
+      #guideTitle { margin:6px 0; font-size:19px; }
+      #guideAction, #guideCaution { font-size:13px; line-height:1.56; }
+      #guideCaution { margin-top:7px; }
+      #guideMotion { margin:9px 0; padding-top:0; border:none; }
+      .guideFine { margin-top:8px; }
+      #guidePanel .guideNav button { min-height:36px; }
+    }
+    @media(max-width:620px) {
+      header h1 { font-size:23px; }
+      header strong { font-size:10px; }
+      .guiding header { left:3vw; right:3vw; top:2vh; }
+    }
+    @media(max-width:540px) {
+      header:not(.in-finder header) { flex-wrap:wrap; gap:6px; }
+      body:not(.in-finder):not(.servicing) header>div:first-child { display:flex; align-items:baseline; gap:9px; }
+      .toolbar { max-width:100%; }
+      .controls .modes:first-child { max-width:100%; }
+      .controls .modes:first-child button { padding:0 clamp(3px,1.35vw,7px); font-size:clamp(11px,3vw,12px); }
+    }
+    @media(max-height:670px), (min-width:741px) and (max-width:970px) {
+      #guidePanel { right:2vw; padding:13px 15px; }
+      #guidePanel #guideProgress { margin:9px 0; }
+      #guideTitle { font-size:18px; margin:5px 0; }
+      #guideAction, #guideCaution { font-size:12px; line-height:1.5; }
+      #guideCaution, .guideFine { margin-top:6px; }
+      #guideMotion { margin:7px 0; border:none; padding-top:0; }
+      #guidePanel .guideNav button { min-height:32px; }
+      #guidePanel #guideExit { min-height:22px; }
+      #guideTools button { font-size:12px; padding:0 8px; min-height:29px; }
+    }
+    @media(max-height:560px) {
+      .guiding header { top:1.4vh; }
+      .guiding header>div:first-child { display:none; }
+      #guidePanel { width:min(41vw,320px); max-height:calc(100vh - 60px); top:50px; transform:none; }
+      .guideFine { font-size:10px; }
+      #guideTools { bottom:1.7vh; }
+    }
+    @media(max-width:375px) {
+      .controls .modes:first-child button { padding:0 1.04vw; }
+      #guidePanel { padding:11px 13px; }
+      #guideAction, #guideCaution { font-size:12px; }
+    }
+  </style>
+  <header>
+    <div>
+      <h1>Nikon <i>Z6III</i></h1>
+      <strong>NIKKOR Z 24–120mm f/4 S</strong>
+      <div id="serviceInfo" hidden aria-live="polite"><b id="serviceName"></b><span id="serviceText"></span></div>
+    </div>
+    <div class="toolbar">
+      <div class="controls">
+        <div class="modes" role="group" aria-label="渲染模式">
+          <button id="dots" aria-pressed="true">点云</button>
+          <button id="physical" aria-pressed="false">实体</button>
+          <button id="cutaway" aria-pressed="false">镜头剖面</button>
+          <button id="bodyInside" aria-pressed="false" aria-controls="serviceControls" title="查看内部组件和分层">机身内构</button>
+          <button id="explodeKit" aria-pressed="false" aria-controls="serviceControls" title="展开机身与镜头的全部分件">一键爆炸</button>
+          <button id="openGuide" aria-controls="guidePanel" aria-pressed="false">拆解教程</button>
+        </div>
+        <div class="modes" role="group" aria-label="相机操作">
+          <button id="menuToggle" title="相机菜单 (M)" aria-pressed="false">菜单</button>
+          <button id="cameraToggle" title="仅申请视频权限，画面留在本机" aria-pressed="false">开启摄像头</button>
+          <button id="shoot" aria-label="拍摄照片" title="拍摄照片 (空格)" hidden>拍摄</button>
+          <button id="review" title="回放照片 (P)" aria-pressed="false" hidden>回放</button>
+          <button id="savePhoto" title="下载当前原图，未下载的照片将随页面关闭而丢失" hidden>下载</button>
+          <button id="lcdZoom" class="icon" aria-pressed="false" aria-label="放大屏幕" title="放大屏幕" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5M8 20H3v-5"/></svg>
+          </button>
+          <button id="audioToggle" class="icon" aria-pressed="true" aria-label="音效" title="关闭音效">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="waves" d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/><path class="cross" d="m16 9 6 6m0-6-6 6"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="uiStatus" role="status"></div>
+      <span id="screenLabel" aria-live="polite"></span>
+    </div>
+  </header>
+  <footer>
+    <div id="serviceControls" hidden>
+      <div id="serviceTools" class="serviceBar" role="group" aria-label="内构操作">
+        <label id="serviceRange">分解 <input id="serviceSpread" type="range" min="0" max="100" value="100" step="1" aria-label="分解程度"><output id="serviceSpreadValue" for="serviceSpread">100%</output></label>
+        <button id="serviceFlip" aria-pressed="false">翻面</button>
+        <button id="serviceDots" aria-pressed="false" aria-label="内构点云">点云</button>
+        <button data-factor=".8" aria-label="缩小内构">−</button>
+        <button data-factor="1.25" aria-label="放大内构">＋</button>
+        <button id="serviceHome">复位</button>
+      </div>
+      <div id="blastNav" class="serviceBar" role="group" aria-label="按部位查看爆炸图" hidden></div>
+      <div id="serviceNav" class="serviceBar" role="group" aria-label="机身内部组件">
+        <button data-layer="inside">整体分层</button>
+        <button data-layer="board">主板</button>
+        <button data-layer="thermal">散热</button>
+        <button data-layer="imager">成像</button>
+        <button data-layer="finder">取景器</button>
+        <button data-layer="top">顶盖</button>
+        <button data-layer="back">后盖</button>
+        <button data-layer="body">机身</button>
+        <button id="serviceExit" title="退出内构 (Esc)">退出</button>
+      </div>
+    </div>
+    <div id="legend" hidden>
+      <label><input id="opticalZoom" type="range" min="24" max="120" value="24" aria-label="变焦焦距"><output id="opticalReadout" for="opticalZoom">24 mm · f/4</output></label>
+      <b style="background: #b6d5e0"></b>普通镜片<b style="background: #68bce7"></b>非球面<b
+        style="background: #f8db64"
+      ></b
+      >ED<b style="background: #f19d45"></b>非球面 ED
+    </div>
+    <small id="hint">拖动旋转　·　滚轮缩放</small>
+    <div class="actions">
+      <button id="gripView">握把</button><button id="headOn">正面</button><button id="fnDetail" title="放大 Fn1 和 Fn2">Fn 键</button><button id="releaseDetail" title="放大镜头释放按钮">释放键</button><button id="lensExchange" title="关机后拆装镜头 (L)" aria-pressed="false">卸镜</button><button id="viewTop">机顶</button
+      ><button id="viewRear">机背</button><button id="viewFinder" aria-pressed="false" title="取景器 (V)">取景器</button><button id="viewPorts" title="查看接口，点按或拖动胶盖开合">接口</button><button id="viewSlots">卡槽</button><button id="viewBattery">电池仓</button><span></span><button id="powerToggle" aria-pressed="false">开机</button
+      ><button id="flipScreen" title="开合屏幕，按住 Shift 点按可朝内收纳" aria-pressed="false">展开屏幕</button><span></span><button id="spin">暂停</button
+      ><button id="reset">复位</button>
+      <div class="finder-actions" role="group" aria-label="取景器操作">
+        <button id="finderDisp" title="切换显示 (D)">DISP</button>
+        <button id="finderQuick" title="快捷菜单 (I)">i 菜单</button>
+        <button id="finderMovie" title="照片 / 视频选择器">视频</button>
+        <button id="diopterLock" title="拔出或压回屈光度调节器" aria-pressed="false">拔出</button>
+        <button id="diopterDown" aria-label="降低屈光度" disabled>−</button>
+        <button id="diopterReset" title="复位屈光度">0.0 D</button>
+        <button id="diopterUp" aria-label="提高屈光度">＋</button>
+      </div>
+    </div>
+  </footer>
+  <div id="guideStage" aria-hidden="true" hidden></div>
+  <aside id="guidePanel" aria-label="Z6III 分步拆解教程" hidden>
+    <div id="guideSubjects" role="group" aria-label="选择拆解对象">
+      <button id="guideCamera" aria-pressed="true">Z6III 机身</button>
+      <button id="guideLens" aria-pressed="false">Z 24–120mm f/4 S</button>
+    </div>
+    <div class="guideRow"><span id="guideCount"></span><select id="guideJump" aria-label="跳转到拆解步骤"></select></div>
+    <progress id="guideProgress" aria-label="拆解进度"></progress>
+    <div aria-live="polite" aria-atomic="true">
+      <div class="guideRow"><span id="guideChapter"></span><span id="guidePage" title="Z6III Repair Manual Ver. 2.0 印刷页码"></span></div>
+      <h2 id="guideTitle"></h2>
+      <p id="guideAction"></p>
+      <p id="guideCaution"></p>
+    </div>
+    <details id="guideGrades" hidden><summary></summary><div></div></details>
+    <div id="guideMotion" class="guideRow">
+      <button id="guideReplay" title="重新播放本步动作">重演</button>
+      <input type="range" id="guideTravel" min="0" max="100" value="100" aria-label="本步动作进度">
+      <button id="guideBefore" aria-pressed="false" title="切换本步动作前后">原位</button>
+    </div>
+    <button id="guideOptics" hidden>展开光学示意 · 16 片镜片与 9 片叶片</button>
+    <div class="guideRow guideNav">
+      <button id="guidePrevious" aria-keyshortcuts="ArrowLeft">上一步</button>
+      <button id="guideNext" aria-keyshortcuts="ArrowRight">下一步</button>
+    </div>
+    <div class="guideRow guideFine">
+      <span><a id="guideSource" target="_blank" rel="noopener noreferrer" title="前往尼康官网下载英文维修手册（新窗口）">维修手册 2.0 · 印刷页码</a><br>位移为示意，实修请核对原图</span>
+      <button id="guideExit" aria-keyshortcuts="Escape" title="退出教程 (Esc)">退出教程</button>
+    </div>
+  </aside>
+  <div id="guideTools" role="group" aria-label="拆解视角" hidden>
+    <button id="guideHome" title="恢复本步视角">回正</button>
+    <button id="guideFlip" title="从另一面观察本步">翻面</button>
+    <button id="guideOut" aria-label="缩小模型">−</button><button id="guideIn" aria-label="放大模型">＋</button>
+    <button id="guideTags" aria-pressed="true" title="切换标注和高亮">标注</button>
+    <button id="guideReset" title="复位到第一步">重新开始</button>
+  </div>
+  <script src="js/z63-grip.js"></script>
+  <script src="js/z63-case.js"></script>
+  <script src="js/z63-engraved.js"></script>
+  <script src="js/z63-finishes.js"></script>
+  <script src="js/z63-studio.js"></script>
+  <script src="js/z63-mount.js"></script>
+  <script src="js/z63-optics.js"></script>
+  <script src="js/z63-camera.js"></script>
+  <script src="js/z63-foley.js"></script>
+  <script src="js/z63-sound.js"></script>
+  <script src="js/z63-menu-data.js"></script>
+  <script src="js/z63-menu.js"></script>
+  <script src="js/z63-controls.js"></script>
+  <script src="js/z63-viewfinder.js"></script>
+  <script src="js/z63-displays.js"></script>
+  <script src="js/z63-bays.js"></script>
+  <script src="js/z63-flaps.js"></script>
+  <script src="js/z63-internals.js"></script>
+  <script src="js/z63-finder-core.js"></script>
+  <script src="js/z63-cover-circuits.js"></script>
+  <script src="js/z63-body-details.js"></script>
+  <script src="js/z63-fasteners.js"></script>
+  <script src="js/z63-lens-circuit.js"></script>
+  <script src="js/z63-lens-service.js"></script>
+  <script src="js/z63-lens-guide.js"></script>
+  <script src="js/z63-guide.js"></script>
+  <script src="js/z63-board-pieces.js"></script>
+  <script src="js/z63-pieces.js"></script>
+  <script src="js/z63-explosion.js"></script>
+  <script src="js/z63-service.js"></script>
+  <script src="js/z63-mechanics.js"></script>
+  <script src="js/z63-cloud.js"></script>
+  <script src="js/three.min.js"></script>
+  <script>
+    const T = THREE,
+      PI = Math.PI,
+      tau = 2 * PI,
+      scene = new T.Scene(),
+      model = new T.Group(),
+      camera = new T.PerspectiveCamera(24, 1, 340, 2600);
+    const renderer = new T.WebGLRenderer({ alpha: true, antialias: true }),
+      canvas = renderer.domElement;
+    document.body.append(canvas);
+    scene.add(model);
+    // Long working distance from the kit photograph. Keep the same framing while orbiting.
+    camera.position.z = 1750;
+    const solid = new T.Group();
+    model.add(solid);
+    solid.position.set(10, -7, -53);
+    let seed = 63;
+    const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const layers = [[], [], []],
+      owners = [[], [], []],
+      colors = [[], [], []],
+      white = 0xf5f7fa,
+      blue = 0xa2a9b2,
+      red = 0xff3938;
+    // Keep the mesh, sampled surface, edge dots and lettering on the same physical joint.
+    const flangeZ = 4, bareLens = location.hash === '#kit';
+    let joint = null, onLens = false;
+    function moving(name, build) {
+      const previous = joint;
+      joint = name;
+      const result = build();
+      joint = previous;
+      return result;
+    }
+    function point(x, y, z, c = white, l = 1) {
+      if (bareLens && joint === 'Hood') return;
+      layers[l].push(x, y, z);
+      owners[l].push(joint || (onLens ? 'Lens' : null));
+      colors[l].push(...new T.Color(c).multiplyScalar(0.52 + 0.6 * rand()).toArray());
+    }
+    function line(a, b, c = white, step = 1.02, l = 1) {
+      let n = Math.ceil(Math.hypot(...a.map((v, i) => v - b[i])) / step);
+      for (let i = 0; i < n; i++) point(...a.map((v, k) => v + ((b[k] - v) * i) / n), c, l);
+    }
+    function ring(x, y, z, r, c = white, up = false, step = 1.02, start = 0, end = tau, layer = 1) {
+      for (let t = start; t < end; t += step / r) {
+        let u = r * Math.cos(t),
+          v = r * Math.sin(t);
+        point(x + u, y + (up ? 0 : v), z + (up ? v : 0), c, layer);
+      }
+    }
+    // Solid geometry hides particles on the far side, including the moving controls.
+    const depth = new T.MeshBasicMaterial({ colorWrite: false });
+    function mesh(g, x, y, z, c) {
+      let m = new T.Mesh(g, c === undefined ? depth : new T.MeshBasicMaterial({ color: c }));
+      if (onLens) m.userData.lens = true;
+      if (joint) m.userData.joint = joint;
+      m.position.set(x, y, z);
+      solid.add(m);
+      return m;
+    }
+    // Follow the rounded cross-sections through the finger recess and sloping shoulders.
+    function shell(rows, c, edge = white, shapePoint, frontSteps = 1) {
+      const sections = [];
+      const casting = rows[0][3] > 115 && Z63_CASE[0];
+      for (const [y, x, z, w, d, r, rear = z - d / 2] of rows) {
+        // The milled case needs just the outline stations for the point cloud.
+        if (casting && y !== rows[0][0] && y !== rows.at(-1)[0] && y !== 32 && y !== 37) continue;
+        const loop = [];
+        const open = y >= -28.95 && y <= 25.41;
+        const ledge = y >= 24.07 && y <= 29.4;
+        for (let i = 0; i < 4; i++) {
+          // Cut the rear corner back to the clearance arc above the command dial shelf.
+          if (w > 115 && y > 29.4 && i === 2) {
+            loop.at(-1).z = -22.83;
+            loop.push(new T.Vector3(x - w / 2, y, -24.04));
+            // Terminate the dial opening on the sloped back, even at the rounded top edge.
+            const end = Math.asin((rear + 34.67) / 10.76);
+            for (let k = 0; k <= 10; k++) {
+              const a = T.MathUtils.lerp(2.28, end, k / 10);
+              loop.push(new T.Vector3(-72.47 + 10.76 * Math.cos(a), y, -34.67 + 10.76 * Math.sin(a)));
+            }
+            loop.push(
+              new T.Vector3(-62.24, y, rear),
+              new T.Vector3(-60.95, y, rear),
+              new T.Vector3(x + w / 2 - r - 3.96, y, rear),
+            );
+            continue;
+          }
+          if (w > 115 && ledge && i === 2) {
+            // Wrap the same slope around the dial. The underside clears the sliding card-door liner.
+            const side = loop.at(-1), u = T.MathUtils.smoothstep(y, 24.2, 30.6);
+            const outer = -84.04 + .64 * u, radius = open ? 1.52 : 3.19 + u;
+            const back = y < 24.24 ? rear + .26 : rear;
+            if (open) {
+              side.x = -74.5;
+              loop.push(new T.Vector3(side.x, y, -42.92), new T.Vector3(-74.93, y, -43.21),
+                new T.Vector3(-80.48, y, -43.21), new T.Vector3(outer + .48, y, -43.22),
+                new T.Vector3(outer, y, -43.64));
+            } else {
+              for (const t of [.13, .32, .52, .72, .91])
+                loop.push(new T.Vector3(T.MathUtils.lerp(side.x, outer, t), y, T.MathUtils.lerp(side.z, back + radius, t)));
+            }
+            for (let k = 0; k <= 7; k++) {
+              const a = (k / 14) * PI;
+              loop.push(new T.Vector3(outer + radius * (1 - Math.cos(a)), y, back + radius * (1 - Math.sin(a))));
+            }
+            loop.push(new T.Vector3(-72.31, y, back), new T.Vector3(x + w / 2 - r - 3.96, y, rear));
+            continue;
+          }
+          // One raked shoulder runs under both banks of keys. Return into the thumb pad beside the dial.
+          if (w > 115 && i === 3) {
+            loop.at(-1).z = rear;
+            const atDial = y > 29.4;
+            // Round the transition into the upright joystick surround above the thumb rest.
+            // The upper plane breaks below AF-ON, well above the top of the joystick.
+            const padZ = y < 8 ? rear : y < 20.3
+              ? T.MathUtils.lerp(-46.28, -46.34, T.MathUtils.smoothstep(y, 8, 20.3))
+              : y < 26.7 ? afShoulder(y) : rear;
+            const wallZ = ledge ? rear : open ? -43.81 : z - d / 2;
+            loop.splice(-1, 0,
+              new T.Vector3(atDial ? -60.1 : -65.08, y, atDial ? rear : wallZ),
+              new T.Vector3(atDial ? -59.7 : -64.63, y, atDial ? rear : T.MathUtils.lerp(wallZ, padZ, .65)),
+              new T.Vector3(atDial ? -59.3 : -63.84, y, padZ),
+              new T.Vector3(-58.4, y, padZ), new T.Vector3(-50.95, y, padZ),
+              new T.Vector3(-48.73, y, T.MathUtils.lerp(padZ, rear, .12)),
+              new T.Vector3(-46.78, y, T.MathUtils.lerp(padZ, rear, .61)),
+              new T.Vector3(-45.11, y, rear),
+              new T.Vector3(-26.5, y, rear), new T.Vector3(-8, y, rear), new T.Vector3(4, y, rear),
+            );
+          }
+          const radius = w > 115 && i === 3 ? Math.min(r, 6.1) : r;
+          const cx = x + (i === 0 || i === 3 ? 1 : -1) * (w / 2 - radius),
+            cz = i === 3 ? rear + radius : z + (i < 2 ? 1 : -1) * (d / 2 - radius);
+          for (let k = 0; k <= 12; k++) {
+            const a = ((i + k / 12) * PI) / 2;
+            loop.push(new T.Vector3(cx + radius * Math.cos(a), y, cz + radius * Math.sin(a)));
+          }
+          // Hold a flat face between the corner fillets.
+          const p = loop.at(-1),
+            q = p.clone();
+          if (i === 3) q.z = z + d / 2 - r;
+          else if (i === 1) q.z = 2 * z - p.z;
+          else q.x = 2 * x - p.x;
+          loop.push(p.clone().lerp(q, 0.035));
+          if (!i && w > 115) {
+            // The optical axis opens into a recessed well, behind the sensor and contact bridge.
+            const a = Math.sqrt(Math.max(4, 29.3 ** 2 - y * y));
+            const b = Math.sqrt(Math.max(16, 31.3 ** 2 - y * y));
+            const floor = T.MathUtils.lerp(-14.1, p.z, T.MathUtils.smoothstep(Math.abs(y), 29, 31));
+            for (const u of [32, b, a, -a, -b, -32, -40, -44, -53, -65])
+              loop.push(new T.Vector3(u, y, Math.abs(u) === a ? floor : p.z));
+          }
+          // Sample the front rubber before it rolls into the connector side.
+          if (!i) for (let j = 1; j < frontSteps; j++) loop.push(p.clone().lerp(q, j / frontSteps));
+          loop.push(p.clone().lerp(q, 0.965));
+        }
+        // Return the side wall into the body behind the two card guides.
+        if (w > 115) {
+          const side = x - w / 2;
+          const shoulder = [[side,-17.03], [side + (open ? 1.28 : 0),-17.32],
+            [open ? -74.86 : side,-18.94], [open ? -74.5 : side,-19.37]];
+          const wall = loop.findIndex(p => p.x <= -74 && p.z < -20);
+          if (open && !ledge) {
+            for (const p of loop) {
+              if (p.x > side + r + 4.7 || p.z > -32) continue;
+              p.x = -74.5 + (p.x - side) * 0.27;
+              p.z += (-43.81 - z + d / 2) * T.MathUtils.smoothstep(-p.z, 41, 44);
+              // Keep the underside of the last section behind the seal as the door unlatches.
+              if (y > 23.8) p.z = -43.81 + (p.z + 43.81) * .075;
+            }
+          }
+          loop.splice(wall, 0, ...shoulder.map(([x,z]) => new T.Vector3(x,y,z)));
+        }
+        // Tuck the top lip under the shutter deck instead of cutting through the release slope.
+        if (w > 115 && y > 25) for (const p of loop) {
+          const inset = T.MathUtils.smoothstep(-p.x, 41, 65) * T.MathUtils.smoothstep(y, 25, 35.6);
+          p.z -= 6.65 * inset * T.MathUtils.smoothstep(p.z, -19, -2);
+        }
+        // The top corner tapers inboard behind the left eyelet. Leave the sloping key bed flat.
+        if (w > 115) {
+          // Sink the monitor well into the casting, leaving the two control banks at full depth.
+          if (y <= 19.48) for (const p of loop) {
+            if (p.z < -35) p.z += 1.44 * T.MathUtils.smoothstep(p.x, -47, -44) * T.MathUtils.smoothstep(-p.z, 36, 43);
+          }
+          // Keep the door bed recessed up to the shoulder, then roll the same casting into the dial deck.
+          const shoulder = T.MathUtils.smoothstep(y, 23.06, 24.32);
+          const cutback = (53 - portFace(y)) * shoulder + Math.max(0, (-35 - y) * .55);
+          for (const p of loop) {
+            // Set the connector faces below the rubber flaps, including their rolled hinge edges.
+            const recess = 1.65 * T.MathUtils.smoothstep(-p.z, 1.6, 5.7) * (1 - shoulder);
+            if (y === 32.47 && p.z < -30) p.x -= .105 * T.MathUtils.smoothstep(p.x, 46, 52);
+            p.x -= (cutback + recess) * T.MathUtils.smoothstep(p.x, 39.2, 53);
+            if (p.x < -79 && y > 26) p.x += 1.24 * T.MathUtils.smoothstep(y, 26, 30) * T.MathUtils.smoothstep(-p.x, 79, 84.4);
+            // Carry the lower facet across the ledge on the underside of the command dial.
+            if (ledge && y < 26.7 && p.x < -64 && p.z < -43.5) {
+              p.z += (afShoulder(y) - rear) * T.MathUtils.smoothstep(-p.x, 64, 65.08) * T.MathUtils.smoothstep(-p.z, 43.5, 45.2);
+            }
+            // The door and controls are shallower than the central LCD recess.
+            p.z += rearInset(p.x, y) * T.MathUtils.smoothstep(-p.z, 17.6, 22.81);
+            // The right seam passes above the AF-ON boss and steps in at the dial cutout.
+            const rise = 1.08 * T.MathUtils.smoothstep(y, 31, 32.34) * (1 - T.MathUtils.smoothstep(y, 32.6, 35.6))
+              * T.MathUtils.smoothstep(-p.x, 14, 25) * T.MathUtils.smoothstep(-p.z, 33, 37.97);
+            p.y += rise;
+            p.z += .505 * rise;
+            // Level the top LCD seat, fading into the dial shelf above the rear button bores.
+            p.y += panelRise * T.MathUtils.smoothstep(y, 33.36, 35.6) * T.MathUtils.smoothstep(-p.x, 0, 8)
+              * (1 - T.MathUtils.smoothstep(-p.x, 54, 64));
+          }
+        }
+        if (shapePoint) loop.forEach(shapePoint);
+        if (w > 115 && !casting) {
+          // Bend three side-wall samples around the end of the parting line, clear of the port doors.
+          const a = T.MathUtils.clamp((y - 27.5) * .25, 0, 1.21);
+          const bend = y >= 27.5 && y < 32.47;
+          const h = bend ? 30.47 + 2 * Math.sin(a) : y;
+          const z = -27.75 + (y < 32.47 ? 2 * Math.cos(a) : 0);
+          const x = bend ? portFace(h) - .16 * Math.max(0, h - 31) : loop.at(-1).x;
+          const depth = h >= 24.32 && h <= 32.47 ? .105 : 0;
+          loop.splice(-1, 0, new T.Vector3(x, h, z - .10), new T.Vector3(x - depth, h, z), new T.Vector3(x, h, z + .10));
+        }
+        sections.push(loop);
+      }
+      if (casting) {
+        for (const contour of sections) for (const [i, p] of contour.entries()) {
+          line(p.toArray(), contour[(i + 1) % contour.length].toArray(), edge, .9);
+        }
+        return mesh(decodeCasting(casting), 0, 0, 0, c);
+      }
+      // The monitor cutout has sub-millimetre stations beside a long straight wall. Keep their heights monotonic.
+      return loft(sections, c, edge, rows[0][3] > 115 ? 0 : null);
+    }
+    function loft(sections, c, edge = white, tension = null) {
+      const vertices = [],
+        indices = [];
+      const n = sections[0].length,
+        steps = sections.length > 2 ? 4 : 1;
+      const curves = sections[0].map(
+        (_, i) =>
+          new T.CatmullRomCurve3(
+            sections.map((s) => s[i]),
+            false,
+            tension === null ? "centripetal" : "catmullrom",
+            tension,
+          ),
+      );
+      const count = (sections.length - 1) * steps;
+      for (let j = 0; j <= count; j++) {
+        const level = curves.map((c) => c.getPoint(j / count));
+        for (let i = 0; i < n; i++) {
+          const p = level[i],
+            q = level[(i + 1) % n];
+          vertices.push(p.x, p.y, p.z);
+          const a = n * j + i,
+            b = n * j + ((i + 1) % n);
+          if (j) indices.push(a, b, a - n, b, b - n, a - n);
+          if (edge !== null && (!j || j === count || (j % steps === 0 && [32, 37].includes(p.y))))
+            line(p.toArray(), q.toArray(), edge, 0.9);
+        }
+      }
+      // Duplicate the two ends so the cap normals don't flatten the sides.
+      for (const j of [0, count]) {
+        const k = vertices.length / 3;
+        vertices.push(...vertices.slice(j * n * 3, (j + 1) * n * 3));
+        const loop = sections[j ? sections.length - 1 : 0].map((v) => new T.Vector2(v.x, v.z));
+        for (const [a, b, d] of T.ShapeUtils.triangulateShape(loop, []))
+          j ? indices.push(k + a, k + d, k + b) : indices.push(k + a, k + b, k + d);
+      }
+      const g = new T.BufferGeometry();
+      g.setAttribute("position", new T.Float32BufferAttribute(vertices, 3));
+      g.setIndex(indices);
+      g.computeVertexNormals();
+      return mesh(g, 0, 0, 0, c);
+    }
+    function tube(x, y, z, r, h, c, up = false, r2 = r) {
+      let m = mesh(new T.CylinderGeometry(r2, r, h, 128), x, y, z, c);
+      if (!up) m.rotation.x = PI / 2;
+      return m;
+    }
+    function dial(x, y, z, r, h, up = true) {
+      const radius = Math.min(0.68, r * 0.18);
+      const profile = [
+        [0, -h / 2],
+        [r - 0.45, -h / 2],
+        [r, -h / 2 + 0.35],
+        [r, h / 2 - radius],
+        [r - radius * 0.35, h / 2 - radius * 0.2],
+        [r - radius, h / 2],
+        [0, h / 2],
+      ];
+      const knob = mesh(
+        new T.LatheGeometry(
+          profile.map((p) => new T.Vector2(...p)),
+          r > 7 ? 96 : 48,
+        ),
+        x,
+        y,
+        z,
+      );
+      if (joint) knob.name = joint;
+      if (!up) knob.rotation.x = z < 0 ? -PI / 2 : PI / 2;
+      if (r > 7) knob.userData.grooves = Math.round(r * 8);
+      for (let k of [-1, 1])
+        ring(
+          x,
+          y + (up ? (k * h) / 2 : 0),
+          z + (up ? 0 : (k * h) / 2),
+          r - 0.35,
+          k > 0 ? white : blue,
+          up,
+          0.88,
+        );
+      if (r > 7)
+        for (let t = 0; t < tau; t += 1.25 / r) {
+          const a = x + r * Math.cos(t),
+            b = r * Math.sin(t);
+          for (let i = -h / 2; i < h / 2; i += 0.9) point(a, y + (up ? i : b), z + (up ? b : i), silver, 0);
+        }
+    }
+    const black = 0x111214,
+      rubber = 0x1c1d20,
+      silver = 0xbfc1c3,
+      ink = 0x050608;
+    const engraved = Z63_CASE.length && Z63_ENGRAVED.length;
+    function inlay(name) {
+      const m = mesh(new T.BufferGeometry(), 0, 0, 0);
+      m.name = name;
+      m.userData.inlay = true;
+      return m;
+    }
+    function mark(text, x, y, z, w, h, rx = 0, ry = 0, rz = 0, color = 0xffffff) {
+      const print = text === "HOT CARD" || text.endsWith(" print");
+      if (engraved && !print) return inlay(text + ' marking');
+      // Stickers and the mould stencils used when rebuilding the machine-cut meshes.
+      const cv = document.createElement("canvas");
+      cv.width = 512;
+      cv.height = print ? 512 : 128;
+      const ctx = cv.getContext("2d");
+      ctx.font = (text === "Nikon" ? "italic 1000 " : "bold ") + "100px Arial";
+      ctx.fillStyle = "white";
+      ctx.textAlign = "center";
+      let symbolWidth = 128;
+      if (text === 'Camera rating print') {
+        // Deliberately omit the owner-specific serial number and scannable code.
+        symbolWidth = 512;
+        ctx.scale(1, 2);
+        ctx.textAlign = 'left';
+        ctx.font = 'italic 1000 28px Arial'; ctx.fillText('Nikon', 12, 30);
+        ctx.font = 'italic bold 24px Arial'; ctx.fillText('Z 6Ⅲ', 174, 30, 58);
+        ctx.fillRect(12, 35, 219, 1.7);
+        for (const [y, size, text] of [[52, 14, 'NIKON CORPORATION, JAPAN'], [78, 24, 'DIGITAL CAMERA'],
+          [102, 20, 'MADE IN THAILAND'], [123, 18, '7/9V ⎓ 2.5A   N2214'], [144, 17, 'NIKON CORPORATION']]) {
+          ctx.font = 'bold ' + size + 'px Arial'; ctx.fillText(text, 12, y, 218);
+        }
+        ctx.strokeStyle = 'white'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.arc(38, 208, 22, 0, tau); ctx.stroke();
+        ctx.font = 'bold 24px Arial'; ctx.fillText('10', 24, 217);
+      } else if (print) {
+        symbolWidth = 512;
+        cardArtwork(ctx, text);
+      } else if (text === 'Z 6III') {
+        symbolWidth = 332;
+        ctx.save(); ctx.translate(161, 64); ctx.scale(23.5, -23.5);
+        ctx.beginPath();
+        for (const path of [zGlyph, ...zGlyph.holes]) {
+          const [first, ...rest] = path.getPoints();
+          ctx.moveTo(first.x, first.y);
+          for (const pt of rest) ctx.lineTo(pt.x, pt.y);
+          ctx.closePath();
+        }
+        ctx.fill('evenodd'); ctx.restore();
+        ctx.font = 'bold 107px Arial'; ctx.fillText('6', 286, 120);
+        ctx.font = 'bold 87px Georgia'; ctx.fillText('Ⅲ', 373, 120, 73);
+      } else if (text === "AUTO") {
+        symbolWidth = 152;
+        ctx.font = "bold 49px Arial";
+        ctx.fillText(text, 256, 49, 142);
+        ctx.beginPath();
+        ctx.roundRect(207, 68, 98, 56, 7);
+        ctx.roundRect(232, 59, 48, 18, 5);
+        ctx.fill();
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.beginPath();
+        ctx.arc(256, 95, 18, 0, tau);
+        ctx.fill();
+      } else if (text === "CARD") {
+        symbolWidth = 386;
+        ctx.font = "bold 100px Arial";
+        ctx.fillText(text, 310, 100);
+        ctx.strokeStyle = "white";
+        ctx.lineWidth = 6;
+        ctx.strokeRect(75, 25, 78, 76);
+        ctx.fill(new Path2D("M81 30H148V42H111L100 54H81Z"));
+      } else if (text === "i") {
+        ctx.beginPath();
+        ctx.arc(260, 25, 13, 0, tau);
+        ctx.fill();
+        ctx.fill(new Path2D("M226 58Q226 51 256 47Q275 44 269 59L258 91Q255 105 285 87L285 96Q276 107 248 111Q232 113 237 97L248 65Q252 56 226 61Z"));
+      } else if (text === "cell") {
+        ctx.strokeStyle = "white";
+        ctx.lineWidth = 4;
+        ctx.stroke(new Path2D("M202 27H300L310 41V88L300 101H202ZM202 63H309M217 36V54M208 45H226M208 81H226"));
+        ctx.fill(new Path2D("M279 36L301 45L279 54ZM279 72L301 81L279 90Z"));
+      } else if (text === 'monitor mode') {
+        ctx.strokeStyle = 'white';
+        ctx.lineWidth = 7;
+        ctx.strokeRect(220, 37, 72, 54);
+        ctx.fillRect(199, 27, 7, 74);
+        ctx.fillRect(306, 27, 7, 74);
+      } else if (text === "illuminator") {
+        ctx.fillRect(239, 13, 34, 32);
+        ctx.arc(256, 57, 30, 0, tau);
+        ctx.fill();
+        for (const a of [-2.11, -1.28, -.44, .44, 1.28, 2.11]) {
+          ctx.save(); ctx.translate(256, 57); ctx.rotate(a);
+          ctx.fillRect(-8, 41, 16, 14); ctx.restore();
+        }
+      } else if (text === "focal plane") {
+        ctx.lineWidth = 11;
+        ctx.strokeStyle = "white";
+        ctx.arc(256, 64, 30, 0, tau);
+        ctx.stroke();
+        ctx.fillRect(195, 59, 122, 10);
+      } else if (text === "diopter") {
+        ctx.strokeStyle = "white";
+        ctx.lineWidth = 5.4;
+        ctx.lineCap = 'round';
+        ctx.stroke(new Path2D('M207 44Q255 -18 305 44M207 25V44L222 35M305 25V44L290 35'));
+        ctx.fillRect(195, 66, 33, 7);
+        ctx.fillRect(284, 66, 33, 7);
+        ctx.fillRect(297, 53, 7, 33);
+      } else if (
+        ["stack", "bin", "zoom+", "zoom-", "play", "photo", "movie", "comp", "phones", "usb", "Z"].includes(
+          text,
+        )
+      ) {
+        ctx.strokeStyle = "white";
+        ctx.lineWidth = 8;
+        ctx.lineJoin = "round";
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        if (text === "Z") {
+          ctx.lineWidth = 7;
+          ctx.stroke(new Path2D("M208 23H302L238 94H296V105H210L274 34H208ZM282 34H297L244 94H229Z"));
+        } else if (text === "phones") {
+          ctx.lineWidth = 7;
+          ctx.arc(256, 65, 39, PI, tau);
+          ctx.lineTo(295, 92);
+          ctx.moveTo(217, 65);
+          ctx.lineTo(217, 92);
+          ctx.fillRect(220, 72, 14, 29);
+          ctx.fillRect(278, 72, 14, 29);
+        } else if (text === "usb") {
+          ctx.lineWidth = 7;
+          ctx.moveTo(205, 64);
+          ctx.lineTo(295, 64);
+          ctx.moveTo(219, 64);
+          ctx.lineTo(235, 36);
+          ctx.lineTo(261, 36);
+          ctx.moveTo(238, 64);
+          ctx.lineTo(256, 91);
+          ctx.lineTo(274, 91);
+          ctx.fillRect(266, 82, 18, 18);
+          ctx.fill(new Path2D("M288 51L313 64L288 77Z"));
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(205, 64, 10, 0, tau);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(261, 36, 6, 0, tau);
+          ctx.fill();
+        } else if (text === "photo") {
+          ctx.roundRect(200, 40, 112, 63, 8);
+          ctx.fill();
+          ctx.fill(new Path2D("M228 44L238 25H274L284 44Z"));
+          ctx.globalCompositeOperation = "destination-out";
+          ctx.beginPath();
+          ctx.arc(256, 70, 21, 0, tau);
+          ctx.fill();
+          ctx.beginPath();
+        } else if (text === "movie") {
+          ctx.fillRect(235, 20, 68, 52);
+          ctx.fill(new Path2D("M203 24L233 46L203 68Z"));
+          ctx.stroke(new Path2D("M234 110L269 70L300 110M269 70V113"));
+        } else if (text === "comp") {
+          ctx.fill(new Path2D('M204 12H308V116H204Z M214 22V106L298 22Z M259 80H297V89H259Z'), 'evenodd');
+          ctx.fillRect(220, 42, 35, 9);
+          ctx.fillRect(233, 29, 9, 35);
+        } else if (text === "stack") {
+          ctx.lineCap = "butt";
+          ctx.lineJoin = "miter";
+          ctx.rect(202, 21, 81, 56);
+          ctx.stroke(new Path2D("M298 31V92H213M313 43V107H228"));
+        } else if (text === "bin") {
+          ctx.stroke(new Path2D("M220 43H292L286 110H226ZM247 45L250 107M265 45L262 107M204 33L282 14M236 21L235 16L244 14L245 19"));
+        } else if (text === "play") {
+          ctx.lineJoin = "miter";
+          ctx.lineWidth = 10;
+          ctx.rect(205, 26, 102, 76);
+          ctx.fill(new Path2D("M233 40L286 64L233 88Z"));
+        } else if (text === "zoom+") {
+          ctx.arc(246, 47, 30, 0, tau);
+          ctx.stroke(new Path2D("M230 47H262M246 31V63"));
+          ctx.fill(new Path2D("M256 77Q258 92 280 119Q285 121 282 110Q274 88 264 73Z"));
+        } else {
+          ctx.lineWidth = 7;
+          ctx.arc(224, 49, 23, 0, tau);
+          ctx.stroke(new Path2D("M212 49H236"));
+          ctx.fill(new Path2D("M231 71Q237 88 252 107Q260 109 238 67Z"));
+          ctx.fillRect(256, 39, 57, 44);
+          for (const [u,v] of [[278,44],[262,56],[294,56],[278,68]]) ctx.clearRect(u,v,13,9);
+        }
+        ctx.stroke();
+      } else {
+        symbolWidth = ctx.measureText(text).width + 10;
+        if (text === "Nikon") {
+          ctx.strokeStyle = "white";
+          ctx.lineWidth = 3.8;
+          ctx.strokeText(text, 256, 100, 500);
+        }
+        ctx.fillText(text, 256, 100, 502);
+      }
+      const tex = new T.CanvasTexture(cv);
+      if (print) tex.colorSpace = T.SRGBColorSpace;
+      tex.repeat.x = Math.min(1, symbolWidth / 512);
+      tex.offset.x = (1 - tex.repeat.x) / 2;
+      const m = mesh(new T.PlaneGeometry(w, h), x, y, z);
+      m.name = text + " marking";
+      m.material = new T.MeshBasicMaterial({ map: tex, color, transparent: true, depthWrite: false });
+      m.rotation.set(rx, ry, rz, "YXZ");
+      const pixels = ctx.getImageData(0, 0, 512, cv.height).data;
+      for (let u = 0; u < w; u += 0.245)
+        for (let v = 0; v < h; v += 0.245) {
+          let i = Math.floor((tex.offset.x + (tex.repeat.x * u) / w) * 512) + 512 * Math.floor((v / h) * cv.height);
+          if (pixels[i * 4 + 3] > 140 && (!print || (text === "HOT CARD" ? pixels[i * 4] < 90 : pixels[i * 4 + 1] > 226))) {
+            const p = new T.Vector3(u - w / 2, h / 2 - v, 0).applyEuler(m.rotation).add(m.position);
+            point(...p.toArray(), text === "CARD" ? silver : color, 2);
+          }
+        }
+      return m;
+    }
+    function block(x, y, z, w, h, d, c) {
+      return mesh(new T.BoxGeometry(w, h, d), x, y, z, c);
+    }
+    const upAngle = -PI / 2;
+    // Both shoulders use the same section. Button heights are measured along its outward normal.
+    const rake = Math.atan(0.505);
+    const portSlope = .085, portFace = y => 51.35 - portSlope * (y - 24);
+    // Disp and AF-ON share one plane right up to the dial cutout. The lower thumb pad rolls in below it.
+    function rearInset(x, y = 29) {
+      const side = T.MathUtils.smoothstep(-x, 45.25, 50.5);
+      const dial = T.MathUtils.smoothstep(-x, 61.15, 65.08);
+      return 1.92 + 1.68 * T.MathUtils.lerp(side, dial, T.MathUtils.smoothstep(y, 19.48, 22.4));
+    }
+    const shoulderZ = (y) => -46.2 + (y - 24.6) * Math.tan(rake);
+    function afShoulder(y) {
+      const d = y - 26.16;
+      // A small blend between two slopes keeps the crease legible without a sharp edge.
+      return shoulderZ(26.16) + .155 * d + .35 * (d < -.42 ? 0 : d > .42 ? d : (d + .42) ** 2 / 1.68);
+    }
+    const keyZ = (y, height = 1.58) => shoulderZ(y) - height / Math.cos(rake);
+    const disp = new T.Vector3(-35.16, 29, keyZ(29, 2.77) + rearInset(-35.16));
+    const selector = disp.clone().addScaledVector(new T.Vector3(0, Math.sin(rake), -Math.cos(rake)), -2.26);
+    // The jacket and casting follow the same roll into the connector side.
+    function connectorCorner(p) {
+      p.z -= .82 * Math.max(0, p.z + 7.16) * T.MathUtils.smoothstep(p.x, 45.4, 54.34);
+    }
+    const panelRise = .77;
+    const chassis = shell([
+      [-38.82, -15.7, -22, 135.4, 43, 6],
+      [-38.33, -15.81, -22, 137.62, 45, 7],
+      [-36, -15.81, -22, 137.62, 45, 7],
+      [-34.8, -15.81, -22, 137.62, 45, 7],
+      [-31, -15.81, -22, 137.62, 45, 7],
+      [-29.31, -15.81, -22, 137.62, 45, 7],
+      [-28.95, -15.81, -22, 137.62, 45, 7],
+      ...[-27.6, -25, -20, -13, -5, 2].map(y => [y, -15.81, -22, 137.62, 45, 7]),
+      [7.6, -15.81, -22, 137.62, 45, 7],
+      [8, -15.81, -22, 137.62, 45, 7],
+      [10, -15.81, -22, 137.62, 45, 7],
+      [12, -15.81, -22, 137.62, 45, 7],
+      [15, -15.81, -22, 137.62, 45, 7],
+      [17.3, -15.81, -22, 137.62, 45, 7],
+      [18.55, -15.81, -22, 137.62, 45, 7],
+      [19.48, -15.81, -22, 137.62, 45, 7],
+      [19.77, -15.81, -22, 137.62, 45, 7, -47.91],
+      [20.02, -15.81, -22, 137.62, 45, 7, -48.42],
+      [20.32, -15.81, -22, 137.62, 45, 7, shoulderZ(20.32)],
+      [21, -15.81, -22, 137.62, 45, 7, shoulderZ(21)],
+      [21.76, -15.81, -22, 137.62, 45, 7, shoulderZ(21.76)],
+      [22.4, -15.81, -22, 137.62, 45, 7, shoulderZ(22.4)],
+      [23.06, -15.81, -22, 137.62, 45, 7, shoulderZ(23.06)],
+      [23.55, -15.81, -22, 137.62, 45, 7, shoulderZ(23.55)],
+      [23.89, -15.81, -22, 137.62, 45, 7, shoulderZ(23.89)],
+      [24.07, -15.81, -22, 137.62, 45, 7, shoulderZ(24.07)],
+      [24.32, -15.81, -22, 137.62, 45, 7, shoulderZ(24.32)],
+      [25.41, -15.81, -22, 137.62, 45.5, 7, shoulderZ(25.41)],
+      [25.97, -15.81, -22, 137.62, 45.5, 7, shoulderZ(25.97)],
+      [26.35, -15.81, -22, 137.62, 45.36, 7.28, shoulderZ(26.35)],
+      [26.59, -15.81, -22, 137.62, 45.26, 7.48, shoulderZ(26.59)],
+      [27.5, -15.81, -22, 137.62, 45, 8, shoulderZ(27.5)],
+      [28.95, -15.81, -22, 137.62, 45, 8, shoulderZ(28.95)],
+      [29.34, -15.81, -22, 137.62, 45, 8, shoulderZ(29.34)],
+      [29.56, -15.81, -22, 137.62, 45, 8, shoulderZ(29.56)],
+      [29.82, -15.81, -22, 137.62, 45, 8, shoulderZ(29.82)],
+      [31, -15.81, -22, 137.62, 45, 8, shoulderZ(31)],
+      [32.34, -15.86, -22, 137.3, 44.56, 8.5, shoulderZ(32.34)],
+      [32.47, -15.87, -22, 137.26, 44.52, 8.55, shoulderZ(32.47) + 0.18],
+      [32.6, -15.88, -22, 137.22, 44.48, 8.6, shoulderZ(32.6)],
+      [33.36, -15.92, -22, 136.96, 44.22, 8.89, shoulderZ(33.36)],
+      [34.03, -15.93, -22, 136.61, 43.92, 9, -41.38],
+      [34.69, -15.95, -22, 135.91, 43.36, 9, -40.82],
+      [35.14, -15.97, -22, 134.92, 42.61, 8.82, -40.18],
+      [35.46, -15.98, -22, 133.82, 41.56, 8.42, -39.48],
+      [35.57, -15.98, -22, 132.77, 40.68, 8.07, -38.93],
+      [35.6, -15.98, -22, 132.06, 40.04, 7.81, -38.56],
+    ], undefined, white, connectorCorner);
+    for (const y of [20.32, 32.34]) {
+      const upper = y > 21, right = upper ? y + 1.08 : y, start = upper ? -61.15 : -45.11;
+      line([start, right, shoulderZ(right) + rearInset(start)], [-24, right, shoulderZ(right) + rearInset(-24)], silver, .55);
+      line([19, y, shoulderZ(y) + rearInset(19)], [46.55, y, shoulderZ(y) + rearInset(46.55)], silver, .55);
+    }
+    // The apertures are machined in the same local planes as the keys, including the inclined front dial.
+    function decodeCasting([count, data]) {
+      const bytes = Uint8Array.from(atob(data), c => c.charCodeAt(0));
+      const g = new T.BufferGeometry();
+      g.setAttribute('position', new T.BufferAttribute(new Float32Array(bytes.buffer, 0, 3 * count), 3));
+      const Index = count > 65535 ? Uint32Array : Uint16Array;
+      g.setIndex(new T.BufferAttribute(new Index(bytes.buffer, 12 * count), 1));
+      g.computeVertexNormals();
+      return g;
+    }
+    const [grip, deck] = Z63_GRIP.map(part => mesh(decodeCasting(part), 0, 0, 0));
+    chassis.userData.finish = 'shell';
+    grip.name = 'Finger grip';
+    grip.userData.finish = 'grip';
+    deck.name = 'Grip shoulder';
+    deck.userData.finish = 'shell';
+    function deckHeight(x, z) {
+      return 39.68 - .0078 * (x + 54) ** 2 - .15 * z - .0086 * Math.max(0, z - 1) ** 2;
+    }
+    // Fit the red insert to the grip at both edges, including the return under the front dial.
+    const stripe = new T.CatmullRomCurve3(
+      [
+        [27.49, -9.44], [26.23, -7.02], [23.56, -3.33], [22.06, -0.3],
+        [21.72, 3.21], [22.07, 8.83], [22.74, 15.31], [22.95, 19.04],
+      ].map(([y, z]) => new T.Vector3(-100, y, z)),
+    );
+    const probe = new T.Raycaster(new T.Vector3(), new T.Vector3(1, 0, 0));
+    const cross = stripe.getPoints(80).map((p, i) => {
+      const t = i / 80;
+      const w = Math.min(0.13 + 19 * t, 27.75 - p.y, 2.14 - 1.38 * t, 0.12 + 18 * (1 - t));
+      const edges = [-w, 0, w].map((dy) => {
+        probe.ray.origin.set(p.x, p.y + dy, p.z);
+        return probe.intersectObject(grip, false)[0].point;
+      });
+      return (y, d) => {
+        const v = edges[1].clone().lerp(edges[y < 0 ? 0 : 2], Math.abs(y));
+        v.x -= d;
+        return v;
+      };
+    });
+    for (const [color, y0, y1, d] of [
+      [0xc90e20, -0.79, 0.79, 0.28],
+      [ink, -1, -0.79, 0.21],
+      [ink, 0.79, 1, 0.21],
+      [black, -1, 1, -0.23],
+    ]) {
+      const path = (h, offset) => cross.map((f) => f(h, offset));
+      const verts = [],
+        idx = [];
+      cross.forEach((f, j) => {
+        const a = j * 6;
+        for (const [y, r] of [
+          [y0, d - 0.03],
+          [(y0 + y1) / 2, d],
+          [y1, d - 0.03],
+          [y1, d - 0.44],
+          [(y0 + y1) / 2, d - 0.46],
+          [y0, d - 0.44],
+        ])
+          verts.push(...f(y, r).toArray());
+        if (j)
+          for (let k = 0; k < 6; k++) {
+            const q = a + k,
+              b = a + ((k + 1) % 6);
+            idx.push(q - 6, q, b - 6, q, b, b - 6);
+          }
+      });
+      const last = (cross.length - 1) * 6;
+      for (let i = 1; i < 5; i++) idx.push(0, i, i + 1, last, last + i + 1, last + i);
+      const geo = new T.BufferGeometry();
+      geo.setAttribute("position", new T.Float32BufferAttribute(verts, 3));
+      geo.setIndex(idx);
+      geo.computeVertexNormals();
+      const trim = mesh(geo, 0, 0, 0, color);
+      trim.material.side = T.DoubleSide;
+      if (color === 0xc90e20) {
+        trim.userData.finish = "red";
+        for (const h of [-0.71, -0.26, 0.23, 0.71]) for (const p of path(h, 0.31)) point(...p.toArray(), red);
+      }
+    }
+    // Each station locates the front edge, the crease on the cheek, and the rear corner of the finder.
+    const crownRows = [
+      [22, 29, .64, 31.8, -3.2, -41.32],
+      [26, 27.55, .69, 30.26, -3.6, -41.57],
+      [28.5, 26.64, .73, 29.31, -3.85, -41.73],
+      [29.5, 26.22, .76, 28.91, -3.95, -41.79],
+      [30, 26, .77, 28.73, -4, -41.82],
+      [32, 24.47, .89, 27.68, -4.72, -42.27],
+      [33.4, 23.34, 1.02, 26.96, -5.23, -42.62],
+      [34.7, 22.34, 1.19, 26.28, -5.7, -42.92],
+      [35.7, 21.48, 1.35, 25.9, -6.1, -43.47],
+      [41.95, 16.24, 2.9, 22.73, -8.5, -44.97],
+      [42.32, 15.92, 2.84, 22.5, -8.86, -45.06],
+      [42.68, 15.78, 2.47, 22.25, -9.12, -45.16],
+      [45, 15.29, -0.5, 20.61, -10.86, -45.32],
+      [49, 14.44, -5.62, 18.81, -13.27, -45.49],
+      [52.47, 13.71, -10.06, 17.51, -14.97, -45.48],
+      [52.92, 13.62, -10.63, 17.26, -15.14, -45.44],
+      [53.44, 13.5, -11.31, 16.83, -15.31, -45.34],
+      [53.77, 13.43, -11.74, 16.45, -15.43, -45.27],
+      [54.85, 13.18, -13.2, 15.21, -15.64, -44.92],
+      [55.49, 12.98, -14.28, 14.32, -15.87, -44.38],
+      [55.93, 12.71, -15.38, 13.65, -16.19, -43.8],
+      [56.11, 12.49, -16.16, 13.09, -16.54, -43.16],
+      [56.14, 12.16, -16.59, 12.72, -16.94, -42.7],
+    ];
+    const crownSections = crownRows.map(([y, w, z, span, side, back]) => {
+      const arch = 0.58 * Math.max(0, 1 - Math.abs(y - 42.3) / 7);
+      // Recess the rear of the crown for the accessory shoe. The shoulders of the
+      // finder run past both guide rails and round back toward the eyecup.
+      const rearSpan = 0.5 * (span + 22.3 - Math.hypot(span - 22.3, 0.64));
+      const corner = Math.min(3.31, rearSpan - 11.58);
+      const bed = T.MathUtils.lerp(back + .055, -20.43, T.MathUtils.smoothstep(y, 53.44, 53.77));
+      // Roll the highlights over both creases while leaving the middle of the facet planar.
+      const bevel = Math.min(0.92, 0.32 * Math.hypot(span - w, side - z));
+      const dx = (span - w) / Math.hypot(span - w, side - z), dz = (side - z) / Math.hypot(span - w, side - z);
+      function fillet(x, d, ax, az, bx, bz) {
+        return Array.from({ length: 6 }, (_, k) => {
+          const t = k / 5, a = bevel * (1 - t) ** 2, b = bevel * t ** 2;
+          return [x + a * ax + b * bx, d + a * az + b * bz];
+        });
+      }
+      // Keep the recess behind the flange so the cast boss forms a continuous circular edge.
+      const inner = Math.sqrt(Math.max(4, 29.52 ** 2 - y * y));
+      const deep = T.MathUtils.lerp(-13.95, z, T.MathUtils.smoothstep(y, 29.5, 33.4));
+      const half = [
+        [0, deep], [inner, deep], [inner + .62, z],
+        ...fillet(w, z, -1, 0, dx, dz),
+        ...fillet(span, side, -dx, -dz, 0, -1),
+        [span, side - 1.42], [rearSpan, back + 4.2],
+        [rearSpan - .04 * corner, back + 2.74], [rearSpan - .24 * corner, back + .95],
+        [rearSpan - .65 * corner, back + .16], [rearSpan - corner, back],
+        [11.38, back], [10.99, back + .02], [10.99, bed - .02], [10.51, bed], [0, bed],
+      ];
+      const p = half.map(([x, d], i) => new T.Vector3(x, y + (i < 9 ? arch * Math.max(0, 1 - (x / w) ** 2) : 0), d));
+      return p
+        .slice()
+        .reverse()
+        .concat(p.slice(1, -1).map((v) => new T.Vector3(-v.x, v.y, v.z)));
+    });
+    const housing = Z63_CASE[2] ? mesh(decodeCasting(Z63_CASE[2]), 0, 0, 0) : loft(crownSections, undefined, null, 0);
+    housing.name = 'Finder housing';
+    housing.userData.finish = "shell";
+    for (const [j, row] of crownSections.entries()) {
+      if (j)
+        for (const k of [11, 17, row.length - 17, row.length - 11])
+          line(crownSections[j - 1][k].toArray(), row[k].toArray(), white, 0.46);
+      if (row[0].y === 42.32 || j === crownSections.length - 1)
+        for (let k = 0; k < row.length; k++)
+          line(row[k].toArray(), row[(k + 1) % row.length].toArray(), row[0].y === 42.32 ? white : silver, 0.55);
+    }
+    const diopterAxis = [-24.32, 39.43, -38.66];
+    mount(...diopterAxis, 0, PI / 2, () => {
+      const wheel = turned('Diopter', [
+        [0, -5.43], [1.54, -5.43], [1.77, -5.19], [1.77, -1.34],
+        [3.62, -1.34], [3.77, -1.16], [3.77, 2.94], [3.69, 3.09], [3.57, 3.16],
+        [3.18, 3.16], [3.14, 3.12], [3.09, 3.12], [3.05, 3.16], [0, 3.16],
+      ], black);
+      wheel.userData.finish = 'control';
+      mark("diopter", 0, 3.21, 0, 5.82, 5.82, upAngle, 0, -PI / 2);
+      ring(0, 3.17, 0, 3.87, silver, true, 0.55);
+    }, "Diopter");
+    // The crown tangent intersects the unpressed face at the centre of its recess.
+    const monitorKey = [19.514, 47.372, -32.22, 0, -1.153];
+    mount(...monitorKey, () => {
+      rearKey("Monitor mode", 2.91);
+      mark('monitor mode', 0, .045, 0, 3.97, 4.01, upAngle, 0, PI / 2);
+      ring(0, -0.15, 0, 3.02, silver, true, 0.51);
+    }, "Monitor mode");
+    for (const sign of [-1, 1]) {
+      const slot = rearPanel(sign * 20.41, 45.54, -16.97, 4.48, 1.37, 0.25, 0.57, ink);
+      slot.rotation.set(0, (sign * PI) / 2, sign * 0.42, "ZXY");
+    }
+    mark("Nikon", 0, 48.92, -5.22, 25.84, 11.12, -0.9076);
+    // Folded Z badge with a narrow open diagonal. The top plate carries the same outline in ink.
+    const zGlyph = new T.Shape().moveTo(-2.73,2.41).lineTo(2.77,2.41).lineTo(2.77,2.03)
+      .lineTo(-.64,-2).lineTo(2.81,-2).lineTo(2.81,-2.41).lineTo(-2.88,-2.41)
+      .lineTo(-2.88,-2.03).lineTo(.46,1.99).lineTo(-2.73,1.99).closePath();
+    zGlyph.holes.push(new T.Path().moveTo(1.08,1.99).lineTo(2.08,1.99).lineTo(-1.34,-2).lineTo(-2.3,-2).closePath());
+    const badge = engraved ? inlay('Z badge') : mesh(new T.ShapeGeometry(zGlyph), 42.67, 19.83, 1.24, silver);
+    badge.name = 'Z badge';
+    if (!engraved) badge.userData.outline = [zGlyph, ...zGlyph.holes].map(path => path.getPoints().map(v => v.toArray()));
+    const assist = mesh(new T.LatheGeometry([[0, -.82], [2.83, -.82], [3, -.21], [3, -.09],
+      [2.97, .02], [2.85, .09], [2.44, .17], [1.72, .21], [0, .23]].map(p => new T.Vector2(...p)), 72), 43.16, 29.62, 1.39, black);
+    assist.rotation.x = PI / 2;
+    assist.name = 'AF assist window';
+    assist.userData.finish = 'assist';
+    // Recessed accessory shoe: two folded rails, four contacts and the lock-pin hole.
+    const shoe = shell([
+      [53.44, 0, -30, 21.83, 18.93, .9],
+      [54.28, 0, -30, 21.79, 18.85, .86],
+      [54.41, 0, -30, 21.51, 18.66, .74],
+    ], ink, null);
+    shoe.name = 'Accessory shoe bed';
+    shoe.userData.finish = 'control';
+    for (const sign of [-1, 1]) {
+      const channel = new T.Shape().moveTo(6.37, 58.46).lineTo(9.66, 58.46)
+        .quadraticCurveTo(10.29, 58.46, 10.29, 57.72).lineTo(10.29, 54.69)
+        .quadraticCurveTo(10.29, 54.27, 9.79, 54.27).lineTo(9.23, 54.27)
+        .lineTo(9.23, 57.17).quadraticCurveTo(9.23, 57.49, 8.84, 57.49)
+        .lineTo(6.37, 57.49).closePath();
+      const profile = new T.Shape(channel.getPoints(10).map(p => p.setX(p.x * sign)));
+      const rail = mesh(new T.ExtrudeGeometry(profile, {
+        depth: 16.05, bevelThickness: .12, bevelSize: .1, bevelSegments: 4,
+      }), 0, 0, -37.79, silver);
+      rail.name = 'Accessory shoe rail';
+      rail.userData.finish = 'alloy';
+      for (const x of [6.36, 10.07]) line([sign * x, 58.53, -37.81], [sign * x, 58.53, -21.74], silver, .34);
+    }
+    for (const [x, z, r] of [[0, -29.93, 1.89], [-2.5, -26.63, .89], [-2.5, -35.31, .89], [2.5, -35.31, .89], [0, -24.21, .87]]) {
+      const hole = z === -24.21;
+      const terminal = tube(x, hole ? 54.5 : 54.62, z, r, hole ? .22 : .54, hole ? ink : silver, true, r - .045);
+      terminal.name = hole ? 'Accessory shoe lock recess' : 'Accessory shoe contact';
+      terminal.userData.finish = hole ? 'dark' : 'alloy';
+      ring(x, hole ? 54.64 : 54.9, z, r - .04, hole ? blue : white, true, .29);
+    }
+    // Local +Y is the face normal. Transform the point markings with each mechanical part.
+    function mount(x, y, z, rx, rz, build, motion = joint) {
+      const start = solid.children.length,
+        at = layers.map((l) => l.length);
+      moving(motion, build);
+      const q = new T.Quaternion().setFromEuler(new T.Euler(rx, 0, rz, "ZXY"));
+      const offset = new T.Vector3(x, y, z),
+        p = new T.Vector3();
+      for (let i = start; i < solid.children.length; i++) {
+        const m = solid.children[i];
+        m.position.applyQuaternion(q).add(offset);
+        m.quaternion.premultiply(q);
+      }
+      layers.forEach((l, k) => {
+        for (let i = at[k]; i < l.length; i += 3)
+          p.fromArray(l, i).applyQuaternion(q).add(offset).toArray(l, i);
+      });
+    }
+    function turned(name, profile, colour, ribs = 0, segments = 64) {
+      const shape = new T.LatheGeometry(
+        profile.map((p) => new T.Vector2(...p)),
+        ribs ? 4 * ribs : segments,
+      );
+      if (ribs) {
+        const coords = shape.attributes.position;
+        for (let i = 0; i < coords.count; i++) {
+          const j = i % profile.length,
+            k = Math.floor(i / profile.length) % 4;
+          if ((k === 1 || k === 2) && j >= 2 && j <= profile.length - 3) {
+            const s = 1 + 0.19 / profile[j][0];
+            coords.setX(i, coords.getX(i) * s);
+            coords.setZ(i, coords.getZ(i) * s);
+          }
+        }
+        shape.computeVertexNormals();
+      }
+      const m = mesh(shape, 0, 0, 0, colour);
+      m.name = name;
+      if (name === "Mode dial" || name === "Power collar") m.userData.finish = "wheel";
+      if (ribs) m.userData.grooves = ribs;
+      if (name === 'Shutter release' || name === 'ISO' || name === 'Exposure compensation' || name === 'Record') m.userData.finish = 'keycap';
+      for (let j = 1; j < profile.length - 1; j++) {
+        const [r, h] = profile[j];
+        if (j === 1 || j === profile.length - 2) ring(0, h, 0, r, white, true, 0.73);
+        else if (j === 3) ring(0, h, 0, r, silver, true, 1.1);
+      }
+      if (ribs)
+        for (let j = 0; j < ribs; j++) {
+          const a = (tau * j) / ribs,
+            r = profile[2][0] + 0.2;
+          line(
+            [r * Math.cos(a), profile[2][1], r * Math.sin(a)],
+            [r * Math.cos(a), profile.at(-3)[1], r * Math.sin(a)],
+            silver,
+            0.8,
+            0,
+          );
+        }
+      return m;
+    }
+    function cap(name, r, h, colour) {
+      turned(
+        name,
+        [
+          [0, -h],
+          [r - 0.16, -h],
+          [r, -h + 0.28],
+          [r, -0.74],
+          [r - 0.13, -0.34],
+          [r - 0.4, -0.14],
+          [r * 0.6, -0.04],
+          [0, 0],
+        ],
+        colour,
+      );
+    }
+    const detailParts = [];
+    function deckButton(name, x, y, z, rx, rz, text) {
+      const r = text ? 2.83 : 2.88;
+      mount(x, y, z, rx, rz, () => {
+        cap(name, r, 2.55);
+        if (text) mark(text, 0, .09, 0, text === 'comp' ? 4.12 : 4.69, text === 'comp' ? 4.12 : 3.54, upAngle, 0, PI);
+        else turned('Record dot', [[0, -.08], [1.26, -.08], [1.26, .025], [1.14, .11], [0, .11]], 0xee2c22);
+      }, name);
+      detailParts.push(() => mount(x, y, z, rx, rz, () => turned(name + ' recess', [
+        [r + .12, -2.56], [r + .78, -2.56], [r + .73, -1.29], [r + .58, -.99],
+        [r + .3, -.96], [r + .12, -1.26], [r + .12, -2.56],
+      ], ink)));
+    }
+    mount(34.54, 43.47, -20.23, 0, 0, () => {
+      turned(
+        "Mode dial",
+        [
+          [0, -7.5],
+          [10.6, -7.5],
+          [11.43, -6.8],
+          [11.43, -0.93],
+          [11.24, -0.32],
+          [11.1, -0.12],
+          [0, -0.12],
+        ],
+        undefined,
+      );
+      moving("Mode lock", () => turned("Mode lock", [
+        [0, -0.45], [5.68, -0.45], [5.68, -0.09], [5.59, -0.04], [4.32, 0.38],
+        [4.22, 0.39], [2.9, 0.39], [2.82, 0.19], [2.63, 0.18], [2.62, 0.67],
+        [2.4, 0.95], [2.16, 1.02], [0, 1.02],
+      ], black));
+      ["AUTO", "P", "S", "A", "M", "U3", "U2", "U1"].forEach((s, i) => {
+        const a = (-i * PI) / 4;
+        // The baseline points outwards so the selected mode reads upright at the right-hand index.
+        const distance = i ? 8.83 : 8.34;
+        mark(
+          s,
+          distance * Math.cos(a),
+          0.05,
+          distance * Math.sin(a),
+          i ? (s.length > 1 ? 3.97 : s === "M" ? 2.94 : 2.49) : 4.81,
+          i ? 3.93 : 4.02,
+          upAngle,
+          0,
+          -a,
+          i ? 0xe1e1df : 0x169438,
+        ).name = "Mode " + s;
+      });
+    }, "Mode dial");
+    mount(-72.47, 37.42, -31.07, 0, 0, () =>
+      turned("Main command dial", [
+        [0, -6.8], [9.41, -6.8], [9.91, -6.42], [9.93, -5.96], [9.93, -.57],
+        [9.85, -.31], [9.71, -.18], [9.42, -.075], [8.63, -.026], [6.42, 0], [0, 0],
+      ], undefined, 68),
+      "Main command dial",
+    );
+    mount(-64.7, 38.51, 15.91, 0.348, 0.07, () => {
+      turned(
+        "Power collar",
+        [
+          [6.08, -5.5],
+          [8.2, -5.5],
+          [8.7, -4.7],
+          [8.98, -3.17],
+          [9.04, -2.81],
+          [8.97, -2.5],
+          [8.75, -2.16],
+          [8.02, -1.63],
+          [7.27, -1.22],
+          [6.24, -.94],
+          [6.13, -.99],
+          [6.08, -1.18],
+          [6.08, -5.5],
+        ],
+        undefined,
+      );
+      moving("Shutter release", () => cap("Shutter release", 5.08, 2.2));
+      mark("OFF", -3.65, -.78, -6.3, 4.57, 3.22, upAngle, 0, PI + 0.52);
+    }, "Power collar");
+    mount(-62, 24.56, 17.64, 0.052, 0.018, () =>
+      turned(
+        "Front command dial",
+        [
+          [0, -2.1],
+          [9.4, -2.1],
+          [9.86, -1.78],
+          [9.86, 1.78],
+          [9.46, 2.14],
+          [0, 2.14],
+        ],
+        undefined,
+        76,
+      ),
+      "Front command dial",
+    );
+    deckButton("Exposure compensation", -73.76, 38.72, -.75, 0.084, 0.193, "comp");
+    deckButton("ISO", -62.76, 40.25, .52, 0.125, 0.122, "ISO");
+    deckButton("Record", -52.97, 40.94, 4.89, 0.194, -0.055, "");
+    const topBezel = shell(
+      [
+        [35.49 + panelRise, -40.88, -19.72, 24.03, 22.84, 1.14],
+        [35.65 + panelRise, -40.88, -19.72, 23.96, 22.77, 1.1],
+        [35.79 + panelRise, -40.88, -19.72, 23.72, 22.52, 1.04],
+      ],
+      ink,
+      silver,
+    );
+    topBezel.name = "Control panel gasket";
+    const topGlass = rearPanel(-40.88, 35.81 + panelRise, -19.72, 22.45, 21.24, 0.08, 0.91, ink);
+    topGlass.rotation.x = upAngle;
+    topGlass.name = "Control panel glass";
+    topGlass.userData.finish = "screen";
+    const displays = createDisplays(T);
+    function displayFace(name, x, y, z, w, h, material) {
+      const m = mesh(new T.PlaneGeometry(w, h), x, y, z);
+      m.name = name;
+      m.material = material;
+      m.userData.display = true;
+      return m;
+    }
+    const topDisplay = displayFace("Control panel", -40.88, 36.14 + panelRise, -19.72, 22.12, 20.91, displays.top);
+    topDisplay.rotation.set(upAngle, 0, PI);
+    mark("Z 6III", -70.79, 35.79, -14.08, 10.57, 4.21, upAngle, 0, PI);
+    // The eye and its two flared lips swivel as one part around the fixed shoulder boss.
+    for (const [x, y, z] of [[-87.2, 32.4, -15.6], [55.5, 31.5, -18.6]]) {
+      const sign = Math.sign(x);
+      mount(x, y, z, 0, 0, () => {
+        mount(0, 0, 0, 0, -sign * PI / 2, () => {
+          const seat = sign > 0 ? -.8 : 0;
+          turned('Strap lug', [
+            [0, -6.81], [sign > 0 ? 3.44 : 4.04, -6.81], [4.15, -3.71 + seat], [4.14, -3.33 + seat], [4.05, -3.19 + seat], [0, -3.19 + seat],
+          ], ink).userData.finish = 'control';
+          turned('Strap swivel', [
+            [0, -3.23 + seat], [3.93, -3.23 + seat], [3.97, -2.91], [3.89, -2.76], [3.73, -2.62], [0, -2.62],
+          ], silver).userData.finish = 'alloy';
+        });
+        moving(sign < 0 ? 'Right strap' : 'Left strap', () => {
+          const profile = new T.Shape().moveTo(-sign * 2.34, 3.63)
+            .bezierCurveTo(-sign * .41, 3.3, sign * 2.62, 3.17, sign * 2.62, 0)
+            .bezierCurveTo(sign * 2.62, -3.17, -sign * .41, -3.3, -sign * 2.34, -3.63).closePath();
+          profile.holes.push(new T.Path().absarc(0, 0, 2.1, 0, tau, sign < 0));
+          const plate = mesh(new T.ExtrudeGeometry(profile, {
+            depth: 3.13, bevelThickness: .21, bevelSize: .19, bevelSegments: 4, curveSegments: 28,
+          }), 0, 0, -1.565, silver);
+          plate.name = 'Strap eyelet';
+          plate.userData.finish = 'alloy';
+          mount(0, 0, 0, PI / 2, 0, () => {
+            turned('Strap eyelet lip', [
+              [1.62, -1.71], [1.78, -1.88], [2.13, -1.88], [2.21, -1.77], [2.16, -1.73],
+              [1.94, -1.69], [1.94, 1.69], [2.16, 1.73], [2.21, 1.77], [2.13, 1.88],
+              [1.78, 1.88], [1.62, 1.71], [1.62, -1.71],
+            ], ink).userData.finish = 'control';
+            for (const offset of [-1.89, 1.89]) ring(0, offset, 0, 2.09, silver, true, .44);
+          });
+        });
+      });
+    }
+    // Local -Z is the stroke axis. Fn2 turns around the bayonet, not towards the grip.
+    const frontKeys = [
+      ["Fn1", -40.63, 1.73, -.041, -39.76, -5.71],
+      ["Fn2", -35.37, -20.22, .519, -38.15, -12.68],
+      ["Lens release", 42.23, -.08, 0],
+    ];
+    function frontProfile(release, socket = false) {
+      const a = (release ? 2.64 : 1.51) + (socket ? release ? 1.31 : 1.61 : 0);
+      const b = (release ? 5.33 : 4.23) + (socket ? 1.58 : 0);
+      const r = (release ? 1.54 : .53) + (socket ? .99 : 0);
+      // Both Fn edges follow the mount. The release has a straight inner edge and a convex outer edge.
+      const u = release ? 0 : b * b / 85, v = (release ? -1.52 : 1) * b * b / 88;
+      const path = new T.Shape().moveTo(-a + u + r, -b).lineTo(a + v - r, -b)
+        .quadraticCurveTo(a + v, -b, a + .65 * v, r - b)
+        .quadraticCurveTo(a - .65 * v, 0, a + .65 * v, b - r)
+        .quadraticCurveTo(a + v, b, a + v - r, b)
+        .lineTo(-a + u + r, b).quadraticCurveTo(-a + u, b, -a + .65 * u, b - r);
+      if (release) path.lineTo(-a, r - b);
+      else path.quadraticCurveTo(-a - .65 * u, 0, -a + .65 * u, r - b);
+      return path.quadraticCurveTo(-a + u, -b, -a + u + r, -b).closePath();
+    }
+    function frontMould(name, shape, z, height, bevel, roll, finish) {
+      const m = mesh(new T.ExtrudeGeometry(shape, {
+        depth: height, steps: finish === 'frontCap' ? Math.ceil(height / .32) : 1,
+        bevelSize: bevel, bevelThickness: roll, bevelSegments: 9, curveSegments: 16,
+      }), 0, 0, z, finish === 'recess' ? ink : black);
+      m.name = name;
+      m.userData.finish = finish;
+      if (finish === 'frontCap' || finish === 'frontPaint') {
+        // Share the edge loops across the bevel so the moulded corners reflect a continuous highlight.
+        const g = m.geometry, p = g.attributes.position, vertices = [], ids = [], seen = new Map();
+        for (let i = 0; i < p.count; i++) {
+          const xyz = [p.getX(i), p.getY(i), p.getZ(i)], k = xyz.join(',');
+          if (!seen.has(k)) { seen.set(k, vertices.length / 3); vertices.push(...xyz); }
+          ids.push(seen.get(k));
+        }
+        g.deleteAttribute('uv');
+        g.deleteAttribute('normal');
+        g.setAttribute('position', new T.Float32BufferAttribute(vertices, 3));
+        g.setIndex(ids);
+        g.computeVertexNormals();
+        if (finish === 'frontCap') {
+          // The sidewall recedes into the unlit gap below the key face.
+          const v = g.attributes.position, shade = [];
+          for (let i = 0; i < v.count; i++) {
+            const t = T.MathUtils.smoothstep(v.getZ(i) - height, -.76, roll);
+            const c = .14 + .96 * t * t;
+            shade.push(c, c, c);
+          }
+          g.setAttribute('color', new T.Float32BufferAttribute(shade, 3));
+        }
+      }
+      return m;
+    }
+    function frontEdge(path, z, color) {
+      const pts = path.getSpacedPoints(Math.ceil(path.getLength() / .54));
+      for (const p of pts.slice(0, -1)) point(p.x, p.y, z, color);
+    }
+    // Keep the three main meshes at 58, 59 and 60 for the Blender export.
+    for (const [name, x, y, az] of frontKeys) mount(x, y, 0, 0, az, () => {
+      const release = name === "Lens release", shape = frontProfile(release);
+      const rise = release ? 1.55 : .41;
+      const dx = release ? 0 : name === 'Fn2' ? .16 : .06, dy = name === 'Fn2' ? -.10 : 0;
+      const face = release ? .995 : .9828;
+      const cap = frontMould(name, shape, 2.62, .68 + rise, release ? .31 : .238, .33, 'frontCap');
+      // The inset edge flares toward the mount. A short edge radius leaves a broad, flat key face.
+      const v = cap.geometry.attributes.position;
+      for (let i = 0; i < v.count; i++) {
+        const x = v.getX(i), t = T.MathUtils.smoothstep(rise - v.getZ(i), -.89, release ? .36 : .21);
+        v.setX(i, x + dx * (1 - t) + (release ? .15 * x : .31 * x + .2) * t);
+        v.setY(i, v.getY(i) * T.MathUtils.lerp(face, release ? 1.094 : 1.099, t) + dy * (1 - t));
+      }
+      cap.geometry.computeVertexNormals();
+
+      const pts = shape.getSpacedPoints(Math.ceil(shape.getLength() / .45));
+      for (const p of pts.slice(0, -1)) point(p.x + dx, p.y * face + dy, 3.64 + rise, white);
+    }, name);
+    // Rear bezel is referenced to the physical hinge, with the selector centres set from the photographs.
+    function roundedPath(x, y, w, h, r) {
+      const path = new T.Shape(), l = x - w / 2, b = y - h / 2, u = x + w / 2, t = y + h / 2;
+      return path.moveTo(l + r, b).lineTo(u - r, b).quadraticCurveTo(u, b, u, b + r)
+        .lineTo(u, t - r).quadraticCurveTo(u, t, u - r, t)
+        .lineTo(l + r, t).quadraticCurveTo(l, t, l, t - r)
+        .lineTo(l, b + r).quadraticCurveTo(l, b, l + r, b);
+    }
+    function rearPanel(x, y, z, w, h, d, r, color) {
+      const path = roundedPath(0, 0, w, h, r);
+      const g = new T.ExtrudeGeometry(path, {
+        depth: d,
+        bevelThickness: 0.17,
+        bevelSize: 0.19,
+        bevelSegments: 3,
+        curveSegments: 8,
+      });
+      return mesh(g, x, y, z, color);
+    }
+    const hinge = new T.Vector3(49.05, -10.16, -44.77);
+    // The vertical barrel sits higher than the horizontal tilt axis.
+    const barrelY = hinge.y + 1.03;
+    function outline(x, y, z, w, h, r, color, step = 0.77) {
+      const curve = new T.Shape();
+      for (let k = 0; k < 4; k++) {
+        curve.absarc(x + (k === 0 || k === 3 ? 1 : -1) * (w / 2 - r),
+          y + (k < 2 ? 1 : -1) * (h / 2 - r), r, k * PI / 2, (k + 1) * PI / 2);
+      }
+      curve.closePath();
+      const pts = curve.getPoints(8);
+      pts.forEach((p, i) => {
+        const q = pts[(i + 1) % pts.length];
+        line([p.x, p.y, z], [q.x, q.y, z], color, step);
+      });
+    }
+    moving("Monitor", () => {
+      const frame = rearPanel(1.41, hinge.y, -46.47, 85.64, 57.79, 3.33, 1.87, black);
+      frame.name = "Rear display frame";
+      frame.userData.finish = "shell";
+      const glass = rearPanel(0.43, hinge.y, -46.59, 79.98, 55.34, 0.16, 1.02, ink);
+      glass.name = "Rear display glass";
+      glass.userData.finish = "screen";
+      outline(1.41, hinge.y, -46.68, 85.74, 57.91, 2, white);
+      outline(0.43, hinge.y, -46.80, 79.76, 55.18, 1, silver);
+      outline(2.28, hinge.y - .05, -46.81, 67.06, 45.02, 0.28, 0x647887, 1.12);
+    });
+    moving("Monitor pivot", () => {
+      // A rounded cross-section clears the chassis throughout the side swing.
+      const pivot = shell([-19, -18.72, -18.16, 18.16, 18.72, 19].map((h, i) => {
+        const taper = [.84, .27, 0, 0, .27, .84][i];
+        return [barrelY + h, hinge.x, hinge.z, 6.74 - taper, 5.87 - taper, 2.26];
+      }), black, silver);
+      pivot.name = "Monitor pivot";
+      pivot.userData.finish = "shell";
+      for (const side of [-1, 1]) {
+        const x = hinge.x + side * 2.64;
+        line([x, barrelY - 18.33, -47.14], [x, barrelY + 18.33, -47.14], silver, .53);
+      }
+    });
+    // The button face is the local origin. The surround stays on the chassis when the key travels.
+    function rearWell(name, radius, face, floor) {
+      // Open sleeve below the cap, with a bottom below the full stroke.
+      const wall = [[0, floor - .12], [radius + .1, floor - .12], [radius + .1, face],
+        [radius, face], [radius, floor], [0, floor]];
+      const well = mesh(new T.LatheGeometry(wall.map(p => new T.Vector2(...p)), 80), 0, 0, 0, ink);
+      well.name = name + " well";
+      well.userData.finish = "dark";
+    }
+    function rearKey(name, r) {
+      const back = name === 'Sub-selector' ? -2.81 : name === 'Display' ? -3.08 : -2.25;
+      turned(name, [
+        [0, back], [r - .13, back], [r, back + .2], [r, -.56], [r - .045, -.36],
+        [r - .13, -.22], [r - .27, -.12], [r - .43, -.064], [r * .58, -.016], [0, 0],
+      ]).userData.finish = "keycap";
+    }
+    function directionRing(radius) {
+      const width = (radius - 3.63) / (8.68 - 3.63);
+      // A continuous annulus with four long notches and four short ones cut into its lip.
+      const profile = [
+        [3.63,-2.38], [8.42,-2.38], [8.68,-2.21], [8.68,-.38], [8.62,-.18], [8.52,-.065],
+        [8.37,-.012], [8.08,0], [7.89,-.02], [7.69,-.11], [7.39,-.32], [7.17,-.39],
+        [6.88,-.445], [5.83,-.51], [4.36,-.57], [3.91,-.60], [3.68,-.72], [3.63,-.87], [3.63,-2.38],
+      ].map(([r, y]) => [3.63 + (r - 3.63) * width, y]);
+      const ring = turned("Multi-selector", profile, undefined, 0, 320);
+      ring.userData.finish = "selector";
+      const p = ring.geometry.attributes.position;
+      for (let i = 0; i <= 320; i++) {
+        const k = Math.round(i / 40), d = Math.abs(i - k * 40);
+        if (d > 2) continue;
+        const end = k % 2 ? 9 : 11;
+        for (let j = 4; j <= end; j++) {
+          const index = i * profile.length + j;
+          const recess = [0.265, 0.245, 0.024][d] * (j === 4 || j === end ? 0.55 : 1);
+          p.setY(index, p.getY(index) - recess);
+        }
+        if (d === 0) {
+          const a = k * PI / 4, tip = (r, y) => [r * Math.sin(a), y, r * Math.cos(a)];
+          line(tip(profile[end][0], profile[end][1] + 0.04), tip(profile[5][0], 0.06), white, 0.23);
+        }
+      }
+      ring.geometry.computeVertexNormals();
+    }
+    const stickFace = -45.46;
+    for (const [name, x, y, z, r, label, w, h] of [
+      ["Release mode", 40.19, 27.98, keyZ(27.98) + 1.92, 3.15, "stack", 4.31, 4.02],
+      ["Delete", 29.37, 27.98, keyZ(27.98) + 1.92, 3.15, "bin", 3.87, 4.38],
+      ["Display", ...disp.toArray(), 3.56, "DISP", 5.67, 3.64],
+      ["AF-ON", -55.95, 29.04, keyZ(29.04, 2.17) + rearInset(-55.95), 3.39, "AF-ON", 5.81, 3.34],
+      ["Sub-selector", -55.9, 15.01, stickFace, 3.36],
+      ["Quick menu", -53.98, 3.19, -44.75, 3.21, "i", 5.11, 5.1],
+      ["Multi-selector", -59.48, -10.75, -45.03, 8.26],
+      ["Zoom in", -54.09, -24.89, -44.46, 3.05, "zoom+", 5.19, 5.16],
+      ["Menu", -64.68, -24.89, -44.58, 3.24, "MENU", 5.73, 3.58],
+      ["Zoom out", -54.09, -33.87, -44.46, 3.05, "zoom-", 5.19, 4.82],
+      ["Playback", -64.68, -33.87, -44.58, 3.16, "play", 4.08, 4.23],
+    ]) {
+      const onSlope = y > 20;
+      const tilt = upAngle + (onSlope ? rake : 0);
+      const stick = name === "Sub-selector", multi = name === "Multi-selector";
+      mount(x, y, z, tilt, 0, () => {
+        if (multi) directionRing(r);
+        else rearKey(name, r);
+        if (label) mark(label, 0, 0.023, 0, w, h, upAngle, 0, PI, 0xf4f3f0);
+        if (stick) turned("Joystick shaft", [[0,-4.8], [2.16,-4.8], [2.33,-2.61], [0,-2.61]], rubber);
+      }, name);
+      if (name === "Display") continue;
+      detailParts.push(() => mount(x, y, z, tilt, 0, () => {
+        const flush = name.startsWith("Zoom ") || (onSlope && name !== "AF-ON");
+        const inner = stick ? 4.28 : r + (multi ? .45 : .42);
+        const outer = stick ? 6.49 : multi ? r + 1.78 : inner + (flush ? 0.19 : name === "AF-ON" ? 1.16 : 0.73);
+        const base = onSlope ? (z - shoulderZ(y) - rearInset(x)) * Math.cos(rake) : z + 42.79;
+        const h = flush ? base + .16 : stick ? z + 44.31 : multi ? -1.03 : base + .73;
+        rearWell(name, inner - .065, base + .018, stick ? -5.64 : multi ? -3.58 : -3.12);
+        const rim = turned(name + " rim", [
+          [inner, base - 0.28], [outer, base - 0.28], [outer, base],
+          [outer - (outer - inner) * 0.16, base + (h - base) * 0.22],
+          [outer - (outer - inner) * 0.38, h - 0.07], [outer - (outer - inner) * 0.57, h],
+          [inner + 0.06, h - 0.03], [inner, h - 0.13], [inner, base - 0.28],
+        ]);
+        if (name === 'AF-ON') {
+          const p = rim.geometry.attributes.position;
+          for (let i = 0; i < p.count; i++) {
+            const t = 1 - T.MathUtils.smoothstep(p.getY(i) - base, 0, .6);
+            const low = -p.getZ(i) * Math.cos(rake) + base * Math.sin(rake);
+            p.setY(i, p.getY(i) - t * Math.max(0, low - 2.84) * .37);
+          }
+          rim.geometry.computeVertexNormals();
+        }
+        rim.userData.finish = flush ? "dark" : "shell";
+      }));
+    }
+    const finderY = 35.84;
+    const evf = (() => {
+      const n = 160, cy = finderY;
+      // Clockwise from the crown. The third coordinate pulls the lower lip back towards the body.
+      function contour(half) {
+        const other = half
+          .slice(1, -1)
+          .reverse()
+          .map(([x, y, z]) => [-x, y, z]);
+        const path = half.concat(other).map(([x, y, z = 0]) => new T.Vector3(x, y, z));
+        return new T.CatmullRomCurve3(path, true).getPoints(n).slice(0, n);
+      }
+      const outer = contour([
+        [0, 53.12], [2, 53.11], [4.2, 53.07], [6.7, 52.98], [9.2, 52.86],
+        [12.51, 52.54], [14.9, 52.03], [16.9, 50.83], [18.39, 48.5], [19.45, 44.98],
+        [20.43, 40.62], [21.27, 36.01], [21.89, 32.38], [22.02, 29.95], [21.31, 26.85],
+        [19.86, 24.47], [18.25, 23.24], [16.81, 22.72], [14.62, 22.56], [12.2, 22.53], [0, 22.53],
+      ]);
+      const inner = contour([
+        [0, 49.08], [2.1, 49.07], [3.98, 49.04], [4.63, 48.98], [7.98, 48.73],
+        [11.28, 48.36], [12.75, 47.83], [13.68, 46.83], [14.34, 44.81], [14.98, 41.79],
+        [15.9, 37.82], [16.57, 34.56], [16.81, 32.43, .08], [16.54, 30.77, .33],
+        [15.45, 29.53, 1.02], [14.51, 28.29, 2.08], [14.22, 26.81, 3.49],
+        [14.19, 24.92, 4.36], [14.1, 24.03, 4.54], [12.31, 23.99, 4.55], [0, 23.99, 4.55],
+      ]);
+      function lip(t, depth, roll = 0) {
+        return outer.map((p, i) => {
+          const q = inner[i];
+          const x = T.MathUtils.lerp(p.x, q.x, t), y = T.MathUtils.lerp(p.y, q.y, t);
+          let z = roll * q.z - depth + 6.23 - .97 * (p.x / 23) ** 2 * T.MathUtils.smoothstep(depth, 61, 67);
+          if (roll) {
+            const wing = T.MathUtils.smoothstep(Math.abs(x), 13.5, 16.8);
+            const cheek = 1.25 * T.MathUtils.smoothstep(y, 23, 26.9) * (1 - T.MathUtils.smoothstep(y, 26.4, 33.3));
+            z += T.MathUtils.smoothstep(-z, 56, 59) * (.4 * Math.max(0, 1 - (x / 20) ** 2) - wing * cheek);
+          }
+          const extension = Math.max(0, -z - 51.38);
+          const lift = extension * (.217 + .006 * extension) * (1 - T.MathUtils.smoothstep(y, 23, 31));
+          return [x, y + lift, z];
+        });
+      }
+      function sweep(rows, color, capped = false) {
+        const xyz = [],
+          uv = [],
+          indices = [];
+        rows.forEach((row, j) =>
+          row.forEach(([x, y, z], i) => {
+            xyz.push(x, y, z);
+            uv.push(0.5 - x / 48, 0.5 + (y - 34) / 36);
+            if (capped && j === rows.length - 1) return;
+            const a = j * n + i,
+              b = j * n + ((i + 1) % n);
+            const next = (((j + 1) % rows.length) - j) * n;
+            indices.push(a, b, a + next, b, b + next, a + next);
+          }),
+        );
+        if (capped)
+          for (const j of [0, rows.length - 1]) {
+            const center = xyz.length / 3;
+            xyz.push(0, cy, rows[j][0][2]);
+            uv.push(0.5, 0.5 + (cy - 34) / 36);
+            for (let i = 0; i < n; i++) {
+              const a = j * n + i,
+                b = j * n + ((i + 1) % n);
+              if (j) indices.push(a, b, center);
+              else indices.push(b, a, center);
+            }
+          }
+        const g = new T.BufferGeometry();
+        g.setAttribute("position", new T.Float32BufferAttribute(xyz, 3));
+        g.setAttribute("uv", new T.Float32BufferAttribute(uv, 2));
+        g.setIndex(indices);
+        g.computeVertexNormals();
+        const part = mesh(g, 0, 0, 0, color);
+        part.userData.eyepiece = true;
+        if (capped) {
+          part.name = 'Viewfinder ocular';
+          part.userData.finish = 'ocular';
+          const { normal, position } = g.attributes, v = new T.Vector3();
+          for (let i = 5 * n; i < rows.length * n; i++) {
+            v.fromBufferAttribute(position, i);
+            v.set(v.x, v.y - cy, v.z - 16.17).normalize();
+            normal.setXYZ(i, v.x, v.y, v.z);
+          }
+          normal.setXYZ(position.count - 1, 0, 0, -1);
+        }
+        else if (color === ink) { part.name = 'Ocular seat'; part.userData.finish = 'socket'; }
+        else if (rows.length > 7) { part.userData.finish = 'eyecup'; part.name = 'Rubber eyecup'; }
+        return part;
+      }
+      // Parallel corner arcs keep the three fine steps equally spaced around the glass.
+      function windowLoop(r, depth, recess = 0, bridge = false) {
+        return outer.map((_, i) => {
+          const k = Math.min(i, n - i),
+            u = n / 2 - k;
+          // Align the first window ring with the broad lower corners of the lifted rubber skirt.
+          const t = k <= 40 ? k : bridge ? u + (40-u)*.40*(1-Math.exp(-u/1.4)) :
+            u + 3 * Math.sin((Math.PI * u) / 40);
+          const a = (Math.PI / 2) * Math.max(0, Math.min(1, (t - 16) / 14));
+          const x = Math.min(t, 16) * .427 + r * Math.sin(a);
+          const y = Math.min(40 - t, 10) * .479 + r * Math.cos(a);
+          const notch = k < 16 ? Math.max(0, Math.min(1, 10 - t)) : 0;
+          return [i > n / 2 ? -x : x, cy + (k > n / 4 ? -y : y), recess * notch - depth + 6.23];
+        });
+      }
+      sweep(
+        [
+          [0.21, 57.61], [0.18, 57.82], [0.076, 58.06], [0.065, 58.53],
+          [0.054, 58.77], [0.082, 58.88], [0.079, 59.01], [0.021, 59.21], [0.006, 60.55],
+          [0, 62.12, 0.12],
+          [0.007, 63.85, 0.37],
+          [0.043, 65.42, 0.66],
+          [0.118, 66.57, 0.86],
+          [0.24, 67.29, 0.96],
+          [0.4, 67.64, 1],
+          [0.56, 67.65, 1],
+          [0.7, 67.41, 1],
+          [0.83, 66.88, 0.94],
+          [0.935, 65.93, 0.75],
+          [0.989, 64.6, 0.49],
+          [1, 63.04, 0.17],
+          [1, 62.17],
+          [1, 61.7],
+          [0.94, 60.8],
+          [0.91, 57.61],
+        ].map((p) => lip(...p)),
+        rubber,
+      );
+      const seat = (t, d) =>
+        lip(t, d).map(([x, y, z]) => [
+          x,
+          y,
+          z + (y > 46 ? 0.84 * T.MathUtils.smoothstep(4.4 - Math.abs(x), 0, 0.48) : 0),
+        ]);
+      sweep(
+        [
+          lip(0.95, 56.4),
+          lip(0.977, 60.8),
+          seat(1.018, 61.71),
+          seat(1.027, 62.18),
+          seat(1.044, 62.38),
+          seat(1.06, 62.42),
+          windowLoop(5.52, 62.42, 0.84, true),
+          windowLoop(3.14, 62.42, 0.84),
+          windowLoop(2.92, 62.42, 0.76),
+          windowLoop(2.68, 62.42, 0.12),
+          windowLoop(2.52, 62.4),
+          windowLoop(2.27, 62.29),
+          windowLoop(2.06, 62.04),
+          windowLoop(1.97, 61.68),
+          windowLoop(1.94, 60.9),
+          windowLoop(1.82, 60.58),
+          windowLoop(1.68, 60.41),
+          windowLoop(1.6, 60.36),
+          windowLoop(1.6, 56.4),
+        ],
+        ink,
+      );
+      const glass = [
+        [1.34, 58.3],
+        [1.49, 58.36],
+        [1.52, 58.49],
+        [1.52, 60.18],
+        [1.46, 60.32],
+        [1.31, 60.39],
+      ].map(([r, d]) => windowLoop(r, d));
+      // A spherical surface remains smooth where it meets the rectangular field stop.
+      const edge = glass.pop();
+      for (let i = 18; i > 0; i--) {
+        const scale = i / 18;
+        glass.push(edge.map(([x, y]) => {
+          const px = scale * x, py = scale * (y - cy);
+          return [px, cy + py, 16.17 - Math.sqrt(71 * 71 - px * px - py * py)];
+        }));
+      }
+      sweep(glass, 0x1d2329, true);
+      for (const i of [15, 18, 24]) {
+        for (const p of lip(i === 24 ? 0.98 : i === 18 ? 0.4 : 0, i === 24 ? 64 : i === 18 ? 67.7 : 64, 1))
+          point(...p, silver);
+      }
+      // The finder shell, rigid eyepiece carrier and rubber share a continuous tapered outline.
+      function carrier() {
+        const rows = [[-4, 36.4], [-.2, 38.3], [.11, 40.7], [.54, 42.2],
+          [1.41, 44.55], [1.36, 44.67], [1.14, 44.72], [1.15, 44.84], [1.42, 44.91],
+          [1.45, 45.06], [1.36, 50.56], [1.28, 51.06], [1.13, 51.32], [.92, 51.45],
+          [.68, 51.49], [.42, 51.44], [.16, 51.37], [-1.22, 51.37], [-5.4, 51.23], [-5.4, 36.4]];
+        const contours = rows.map(([flare, depth]) => outer.map(({x, y}) => {
+          const upper = T.MathUtils.smoothstep(y, 37, 53);
+          const rake = T.MathUtils.smoothstep(depth, 39, 43) * (1 - T.MathUtils.smoothstep(depth, 45, 51));
+          const h = y + flare * (y - cy) / 15.1 * (1.24 - .97 * upper);
+          const side = x * (1 + flare * (1 - .54 * upper) / 22);
+          const land = T.MathUtils.smoothstep(h, 26, 31) * (1 - T.MathUtils.smoothstep(h, 35.6, 40))
+            * T.MathUtils.smoothstep(depth, 36.6, 38.15) * (1 - T.MathUtils.smoothstep(depth, 44, 44.65));
+          const width = Math.max(Math.abs(side), 23.63 - .025 * (h - 32.47));
+          return [T.MathUtils.lerp(side, Math.sign(side) * width, land), h, -depth + .073 * (y - cy) * rake];
+        }));
+        for (const k of [5, 13]) for (const [i, p] of contours[k].entries())
+          line(p, contours[k][(i + 1) % n], k === 5 ? blue : silver, .54);
+        return Z63_CASE[4] ? mesh(decodeCasting(Z63_CASE[4]), 0, 0, 0, black) : sweep(contours, black);
+      }
+      return { sweep, windowLoop, carrier };
+    })();
+    const baseHoles = [[0, -13, 4.23], [0, -27.17, 3.32], [35.47, -14.96, 3.26]];
+    for (const [x, z, r] of baseHoles) {
+      tube(x, -40.41, z, r, 0.38, ink, true).name = "Socket floor";
+      ring(x, -42.32, z, r, silver, true);
+    }
+    buildBatteryCover();
+    for (const [z, r, c] of [[-23.86, .84, 0x393d40], [-29.19, 1.71, ink]]) {
+      const lamp = tube(portFace(29.3) - .205, 29.3, z, r, .52, c, true);
+      lamp.rotation.z = PI / 2 + Math.atan(portSlope);
+      lamp.userData.finish = c === ink ? 'recess' : 'control';
+    }
+
+    // Both rubber sections return around the rear corner to the card-door seam.
+    function thumbPad(rows, door = false) {
+      return loft(rows.map(([y, outer, inner, z, edge = -28.42]) => {
+        const contour = [
+          ...(door ? [[inner - 1.06, -44.81], [-76.11,-44.74], [-80.78,-44.32], [-82.98,-42.24],
+            [-83.28,-39.42], [-83.33,edge - 0.61], [-83.65,edge]] :
+            [[inner - 0.87,-38.21], [inner - 2,-36.1], [-82,edge - 0.12]]),
+          [-85.07, edge],
+          [-85.53, edge - 0.18],
+          [-85.67, edge - 0.7],
+          [T.MathUtils.lerp(-85.7, outer, 0.31), edge - 3.66],
+          [outer, -39.26],
+          [outer + 0.21, z + 3.38],
+          [outer + 1.41, z + 1.21],
+          [outer + 3.2, z + 0.36],
+          [(outer + inner) / 2, z + 0.2],
+          [inner - 2.05, z],
+          [inner - 0.37, z + 0.55],
+          [inner, door ? Math.min(z + 1.7, -44.66) : z + 2.1],
+        ];
+        return new T.CatmullRomCurve3(
+          contour.map(([x, d]) => {
+            const skirt = door ? 2.16 * T.MathUtils.smoothstep(-y, 10, 26.1) * T.MathUtils.smoothstep(-d, 35, 45) : 0;
+            const tail = T.MathUtils.smoothstep(-d, 28.5, 43);
+            // The thumb swell peaks beside the joystick and recedes at both door seams.
+            const taper = door ? 1.08 * T.MathUtils.smoothstep(-y, -5, 9) + 1.19 * T.MathUtils.smoothstep(y, 17, 24) : 1.05;
+            const inset = (.46 + taper) * T.MathUtils.smoothstep(-x, 83.11, 85.88);
+            const heel = T.MathUtils.smoothstep(-y, 28, 40);
+            const corner = T.MathUtils.smoothstep(-x, 79.2, 86.9);
+            const bulge = T.MathUtils.smoothstep(y, -4, 9) * (1 - T.MathUtils.smoothstep(y, 16, 23.8));
+            const swell = .71 * (1 - corner) - 1.91 * corner * bulge;
+            return new T.Vector3(x + inset, y - skirt, d + (3.60 + swell + .46 * heel) * tail);
+          }),
+          true,
+          "centripetal",
+        )
+          .getPoints(112)
+          .slice(0, -1);
+      }));
+    }
+    const thumb = moving("Card door", () => thumbPad([
+      [-26.48, -85.48, -73.88, -45.6, -28.69],
+      [-26.1, -85.83, -73.06, -46.04],
+      [-23.5, -85.93, -72.93, -46.35],
+      [-12, -85.9, -72.94, -46.39],
+      [-7.2, -85.97, -72.46, -46.59],
+      [-4.6, -86.43, -71.22, -46.92],
+      [-2.2, -86.38, -69.12, -47.31],
+      [.5, -86.73, -66.88, -47.73],
+      [4.5, -87.04, -65.69, -47.24],
+      [10.6, -87.29, -65.35, -46.8],
+      [14.45, -87.18, -65.42, -46.53],
+      [17.3, -86.96, -65.55, -46.21],
+      [20.2, -86.47, -65.69, -46.07],
+      [22.94, -85.91, -65.84, -45.91],
+      [23.8, -85.56, -67.37, -45.71, -28.55],
+    ], true));
+    thumb.userData.finish = "grip";
+    mount(-59.48, -10.75, -45.09, upAngle, 0, () => {
+      rearKey("OK", 2.91);
+      mark("OK", 0, 0.023, 0, 4.34, 3.74, upAngle, 0, PI, 0xf4f3f0);
+    }, "OK");
+
+    for (const [index,r] of [5.16, 4.65, 4.14].entries()) {
+      const ridge = [
+        [0.24, 62.32],
+        [0.21, 62.43],
+        [0.11, 62.53],
+        [0, 62.56],
+        [-0.12, 62.53],
+        [-0.22, 62.42],
+        [-0.24, 62.32],
+      ];
+      const rows = ridge.map(([dr, d]) => evf.windowLoop(r + dr, d + .115, .84));
+      evf.sweep(rows, rubber).name = 'Ocular ridge ' + (index+1);
+      for (const [x, y, z] of rows[3]) if (z < -56.19) point(x, y, z, silver);
+    }
+
+    const throat = mesh(new T.LatheGeometry([[28.02, -13.16], [29.14, -13.16], [31.76, -.63],
+      [36.4, -.63], [36.4, .03], [28.02, .03], [28.02, -13.16]].map(p => new T.Vector2(...p)), 160), 0, 0, 0, ink);
+    throat.rotation.x = PI / 2;
+    throat.name = 'Mount body throat';
+    onLens = true;
+    // The cutaway uses the same radii, end clearances and chamfers as the complete barrel.
+    const walls = [], relief = [0, .18, .46, .46, .18, 0];
+    const collar = [[38.72, 102.7], [40.1, 102.7], [40.02, 104.36],
+      [39.86, 104.79], [39.55, 104.96], [39.55, 105.48], [39.84, 105.71],
+      [41.55, 109.01], [41.55, 110.82], [41.41, 110.83], [38.72, 110.83], [38.72, 102.7]];
+    const sleeves = [["Sleeve", 38.59, 38.01, 79, 110.84], ["Extension", 37.88, 37.62, 80, 110.96]]
+      .map(([name, r, inner, a, b]) => [name, [[inner, a], [r, a], [r, b - .36],
+        [r - .08, b - .09], [r - .15, b], [inner, b], [inner, a]]]);
+    for (let [a, b, r, s, grooves] of [
+      [0, 21, 35.1, 35.1],
+      [21, 28.3, 35.98, 35.98],
+      [28.3, 45.76, 36.09, 36.09],
+      [46, 51.16, 37.51, 38.84],
+      [51.25, 81.25, 38.98, 38.98, 120],
+      [81.34, 90.51, 39.04, 40.19],
+      [90.6, 102.6, 40.16, 40.16, 158],
+      [111, 118, 41.62, 39.88],
+    ]) {
+      // NIKKOR 24-120 f/4 S, in millimetres from the lens seating face. The moving nose starts at 111.
+      const h = (b - a) / 2;
+      const name = { 21: "Control ring", 46: "Zoom ring", 51.25: "Zoom ring", 90.6: "Focus ring", 111: "Extension" }[a];
+      let profile;
+      if (b === 21) profile = [[r, a], [r + .07, a + .55], [r + .05, a + 1.1], [r, a + 2.74],
+        [r, 19.82], [35, 20.06], [35, 20.62], [s, 20.91], [s, b]];
+      if (a === 21) profile = [[35.16, 21.07], [35.72, 21.35], [r, 21.56], [r, 27.76], [35.9, 28.02], [35.78, 28.16]];
+      if (a === 28.3) profile = [[35.8, a], [r, 28.77], [r, 45.61], [36.4, 45.7], [37.47, b]];
+      if (a === 81.34) profile = [[r, a], [38.97, 81.65], [38.97, 82.47], [39.04, 82.71], [40.17, 89.27], [s, b]];
+      if (a === 111) profile = [[r, a], [42, 111.24], [42, 113.43], [41.84, 113.58],
+        [40.27, 113.65], [40.27, 116.37], [40.51, 116.52], [40.51, 117.58], [s, b], [39.46, b]];
+      if (grooves) profile = [[r - .11, a], [r, a + .23], [r, a + (a < 60 ? 2.04 : .55)],
+        [r, b - .55], [s, b - .23], [s - .11, b]];
+      // Close the back of each machined ring without closing the bore. The zoom sleeve
+      // runs just below the last two rings with a small radial clearance.
+      profile ??= [[r, a], [s, b]];
+      const last = profile.at(-1), inner = a === 111 ? 39.46 : a === 90.6 ? 39.5 : a >= 81 ? 38.72 : a >= 46 ? 37.15 : 34.82;
+      if (a !== 111) profile.push([a === 51.25 ? 38.72 : inner, last[1]]);
+      if (a === 51.25) profile.push([38.72, 78.91]);
+      profile.push([inner, profile[0][1]], profile[0]);
+      walls.push([a === 111 ? 0 : -1, profile.map(([d, z], i) =>
+        [d + (grooves ? relief[i] || 0 : a === 21 && (i === 2 || i === 3) ? .4 : 0), z])]);
+      const geo = new T.LatheGeometry(profile.map(([d, z]) => new T.Vector2(d, z - a - h)),
+        grooves ? grooves * 4 : 160);
+      const barrel = moving(name, () => mesh(geo, 0, 0, a + h));
+      if (name) barrel.name = a === 46 ? "Focal length scale" : name;
+      if (grooves) {
+        const attr = geo.attributes.position, light = new T.BufferAttribute(new Float32Array(attr.count * 3), 3);
+        for (let i = 0; i < attr.count; i++) {
+          const j = i % profile.length, seg = Math.floor(i / profile.length), side = seg % 4;
+          const top = side === 1 || side === 2;
+          const t = tau * (Math.floor(seg / 4) + [0, .14, .63, .77][side]) / grooves;
+          const radius = profile[j][0] + (top ? relief[j] || 0 : 0);
+          attr.setX(i, radius * Math.cos(t));
+          attr.setZ(i, -radius * Math.sin(t));
+          const c = top ? 1 : .145;
+          light.setXYZ(i, c, c, c);
+        }
+        geo.setAttribute("color", light);
+        geo.computeVertexNormals();
+        barrel.userData.finish = "ribs";
+        barrel.userData.grooves = grooves;
+      }
+      if (!grooves) barrel.userData.finish = a === 21 ? 'wheel' : 'barrel';
+      barrel.rotation.x = PI / 2;
+      moving(name, () => {
+        ring(0, 0, last[1], last[0], white);
+        ring(0, 0, profile[0][1], profile[0][0], blue, false, 1.15);
+        if (grooves) for (let j = 0; j < grooves; j++) {
+          const t = tau * (j + .385) / grooves;
+          const p = (d, z) => [Math.cos(t) * d, Math.sin(t) * d, z];
+          line(p(r + .46, profile[2][1]), p(s + .46, profile[3][1]), 0xb3bac7, 1.08, 0);
+        }
+      });
+    }
+    // Wrap the ink and its own point samples together. Side text reads along the lens axis.
+    function barrelMark(text, az, z, r, w, h, side = 0, slope = 0, color = 0xffffff) {
+      const start = layers[2].length, label = mark(text, 0, 0, 0, w, h, 0, 0, 0, color);
+      if (engraved) return label;
+      const g = new T.PlaneGeometry(w, h, side ? 1 : Math.ceil(w), side ? Math.ceil(h) : 1);
+      const pos = g.attributes.position, v = new T.Vector3();
+      function wrap(x, y) {
+        const angle = az + (side ? side * y : x) / r;
+        const dz = side ? -side * x : y / Math.hypot(1, slope), radius = r + slope * dz;
+        return v.set(radius * Math.cos(angle), radius * Math.sin(angle), z + dz);
+      }
+      label.position.copy(wrap(0, 0));
+      for (let j = 0; j < pos.count; j++) {
+        wrap(pos.getX(j), pos.getY(j)).sub(label.position);
+        pos.setXYZ(j, v.x, v.y, v.z);
+      }
+      g.computeVertexNormals();
+      label.geometry.dispose();
+      label.geometry = g;
+      for (let i = start; i < layers[2].length; i += 3) wrap(layers[2][i], layers[2][i + 1]).toArray(layers[2], i);
+      return label;
+    }
+    const amAz = .345, amZ = 11, fnAz = .511, fnZ = 37.4;
+    barrelMark("Nikon", PI, fnZ, 36.17, 12.48, 5.6, -1);
+    barrelMark("NIKKOR", PI / 2, 15.66, 35.18, 11.62, 4.31);
+    barrelMark("24-120/4 S", PI / 2, 10.8, 35.18, 22.7, 5.92);
+    // The 24 mm stop is the foot of the white elbow, not the centre of the digits.
+    const zoomStops = [[24, 0], [28, .085], [35, .244], [50, .531], [70, .81], [85, .955], [120, 1.309]];
+    moving("Zoom ring", () => {
+      for (const [f, a] of zoomStops) {
+        barrelMark(String(f), PI / 2 - (f === 24 ? -.118 : a), 48.82, 38.32, f === 120 ? 5.57 : 3.94, 4.38, 0, 1.33 / 5.16);
+      }
+    });
+    function sidePad(x, y, z, w, h, d, r, colour) {
+      const pad = rearPanel(x, y, z, w, h, d, r, colour);
+      pad.rotation.y = PI / 2;
+      return pad;
+    }
+    mount(0, 0, 0, 0, amAz, () => {
+      sidePad(35.31, 0, amZ, 12.49, 5.52, .28, 1.1, ink).name = "Barrel focus mode socket";
+      moving("A/M", () => {
+        sidePad(35.99, 0, amZ + 1.27, 9.32, 4.89, .52, .78, black).name = "A/M";
+        const edge = roundedPath(0, 0, 9.18, 4.8, .76);
+        for (const p of edge.getSpacedPoints(49)) point(36.69, p.y, amZ + 1.27 - p.x, silver);
+      });
+    });
+    barrelMark("A       M", amAz + .178, amZ, 35.18, 12.8, 3.96, 1);
+    function lensFunction(r, build, joint) {
+      mount(r * Math.cos(fnAz), r * Math.sin(fnAz), fnZ, 0, fnAz - PI / 2, build, joint);
+    }
+    lensFunction(37.91, () => cap("L-Fn", 4.24, 1.06), "L-Fn");
+    barrelMark("L-Fn", .792, fnZ, 36.18, 6.42, 3.96, 1);
+    barrelMark("NIKKOR", .229, fnZ, 36.18, 10.49, 3.92, 1);
+    // Silver-filled S on the lens switch barrel.
+    mount(0, 0, 0, 0, .061, () => {
+      if (engraved) return inlay('S marking');
+      const badge = new T.Shape().moveTo(3.58, 2.72)
+        .bezierCurveTo(.62, 4.18, -3.84, 3.47, -3.84, 1.65)
+        .bezierCurveTo(-3.84, -.26, 2.05, -.64, 2.05, -1.92)
+        .bezierCurveTo(2.05, -2.79, -.48, -2.92, -3.28, -1.71)
+        .lineTo(-3.91, -2.48).bezierCurveTo(-.73, -4.17, 4.09, -3.49, 4.09, -1.54)
+        .bezierCurveTo(4.09, .35, -1.89, .83, -1.89, 1.99)
+        .bezierCurveTo(-1.89, 2.93, .98, 2.75, 2.97, 1.99).closePath();
+      const logo = mesh(new T.ShapeGeometry(badge), 36.18, 0, fnZ, silver);
+      logo.rotation.y = PI / 2;
+      logo.name = "S marking";
+      logo.userData.outline = [badge.getPoints(24).map(v => v.toArray())];
+    });
+    walls.push([-1, collar]);
+    for (const [name, profile] of sleeves) walls.push([name === "Sleeve" ? 8 : 0, profile]);
+    const { assembly, section, glassParts, iris } = buildOptics(T, walls);
+
+    model.add(assembly, section);
+    assembly.position.copy(solid.position);
+    section.position.z = -57;
+    section.visible = false;
+    for (const [i, element] of glassParts.entries()) {
+      const profile = element.geometry.attributes.position;
+      for (const j of [6, 15, 23, 30, 32, 33, 42, 52, 58]) {
+        const r = Math.hypot(profile.getX(j), profile.getY(j));
+        moving(element.userData.joint, () => ring(
+          0,
+          0,
+          profile.getZ(j),
+          r,
+          i === 0 ? 0x74aec1 : i % 2 ? 0x3c5362 : 0x4b7b82,
+          false,
+          i < 2 ? 0.91 : 1.9,
+          0,
+          tau,
+          2,
+        ));
+      }
+    }
+    for (const [r, z] of [
+      [38.6, 117.9],
+      [36.8, 114],
+      [30, 111],
+      [28.3, 108.6],
+    ])
+      moving("Extension", () => ring(0, 0, z, r, 0xa6b6bf, false, 0.9));
+    function lettering(text, angle) {
+      const width = [...text].map(c => c === " " ? 1.21 : c === "m" ? 2.42 : "I1:".includes(c) ? .98 : 1.83);
+      const radius = 34.34, tilt = Math.atan(3 / 6.7);
+      let offset = width.reduce((sum, w) => sum + w, 0) / 2;
+      [...text].forEach((s, i) => {
+        const t = angle + (offset - width[i] / 2) / radius;
+        offset -= width[i];
+        if (s !== " ") mount(0, 0, 0, 0, t - PI / 2, () => {
+          mark(s, 0, radius, 113.03, width[i] + .15, 3.72, tilt, 0, 0, 0x919193);
+        });
+      });
+    }
+    moving("Extension", () => {
+      lettering("NIKKOR", PI / 2);
+      lettering("Z 24-120mm 1:4 S Ø77", -PI / 2);
+    });
+    // A circular bayonet flares into a thin rectangular opening with four unequal petals.
+    const hood = [],
+      faces = [],
+      segments = 736;
+    function lip(t) {
+      const u = Math.cos(t), v = Math.sin(t);
+      const top = 1 - T.MathUtils.smoothstep(Math.abs(u), .42, .85);
+      const side = 1 - T.MathUtils.smoothstep(Math.abs(v), .18, .62);
+      const z = 126.6 + 34.16 * top + 11.2 * side;
+      const r = 48.41 + 3.59 * Math.max(top, side);
+      return [r * u, r * v, z];
+    }
+    for (let i = 0; i <= segments; i++) {
+      const t = (tau * i) / segments,
+        u = Math.cos(t),
+        v = Math.sin(t),
+        [x, y, z] = lip(t),
+        r = Math.hypot(x, y);
+      // Each short petal has 37 flutes over 1.26 radians. Cut them into the wall itself.
+      const sector = i % (segments / 2), side = Math.min(sector, segments / 2 - sector);
+      const rib = side < 74 && i % 4 < 2 ? .23 : 0;
+      const section = [
+        [42.09, 112.64], [42.55, 112.64], [43.02, 112.95], [43.06, 115.27],
+        [43.46, 116.03], [46.93, 119.23], [47.22 + rib, 119.68], [47.49 + rib, 122.31],
+        [47.85, 122.53], [48.04, 123.1], [r - .06, z - .4], [r, z],
+        [r - .21, z + .24], [r - 1.08, z + .24], [r - 1.28, z],
+      ];
+      // Compress the twelve internal baffles where the petal notches shorten the wall.
+      const pitch = Math.min(1.17, (z - 123.1) / 12.5), taper = (r - 1.28 - 46.58) / (z - 123.1);
+      for (let j = 12; j > 0; j--) {
+        const h = 123.1 + j * pitch, d = 46.58 + j * pitch * taper;
+        section.push([d + pitch * taper * .32, h + pitch * .32], [d - .18, h], [d - pitch * taper * .32, h - pitch * .32]);
+        if (i % 12 === 0 && i < segments && !(j % 3)) moving("Hood", () => point((d - .18) * u, (d - .18) * v, h, blue, 0));
+      }
+      section.push([46.58, 123.1], [46.04, 120.7], [41.93, 117.91], [42.09, 112.64]);
+      if (rib && i % 4 === 0 && i < segments) moving("Hood", () =>
+        line([(47.22 + rib) * u, (47.22 + rib) * v, 119.68], [(47.49 + rib) * u, (47.49 + rib) * v, 122.31], silver, .75, 0));
+      const stride = section.length;
+      section.forEach(([d, h], j) => {
+        const k = hood.length / 3;
+        hood.push(d * u, d * v, h);
+        if (i && j) faces.push(k - stride - 1, k - 1, k, k - stride - 1, k, k - stride);
+      });
+      if (i && !(i % 2)) moving("Hood", () => line(lip(t - 2 * tau / segments), [x, y, z], white, 0.87));
+    }
+    const hoodGeo = new T.BufferGeometry();
+    hoodGeo.setAttribute("position", new T.Float32BufferAttribute(hood, 3));
+    hoodGeo.setIndex(faces);
+    hoodGeo.computeVertexNormals();
+    const shade = mesh(hoodGeo, 0, 0, 0);
+    shade.userData.finish = "hood";
+    shade.name = "HB-102";
+    shade.userData.joint = "Hood";
+    moving("Hood", () => {
+      ring(0, 0, 115.28, 43.05, silver, false, .86);
+      ring(0, 0, 122.52, 47.84, blue, false, .94);
+      barrelMark("Nikon", PI / 2, 127.14, 48.52, 11.85, 5.2, 0, .105);
+    });
+    onLens = false;
+    // The grip ridge on the card door widens in the middle and rolls into the frame at either end.
+    const card = moving("Card door", () => loft(
+      [[-26.48, 0, 0.4], [-26.11, 0, 0], [-17.2, 0, 0], [-14.4, 1, 0],
+       [13.2, 1, 0], [16.4, 0, 0], [25, 0, 0], [25.43, 0, 0.4]].map(([y, notch, bevel]) => {
+        const lip = -20.06 - notch * 1.68;
+        return [
+          [-83.96, -28.16], [-83.96, -20.56], [-85.22, -20.56],
+          [-86.08, -19.12], [-86.44, -19.38], [-86.47, lip + .31],
+          [-86.28, lip], [-85.85, lip - 0.46], [-85.82, lip - 0.82],
+          [-85.82, -27.8], [-85.67, -28.08], [-85.43, -28.16],
+        ].map(([x, z]) => {
+          const recess = .68 + .37 * T.MathUtils.smoothstep(Math.abs(y), 14, 25);
+          return new T.Vector3(x + bevel + recess * T.MathUtils.smoothstep(-x, 83.96, 86.47), y, z);
+        });
+      }),
+      black, silver, 0.11,
+    ));
+    card.name = "Card door";
+    card.userData.finish = "covers";
+    for (const z of [-28.18, -19.31, -10.74])
+      moving(z === -10.74 ? null : "Card door", () => line([-85.08, -26.48, z], [-85.08, 25.4, z], silver, 0.83));
+    const portCovers = Z63_FLAPS.build();
+    for (let k = 0; k < 7; k++) {
+      const a = PI / 2 + k * PI / 3, r = k ? 1.81 : 0;
+      const x = r * Math.cos(a), z = r * Math.sin(a);
+      mount(-60.03 + x, 35.89 + .064 * x + .0048 * z, -13.92 + z, -.0048, .064, () => {
+        const cup = tube(0, -.86, 0, .51, .14, ink, true);
+        cup.name = 'Speaker grille ' + k;
+        cup.userData.finish = 'recess';
+        ring(0, .013, 0, .52, silver, true, .23);
+      });
+    }
+    mount(-58.36, 37.09, -25.51, -.005, .064, () => {
+      rearWell('Illuminator', 2.97, -1.21, -3.16);
+      moving('Illuminator', () => {
+        rearKey('Illuminator', 2.34);
+        mark('illuminator', 0, .043, 0, 3.48, 3.48, upAngle, 0, PI);
+      });
+    });
+    for (const make of detailParts) make();
+    mark("?", -49.49, -36.38, -43.04, 2.06, 4.4, 0, PI);
+    mount(-54.91, 36.25, -12.45, -.0048, .064, () => mark('focal plane', 0, 0, 0, 3.58, 3.58, upAngle, 0, PI, 0x0a0a0b));
+    tube(-61.37, 3.22, -42.79, 0.98, 0.38, ink).name = "Card access lamp rim";
+    const accessLamp = tube(-61.37, 3.22, -42.96, .77, .22, black);
+    accessLamp.name = "Card access lamp";
+    accessLamp.userData.finish = "lamp";
+    mount(-64.7, 38.51, 15.91, 0.348, 0.07, () => {
+      turned('Shutter gasket', [[5.19, -2.98], [6.01, -2.98], [6.01, -1.09], [5.83, -.86],
+          [5.22, -.87], [5.19, -1.19], [5.19, -2.98]], ink);
+      moving("Power collar", () => {
+        const tab = loft([
+          [-2.86, 6.66, 3.47], [-2.33, 6.7, 3.62], [-1.28, 6.23, 3.38],
+          [-.68, 5.03, 3.12], [-.48, 4.3, 2.98], [-.39, 4.11, 2.76],
+        ].map(([y, w, depth]) => roundedPath(0, 7.87, w, depth, .58).getPoints(10).slice(0, -1)
+          .map(p => new T.Vector3(p.x * .717 + p.y * .697, y, p.y * .717 - p.x * .697))), black, null);
+        tab.name = 'Power lever';
+        tab.userData.finish = 'wheel';
+        for (const side of [-1, 1]) line([4.64 + side, -.35, 4.8 - side], [6.53 + side, -.35, 6.72 - side], white, .32);
+      });
+    });
+    mount(...selector.toArray(), upAngle + rake, 0, () => {
+      rearWell("Display", 7.02, -.33, -1.88);
+    });
+    mount(...selector.toArray(), upAngle + rake, 0, () => {
+      turned("Photo movie selector", [
+        [3.96,-1.4],[6.65,-1.4],[6.91,-0.44],[6.83,1.36],[6.74,1.63],[6.49,1.78],
+        [5.84,1.85],[5.58,1.83],[5.32,1.7],[4.23,0.99],[4.03,0.84],[3.96,0.62],[3.96,-1.4],
+      ]).userData.finish = "selector";
+      for (const [offset, level, width, height, depth] of [[0,-.075,4.08,4.85,.485], [0,0.38,4.18,2.84,1.1], [0.44,1.51,2.53,0.53,0.02]]) {
+        const arm = rearPanel(-7.21 - offset * 0.913, level, -3.19 - offset * 0.405, width, height, depth, Math.min(0.75, height / 2), black);
+        arm.rotation.set(upAngle, -0.416, 0, "YXZ");
+        arm.name = "Movie lever";
+        arm.userData.finish = depth < 0.1 ? "dark" : "selector";
+      }
+      const dash = rearPanel(5.36, 1.56, 2.34, 1.24, 0.43, 0.17, 0.2, white);
+      dash.rotation.set(upAngle, -0.411, 0, "YXZ");
+      dash.userData.finish = "ivory";
+      line([4.73,1.88,2.07], [5.95,1.88,2.59], white, 0.22);
+      line([-6.36,1.86,-2.81], [-8.6,1.86,-3.8], silver, 0.38);
+    }, "Photo movie selector");
+    mark("photo", -25.78, 29.84, shoulderZ(29.84) + 1.86, 3.46, 3.94, -rake, PI);
+    mark("movie", -26.08, 24.60, shoulderZ(24.60) + 1.86, 3.97, 4.1, -rake, PI);
+    // A staggered field of rounded studs on the moving rubber cap, fixed compass marks on its socket.
+    mount(-55.9, 15.01, stickFace, upAngle, 0, () => {
+      const stud = new T.LatheGeometry([[0,-0.12],[0.58,-0.12],[0.54,0.09],[0.41,0.32],
+        [0.32,0.46],[0.16,0.54],[0.1,0.53],[0,0.48]].map(v => new T.Vector2(...v)), 16);
+      for (let y = -3; y <= 3; y++) for (let x = -3; x <= 3; x++) {
+        if ((x + y) % 2 || x * x + y * y > 10) continue;
+        const post = mesh(stud, x * 0.89, 0, y * 0.89, rubber);
+        post.name = "Joystick stud";
+        post.userData.finish = "selector";
+        point(post.position.x, 0.55, post.position.z, white);
+      }
+    }, "Sub-selector");
+    for (let i = 0; i < 8; i++) {
+      const t = i * PI / 4, x = -55.9 + 4.96 * Math.cos(t), y = 15.01 + 4.96 * Math.sin(t);
+      const tick = rearPanel(x, y, -44.425, 0.43, 0.105, 0.13, 0.05, i % 2 ? ink : white);
+      tick.rotation.z = t;
+      tick.name = "Joystick index";
+      if (!(i % 2)) {
+        tick.userData.finish = "ivory";
+        line([x - 0.29 * Math.cos(t), y - 0.29 * Math.sin(t), -44.61], [x + 0.29 * Math.cos(t), y + 0.29 * Math.sin(t), -44.61], white, 0.2);
+      }
+    }
+    // Fixed end caps, exposed hinge pin and the finger pull on the free edge.
+    for (const sign of [-1, 1]) {
+      const joint = 19.49 + sign * (barrelY - hinge.y);
+      const heights = sign > 0 ? [25.31, 27.15, 28.77, 29.6] : [24.94, 26.57, 27.91, 28.67];
+      const end = shell([joint, joint + .35, ...heights].map((h, i) => {
+        const taper = (sign > 0 ? [.19, 0, 0, .39, 2.21, 2.69] : [.19, 0, .26, 1.32, 2.83, 3.22])[i];
+        return [hinge.y + sign * h, hinge.x - taper * 0.26, hinge.z + taper * 0.39,
+          7.19 - taper * .61, 5.49 - taper * .68, Math.min(1.78, 2.64 - taper * .34)];
+      }).sort((a, b) => a[0] - b[0]), black, silver, p => {
+        // The fixed bosses extend into the rear shell. Keep the rotating barrel separate.
+        const front = T.MathUtils.smoothstep(p.z, -45.7, -42.04);
+        p.x += (.19 - .11 * front) * T.MathUtils.smoothstep(p.x, 48.2, 52.35);
+        p.z += 3.87 * front;
+      });
+      end.name = "Hinge end cap";
+      end.userData.finish = "shell";
+    }
+    tube(hinge.x, barrelY, hinge.z, 2.31, 41.13, ink, true).name = "Hinge pin";
+    // Rear cover 142SG. Sweep the open-sided scoop from the LCD well into the control bank.
+    // Stations are distance to the right, rim depth, floor depth and end rounding (mm).
+    const pull = loft([
+      [42.46, 45.22, 42.05, -.62], [42.53, 45.42, 42.05, -.32], [42.72, 45.53, 42.05, -.10],
+      [43.12, 45.55, 42.05, 0], [44.59, 45.55, 42.05, 0], [44.94, 45.52, 42.08, 0],
+      [45.26, 45.36, 42.19, 0], [45.77, 44.69, 42.32, .02], [46.45, 43.64, 42.46, .16],
+      [46.98, 43.11, 42.57, .45], [47.31, 42.91, 42.66, .86], [47.52, 42.83, 42.76, 1.24],
+      [47.69, 42.80, 42.80, 1.62], [47.94, 42.74, 42.74, 1.62],
+    ].map(([u, rim, floor, round]) => {
+      const v = (y, d) => new T.Vector3(y, u, -d);
+      const end = s => {
+        const lip = s > 0 ? -.34 - round : -17.78 + round, h = s > 0 ? 19.54 : -39.43;
+        return [v(h, 41.34), v(h, rim - .69), v(h - s * .15, rim - .26), v(h - s * .42, rim - .06),
+          v(h - s * .89, rim), v(lip + s * .48, rim), v(lip + s * .12, rim),
+          ...[[0, .026], [.095, .12], [.46, .81], [.62, .94], [.84, 1], [1.13, 1]].map(([t, f]) =>
+            v(lip - s * t, T.MathUtils.lerp(rim, floor, f)))];
+      };
+      return [...end(-1), ...end(1).reverse()];
+    }), black, null, .24);
+    pull.geometry.rotateZ(PI / 2);
+    pull.name = "Monitor finger recess";
+    pull.userData.finish = 'back';
+    const pullPos = pull.geometry.attributes.position, pullShade = [];
+    for (let i = 0; i < pullPos.count; i++) {
+      const u = -pullPos.getX(i), y = pullPos.getY(i), d = -pullPos.getZ(i);
+      const step = T.MathUtils.smoothstep, wall = step(u, 44.8, 45.82);
+      const corner = 1.55 * step(u, 45.86, 47.93);
+      const shade = step(y, -18 + corner, -16.88 + corner) * (1 - step(y, -.39 - corner, .22 - corner));
+      const rim = 1.16 + .64 * step(u, 46.52, 47.64);
+      const c = T.MathUtils.lerp(rim, .62 - .42 * wall - .15 * step(d, 42.25, 43.3), shade * (1 - step(u, 47.12, 47.71)));
+      pullShade.push(c, c, c);
+    }
+    pull.geometry.setAttribute('color', new T.Float32BufferAttribute(pullShade, 3));
+    mount(-64.7, 38.51, 15.91, 0.348, 0.07, () => {
+      mark("ON", -7.02, -.8, -1.54, 3.71, 3.33, upAngle, 0, PI + 1.31);
+    }, "Power collar");
+    // The lower strip of the thumb pad is a separate moulding, above the rounded base.
+    const lowerPad = thumbPad([
+      [-39.20, -85.26, -73.96, -44.38, -29.43],
+      [-38.72, -85.62, -73.18, -45.74, -28.83],
+      [-36.04, -85.84, -72.99, -46.18, -28.56],
+      [-31.02, -85.86, -72.98, -46.43],
+      [-30.14, -85.68, -73.02, -46.16],
+      [-29.7, -85.42, -73.61, -45.68, -28.43],
+    ]);
+    lowerPad.name = "Lower thumb pad";
+    lowerPad.userData.finish = "grip";
+    const zoomPocket = roundedPath(-54.09, -29.38, 7.34, 16.55, 3.64);
+    for (const y of [-24.89, -33.87]) zoomPocket.holes.push(new T.Path().absarc(-54.09, y, 3.36, 0, tau, true));
+    mesh(new T.ExtrudeGeometry(zoomPocket, { depth: .10, curveSegments: 36, bevelEnabled: false }), 0, 0, -42.89, ink).name = "Zoom key recess";
+    const divider = rearPanel(-54.09, -29.38, -43.83, 5.72, 1.03, 1.38, .48, black);
+    divider.name = "Zoom key guard";
+    divider.userData.finish = "shell";
+    mount(34.78, 27.98, shoulderZ(27.98) + 1.92, rake, 0, () => {
+      const guard = rearPanel(0, 0, -1.11, 1.2, 6.07, 1.19, 0.31, black);
+      guard.name = "Release guard";
+      guard.userData.finish = "shell";
+      for (const x of [-0.6, 0.6]) line([x, -2.84, -1.26], [x, 2.84, -1.26], silver, 0.42);
+    });
+    mount(41.09, 22.36, shoulderZ(22.36) + 1.92, rake, 0, () => {
+      mesh(new T.TorusGeometry(0.61, 0.165, 8, 32), 0, 0, -0.04, white).userData.finish = "ivory";
+      block(-1.84, 0, -0.04, 2.5, 0.34, 0.12, white).userData.finish = "ivory";
+      ring(0, 0, -0.12, 0.65, white, false, 0.21);
+      line([-0.64, 0, -0.12], [-3, 0, -0.12], white, 0.21);
+      for (const x of [-2.1, -2.91]) {
+        block(x, -0.33, -0.04, 0.34, 0.76, 0.12, white).userData.finish = "ivory";
+        line([x, 0, -0.12], [x, -0.69, -0.12], white, 0.21);
+      }
+    });
+    moving("Card door", () => {
+      for (const z of [-21.09, -20.11]) {
+        const ridge = sidePad(-85.72, -0.42, z, 0.37, 16.09, 0.33, 0.18, black);
+        ridge.rotation.y = -PI / 2;
+        line([-86.15, -8.4, z], [-86.15, 7.62, z], silver, 0.55);
+      }
+    });
+    // The door sits in a gasket. The shoulder turns up around the rear command dial.
+    const heel = sidePad(-83.17, -33.16, -24.56, 28.5, 11.68, .48, .94, black);
+    heel.name = "Card lower sill";
+    const sillEdge = heel.geometry.attributes.position;
+    for (let i = 0; i < sillEdge.count; i++) {
+      const curve = T.MathUtils.smoothstep(-sillEdge.getX(i) + 24.56, 27, 36);
+      const h = sillEdge.getY(i);
+      sillEdge.setY(i, h - 2.19 * curve * T.MathUtils.smoothstep(h, -4, 4));
+    }
+    heel.geometry.computeVertexNormals();
+    heel.rotation.y = -PI / 2;
+    const sill = sidePad(-83.29, 26.41, -25.23, 29.45, 1.06, 0.74, 0.48, black);
+    sill.rotation.y = -PI / 2;
+    sill.userData.finish = "shell";
+    const cheek = new T.Shape();
+    cheek.moveTo(-39.62, 27.02).lineTo(-10.46, 27.02).lineTo(-8.12, 27.64)
+      .lineTo(-8.45, 32.86).quadraticCurveTo(-8.82, 36.23, -12.09, 36.31)
+      .lineTo(-20.96, 36.31).bezierCurveTo(-23.54, 36.28, -24.75, 29.28, -28.4, 29.28)
+      .lineTo(-38.89, 29.28).quadraticCurveTo(-39.62, 29.18, -39.62, 27.02);
+    const shoulderWall = mesh(new T.ExtrudeGeometry(cheek, {
+      depth: 1.42, bevelSize: 0.24, bevelThickness: 0.31, bevelSegments: 4,
+    }), -81.73, 0, 0);
+    shoulderWall.rotation.y = -PI / 2;
+    shoulderWall.name = "Strap lug shoulder";
+    shoulderWall.userData.finish = "shell";
+    const monitor = moving("Monitor", () => displayFace("Rear monitor", 0.43, hinge.y, -46.79, 79.76, 55.18, displays.rear));
+    monitor.rotation.y = PI;
+    for (const s of [-1, 1]) {
+      const spring = new T.Shape().moveTo(s * 4.26, -39.16).lineTo(s * 9.07, -39.16)
+        .lineTo(s * 9.07, -21.84).lineTo(s * 1.67, -21.84).lineTo(s * 1.67, -24.84)
+        .lineTo(s * 2.92, -24.84).quadraticCurveTo(s * 4.26, -24.92, s * 4.26, -26.17).closePath();
+      const tab = mesh(new T.ExtrudeGeometry(spring, {
+        depth: .39, bevelThickness: .11, bevelSize: .085, bevelSegments: 3,
+      }).rotateX(PI / 2), 0, 54.94, 0, silver);
+      tab.name = 'Accessory shoe spring';
+      tab.userData.finish = 'alloy';
+      line([s * 4.23, 55, -39.21], [s * 9.1, 55, -39.21], white, .34);
+    }
+    onLens = true;
+    for (const [r, z, motion] of [
+      [35.03, 20.25], [36.04, 28.64], [37.43, 45.88], [38.88, 51.12, "Zoom ring"],
+      [39.01, 81.91], [40.2, 89.49], [40.13, 103.02], [40.46, 114.16, "Extension"],
+      [43.12, 115.42, "Hood"], [47.88, 122.64, "Hood"],
+    ]) moving(motion, () => {
+      const seam = mesh(new T.TorusGeometry(r, z < 52 ? .077 : .11, 6, 144), 0, 0, z, black);
+      seam.name = "Barrel seam " + z;
+      seam.userData.finish = "control";
+      ring(0, 0, z, r + .105, blue, false, 1.23, 0, tau, 0);
+    });
+    onLens = false;
+    // Bands of square-cut pyramids on the two dials and the lens control ring.
+    function knurl(name, r, lo, hi, cols, rows, depth) {
+      const xyz = [];
+      function at(t, y, d) {
+        return [d * Math.sin(t), y, d * Math.cos(t)];
+      }
+      for (let i = 0; i < cols; i++)
+        for (let j = 0; j < rows; j++) {
+          const a = (tau * i) / cols,
+            b = (tau * (i + 1)) / cols,
+            y = lo + (j * (hi - lo)) / rows,
+            z = y + (hi - lo) / rows;
+          const p = at((a + b) / 2, (y + z) / 2, r + depth),
+            u = at(a, y, r),
+            v = at(b, y, r),
+            w = at(b, z, r),
+            q = at(a, z, r);
+          xyz.push(...u, ...v, ...p, ...v, ...w, ...p, ...w, ...q, ...p, ...q, ...u, ...p);
+          point(...p, silver, 0);
+        }
+      // Return the milled teeth to a continuous inner sleeve.
+      for (let i = 0; i < cols; i++) {
+        const a = tau * i / cols, b = tau * (i + 1) / cols;
+        const u = at(a, lo, r - .1), v = at(b, lo, r - .1), w = at(b, hi, r - .1), q = at(a, hi, r - .1);
+        const l = at(a, lo, r), m = at(b, lo, r), h = at(a, hi, r), k = at(b, hi, r);
+        xyz.push(...u, ...q, ...w, ...u, ...w, ...v, ...l, ...u, ...v, ...l, ...v, ...m,
+          ...h, ...k, ...w, ...h, ...w, ...q);
+      }
+      const g = new T.BufferGeometry();
+      g.setAttribute("position", new T.Float32BufferAttribute(xyz, 3));
+      g.computeVertexNormals();
+      const m = mesh(g, 0, 0, 0);
+      m.name = name;
+      m.userData.finish = "wheel";
+    }
+    mount(34.54, 43.47, -20.23, 0, 0, () => knurl("Mode dial knurl", 11.41, -5.91, -1.19, 76, 5, 0.35), "Mode dial");
+    mount(...diopterAxis, 0, PI / 2, () => {
+      moving('Diopter', () => knurl('Diopter knurl', 3.76, -1.16, 2.95, 26, 4, .44));
+      turned('Diopter socket', [
+        [1.95, -5.58], [2.01, -5.58], [2.01, -4.1], [5.32, -4.1], [5.26, -2.71],
+        [5.15, -2.36], [4.93, -2.1], [4.54, -1.98], [4.15, -1.98], [3.94, -2.09],
+        [3.94, -2.23], [2.07, -2.23], [1.95, -2.36], [1.95, -5.58],
+      ], black).userData.finish = 'shell';
+      turned('Diopter bushing', [[1.94, -2.18], [3.75, -2.18], [3.75, -1.54],
+        [3.68, -1.46], [2.05, -1.46], [1.94, -1.57], [1.94, -2.18]], silver).userData.finish = 'alloy';
+    });
+    mount(...monitorKey, () => {
+      rearWell('Monitor mode', 3.25, -.14, -3.13);
+    });
+    onLens = true;
+    mount(0, 0, 24.65, PI / 2, 0, () => knurl("Barrel knurl", 36.01, -3.02, 3.02, 224, 6, .37), "Control ring");
+    lensFunction(36.09, () => {
+      turned("L-Fn bezel", [
+        [4.41, .04], [7.49, .04], [7.45, .12], [6.96, .64], [6.11, 1.19],
+        [5.66, 1.32], [5.15, 1.32], [4.51, .94], [4.41, .04],
+      ], black);
+    });
+    mount(0, 0, 0, 0, amAz, () => {
+      const z = amZ + 1.27;
+      sidePad(36.88, 0, z, 1.85, 4.77, .34, .38, ink).name = "Barrel focus mode tab";
+      if (engraved) return inlay("Barrel focus mode stripe");
+      const stripe = sidePad(37.59, 0, z, .33, 3.15, .04, .15, white);
+      stripe.name = "Barrel focus mode stripe";
+      stripe.userData.finish = "ivory";
+      line([37.82, -1.68, z], [37.82, 1.68, z], white, .29);
+    }, "A/M");
+    if (engraved) inlay("Barrel focal index");
+    else {
+      const indexLine = block(0, 36.18, 44.1, .86, .14, 2.98, white);
+      indexLine.name = "Barrel focal index";
+      indexLine.userData.finish = "ivory";
+      line([0, 36.27, 42.61], [0, 36.27, 45.59], white, .3);
+    }
+    // The rear alignment dot is a raised insert seated in the name ring.
+    const indexDot = engraved ? mesh(new T.LatheGeometry(
+      [[0,35],[1.23,35],[1.25,35.18],[1.24,35.35],[1.16,35.46],[.93,35.54],[.48,35.57],[0,35.575]]
+        .map(p=>new T.Vector2(...p)),64),0,0,5.57,white) : tube(0,35.35,5.57,1.25,.45,white,true);
+    indexDot.name = "Barrel alignment dot";
+    indexDot.userData.finish = "ivory";
+    ring(0, 35.59, 5.57, 1.14, white, true, .29);
+    moving("Extension", () => {
+      for (let j = 0; j < 5; j++) {
+        const r = 30.16 + j * .586, z = 111.155 + (r - 30) * 3 / 6.7;
+        const groove = mesh(new T.TorusGeometry(r, .115, 8, 168), 0, 0, z, black);
+        groove.name = "Barrel front ridge " + j;
+        groove.userData.finish = "control";
+        ring(0, 0, z + .123, r, silver, false, 1.14, 0, tau, 0);
+      }
+      if (engraved) return inlay("Barrel hood index");
+      const dot = tube(0, 42.12, 111.97, .54, .16, white, true);
+      dot.name = "Barrel hood index";
+      dot.userData.finish = "ivory";
+      ring(0, 42.21, 111.97, .47, white, true, .25);
+    });
+    moving("Hood", () => barrelMark("HB-102", -PI / 2, 126.79, 48.5, 10.56, 3.44, 0, .105, 0xb1b2b4));
+    onLens = false;
+    // The left-hand covers carry low contrast moulded legends.
+    mark("CHG", portFace(26.34) + .045, 26.34, -23.1, 4.36, 3.22, -Math.atan(portSlope), PI / 2, 0, 0x979695);
+    // Pebbled jacket below the shoulder, separated from the satin painted deck.
+    const jacket = shell(
+      [
+        [-35.61, 42.88, -3.1, 19.16, 7.77, 3.58],
+        [-34.41, 42.97, -3, 20.11, 8.28, 3.55],
+        [22.7, 42.97, -3, 20.11, 8.28, 3.55],
+        [23.82, 42.97, -3, 20.04, 8.05, 3.56],
+        [24.1, 42.92, -3, 19.72, 7.87, 3.47],
+      ],
+      undefined,
+      null,
+      p => {
+        connectorCorner(p);
+        p.x -= 2.09 * T.MathUtils.smoothstep(-p.z, 2.6, 5.78) * T.MathUtils.smoothstep(p.x, 49.7, 52.9);
+      },
+      16,
+    );
+    jacket.userData.finish = "grip";
+    jacket.name = "Body front rubber";
+    const leftRubber = rearPanel(-42.25, -6.03, -2.71, 16.67, 57.12, 3.82, 3.16, rubber);
+    leftRubber.userData.finish = "grip";
+    mesh(new T.TorusGeometry(3.06, 0.29, 8, 48), 43.16, 29.62, 1.39, black);
+    for (const x of [-75.63, -74.54, -73.45]) block(x, 35.91, -10.32, 0.64, 0.57, 1.5, black);
+    onLens = true;
+    for (const [r, z] of [[35.16, 2.94], [36.3, 45.69], [39.04, 82.54]]) {
+      const rim = mesh(new T.TorusGeometry(r, .14, 6, 152), 0, 0, z, black);
+      rim.name = "Barrel shoulder " + z;
+      rim.userData.finish = "control";
+    }
+    // Keep additional pieces after the indexed lens and camera controls.
+    mount(0, 0, 0, PI / 2, 0, () => {
+      turned("Barrel front collar", collar, black, 0, 160).userData.finish = "poly";
+    });
+    moving("Extension", () => {
+      for (const side of [-1, 1]) {
+        const from = side * PI / 2 - .753, to = from + 1.506;
+        const rail = new T.Shape().absarc(0, 0, 41.87, from, to).absarc(0, 0, 40.41, to, from, true).closePath();
+        const m = mesh(new T.ExtrudeGeometry(rail, {depth: 1.24, bevelSize: .07, bevelThickness: .07,
+          bevelSegments: 1, curveSegments: 22}), 0, 0, 115.09, black);
+        m.name = "Barrel hood rail " + side;
+        m.userData.finish = "control";
+        for (const z of [115.06, 116.38]) ring(0, 0, z, 41.88, silver, false, .7, from, to);
+      }
+    });
+    moving("Zoom ring", () => {
+      if (engraved) {
+        inlay("Barrel 24 mm elbow");
+        return inlay("Barrel 24 mm index");
+      }
+      const tilt = Math.atan(1.33 / 5.16);
+      mount(0, 38.33, 48.82, -tilt, 0, () => {
+        const elbow = block(-1.44, 0, -.26, 2.1, .105, .32, white);
+        const foot = block(0, 0, -.76, .83, .105, 1.31, white);
+        elbow.name = "Barrel 24 mm elbow";
+        foot.name = "Barrel 24 mm index";
+        elbow.userData.finish = foot.userData.finish = "ivory";
+        line([-2.5, .065, -.26], [0, .065, -.26], white, .22);
+        line([0, .065, -.26], [0, .065, -1.38], white, .22);
+      });
+    });
+    mount(0, 0, 0, 0, amAz + .119, () => {
+      for (const s of [-1, 1]) {
+        if (engraved) {
+          inlay("Barrel mode bracket " + s);
+          inlay("Barrel mode tick " + s);
+          continue;
+        }
+        const z = amZ + 1.27 * s;
+        const bar = block(35.18, 0, z + s * 2.65, .08, .18, 5.08, white);
+        const tick = block(35.18, -.31, z, .08, .78, .18, white);
+        bar.name = "Barrel mode bracket " + s;
+        tick.name = "Barrel mode tick " + s;
+        bar.userData.finish = tick.userData.finish = "ivory";
+        line([35.24, 0, z], [35.24, 0, z + s * 5.14], white, .28);
+        line([35.24, 0, z], [35.24, -.74, z], white, .24);
+      }
+    });
+    moving("Hood", () => {
+      if (engraved) {
+        inlay("Barrel hood alignment circle");
+        return inlay("Barrel hood side dot");
+      }
+      const spot = mesh(new T.TorusGeometry(.74, .11, 6, 28), 0, 43.24, 114.14, white);
+      spot.rotation.x = -PI / 2;
+      spot.name = "Barrel hood alignment circle";
+      spot.userData.finish = "ivory";
+      ring(0, 43.37, 114.14, .74, white, true, .24);
+      mount(0, 0, 0, 0, -PI / 2, () => {
+        const dot = tube(0, 43.11, 114.14, .53, .1, white, true);
+        dot.name = "Barrel hood side dot";
+        dot.userData.finish = "ivory";
+        ring(0, 43.18, 114.14, .46, white, true, .24);
+      });
+    });
+    onLens = false;
+    // The rear rubber and the release slide share a recessed frame with a narrow lower sill.
+    const surround = new T.Shape();
+    surround.moveTo(-37.43, -39.27).lineTo(-10.71, -39.27).lineTo(-10.71, 27.12)
+      .lineTo(-36.93, 27.12).lineTo(-36.93, 25.83).lineTo(-14.03, 25.83)
+      .quadraticCurveTo(-12.13, 25.83, -12.13, 23.89).lineTo(-12.13, -24.47)
+      .quadraticCurveTo(-12.13, -26.97, -14.58, -26.97).lineTo(-27, -26.97)
+      .bezierCurveTo(-31.5, -26.97, -33.5, -29.24, -39.08, -29.24)
+      .lineTo(-39.08, -37.32).quadraticCurveTo(-39.08, -39.27, -37.43, -39.27);
+    const cardFrame = mesh(new T.ExtrudeGeometry(surround, {
+      depth: 1.45, bevelSize: 0.13, bevelThickness: 0.14, bevelSegments: 3,
+    }), -83.61, 0, 0);
+    // The rear end of the flange follows the inward roll of the fixed heel.
+    const frameEdge = cardFrame.geometry.attributes.position;
+    for (let i = 0; i < frameEdge.count; i++) {
+      const t = T.MathUtils.smoothstep(-frameEdge.getX(i), 19, 38);
+      frameEdge.setZ(i, frameEdge.getZ(i) - 1.04 * t);
+    }
+    cardFrame.geometry.computeVertexNormals();
+    cardFrame.rotation.y = -PI / 2;
+    cardFrame.name = "Card frame";
+    cardFrame.userData.finish = "shell";
+    const channel = sidePad(-84.79, -0.47, -14.29, 5.08, 52.22, 0.23, 1.6, black);
+    channel.rotation.y = -PI / 2;
+    channel.name = "Card release recess";
+    channel.userData.finish = "rubber";
+    for (const y of [-26.92, 25.82]) line([-84.13, y, -40.17], [-85.21, y, -12.8], silver, 0.69);
+    moving("Card door", () => mark("CARD", -85.38, -0.53, -24.94, 12.45, 3.54, 0, -PI / 2, PI / 2, 0x0a0a0b));
+    for (const [y, z, x] of [[23.94, -13.83, -85.38], [-30.53, -13.83, -85.38], [29.21, -8.72, -85.24]]) {
+      mount(x, y, z, 0, PI / 2, () => {
+        tube(0, -0.25, 0, 1.75, 0.29, ink, true);
+        turned("Grip screw", [[0, -0.2], [1.53, -0.2], [1.5, 0], [1.29, 0.12], [0, 0.12]], black);
+        for (const a of [0, PI / 2]) {
+          const cut = block(0, 0.135, 0, 1.86, 0.046, 0.38, ink);
+          cut.rotation.y = a;
+          line([-0.84 * Math.cos(a), 0.16, -0.84 * Math.sin(a)], [0.84 * Math.cos(a), 0.16, 0.84 * Math.sin(a)], silver, 0.42);
+        }
+      });
+    }
+    mount(21.87, 41.63, -20.23, 0, -1.13, () => {
+      tube(0, 0, 0, 0.92, 0.38, black, true);
+      const index = tube(0, 0.24, 0, 0.68, 0.21, white, true);
+      index.name = "Mode dial index";
+      index.userData.finish = "ivory";
+      ring(0, 0.37, 0, 0.49, white, true, 0.34);
+    });
+    mount(34.54, 43.47, -20.23, 0, 0, () => {
+      for (const [r, y] of [[2.79, 0.42], [4.28, 0.38], [5.7, -0.05]]) {
+        const groove = mesh(new T.TorusGeometry(r, 0.085, 8, 96), 0, y, 0, ink);
+        groove.rotation.x = PI / 2;
+      }
+      ring(0, 0.45, 0, 4.25, silver, true, 0.49);
+    });
+    // The rear moulding rises around the selectors, with a scallop for opening the monitor.
+    const pad = new T.Shape();
+    pad.moveTo(-45.68, 19.52).lineTo(-64.16, 19.52)
+      .lineTo(-64.16, 4.8).bezierCurveTo(-64.16, -2.27, -71.46, -2.73, -71.46, -11.79)
+      .lineTo(-71.46, -34.52).quadraticCurveTo(-71.46, -38.92, -66.95, -38.92)
+      .lineTo(-49.33, -38.92).quadraticCurveTo(-45.68, -38.92, -45.68, -35.27)
+      .lineTo(-45.68, -19.56).quadraticCurveTo(-45.68, -18.42, -46.82, -18.42)
+      .quadraticCurveTo(-48.1, -18.42, -48.1, -16.8).lineTo(-48.1, -1.34)
+      .quadraticCurveTo(-48.1, .54, -46.71, .54).quadraticCurveTo(-45.68, .54, -45.68, 2.12)
+      .closePath();
+    const panel = mesh(Z63_CASE[1] ? decodeCasting(Z63_CASE[1]) : new T.ExtrudeGeometry(pad, {
+      depth: 1.81, bevelSize: .77, bevelThickness: 1.31, bevelSegments: 8, curveSegments: 12,
+    }), 0, 0, -41.48);
+    panel.name = "Rear control surround";
+    panel.userData.finish = "shell";
+    mount(-64.7, 38.51, 15.91, 0.348, 0.07, () => {
+      moving("Power collar", () => {
+        for (const offset of [-1.05, 1.05]) {
+          const rib = rearPanel(5.49 + offset * .72, -.46, 5.64 - offset * .69, .31, 2.44, .19, .15, black);
+          rib.rotation.set(-PI / 2, .77, 0, "YXZ");
+          rib.name = "Switch grip";
+        }
+      });
+    });
+    const indexMark = rearPanel(-70.61, deckHeight(-70.61, 4.64) + .068, 4.64, 1.01, 2.84, .025, .49, white);
+    indexMark.rotation.set(-PI / 2 + .21, .52, -.035, "YXZ");
+    indexMark.userData.finish = "ivory";
+    indexMark.name = "Power index";
+    const well = rearPanel(1.41, hinge.y, -41.78, 86.77, 58.99, 0.71, 2.33, ink);
+    well.name = "Monitor well";
+    const lining = rearPanel(1.42, hinge.y, -42, 83.59, 56.41, 0.08, 1.8, black);
+    lining.name = "Monitor well liner";
+    lining.userData.finish = "poly";
+    outline(1.41, hinge.y, -42.25, 83.62, 56.44, 1.9, blue);
+    const rating = frontMould('Camera rating plate', roundedPath(-9.72, 2.14, 55.19, 26.08, .94), -42.252, .068, .023, .018, 'covers');
+    rating.userData.finish = 'plate';
+    mark('Camera rating print', -9.72, 2.14, -42.291, 55.01, 25.93, 0, PI, 0, 0xcbc9c6);
+    outline(-9.72, 2.14, -42.295, 55.19, 26.08, .94, silver, .86);
+    // The shallow curved tracks terminate at the hinge cover.
+    for (const r of [23.7, 24.45, 25.2]) {
+      const half = Math.acos(14.75 / r), from = PI - half, to = PI + half;
+      const track = new T.Shape().absarc(45.08, hinge.y, r + .045, from, to)
+        .absarc(45.08, hinge.y, r - .045, to, from, true).closePath();
+      frontMould('Monitor track', track, -42.24, .059, .026, .026, 'control');
+    }
+    // RM pp. 43–45. A single 12H46 releases the U-shaped cap. The other
+    // three heads only become visible once the cap is out of the way.
+    const hingeFix = [[40.8,15],[40.8,-31.2],[35.8,-32.2]];
+    const hingeCap = [34.91,14.66];
+    const bore = (x,y,r) => new T.Path().absarc(x,y,r,0,tau);
+    const face = new T.Shape().moveTo(30.52,-35.08)
+      .quadraticCurveTo(30.52,-36.29,31.75,-36.29).lineTo(45.31,-36.29)
+      .lineTo(45.31,-29.05).lineTo(43.64,-29.05).quadraticCurveTo(42.68,-29.05,42.68,-28.04)
+      .lineTo(42.68,10.6).quadraticCurveTo(42.68,11.71,43.64,11.71).lineTo(45.31,11.71)
+      .lineTo(45.31,17.42).lineTo(31.75,17.42).quadraticCurveTo(30.52,17.42,30.52,16.19).closePath();
+    face.holes.push(bore(...hingeCap,1.41));
+    frontMould('Monitor hinge cover',face,-42.406,.151,.057,.041,'shell');
+    for (const [i,[x,y]] of [hingeCap,...hingeFix].entries()) {
+      const id=i?'1A-17035FD2':'12H46';
+      const screw=mesh(z63Screw(T,i?1.29:1.24,i?3.5:3.17,i ? .43:.32,.735),
+        x,y,i?-41.713:-42.223,ink);
+      screw.name=id+' | hinge screw '+(i||1);
+      screw.rotation.z=i*.43+.31;
+      screw.userData.serviceLayer='back';
+      screw.userData.finish=i?'alloy':'control';
+      screw.userData.fastener={step:i?'monitor':'hingeCover',page:i?45:44,id,axis:[0,0,-1],pin:true};
+    }
+    for(const upper of [true,false]) {
+      const tab=roundedPath(39.05,upper?14.42:-31.82,12.24,upper?4.91:6.57,.62);
+      for(const [x,y] of upper?[hingeCap,hingeFix[0]]:hingeFix.slice(1)) tab.holes.push(bore(x,y,.91));
+      tab.holes.push(upper?bore(37.38,15.86,.76):bore(38.42,-29.31,.76));
+      const foot=frontMould('13J7F | hinge foot '+(upper?'upper':'lower'),tab,-41.653,.393,.041,.042,'alloy');
+      foot.userData.serviceLayer='back';
+    }
+    moving("Monitor", () => {
+      const back = Z63_CASE[3] ? mesh(decodeCasting(Z63_CASE[3]), 1.41, hinge.y, -43.09, black)
+        : rearPanel(1.41, hinge.y, -43.09, 84.78, 56.91, .24, 1.69, black);
+      back.name = "Monitor back";
+      back.userData.finish = 'back';
+      outline(1.41, hinge.y, -42.63, 84.84, 56.97, 1.67, blue);
+      const p = back.geometry.attributes.position, shade = new T.BufferAttribute(new Float32Array(p.count * 3), 3);
+      for (let i = 0; i < p.count; i++) {
+        // Local occlusion of the recessed lettering, carried with the panel through both axes.
+        const inside = Math.abs(p.getX(i)) < 11 && Math.abs(p.getY(i)) < 3;
+        const c = inside && p.getZ(i) < .4 ? (p.getZ(i) > .22 ? .32 : .915) : 1;
+        shade.setXYZ(i, c, c, c);
+      }
+      back.geometry.setAttribute('color', shade);
+      // Sample straight strokes as well as the curved corners of the engraving.
+      const edges = new T.EdgesGeometry(back.geometry, 42).attributes.position;
+      for (let i = 0; i < edges.count; i += 2) {
+        if (Math.abs(edges.getX(i)) > 11 || Math.abs(edges.getY(i)) > 3 || Math.min(edges.getZ(i), edges.getZ(i + 1)) < .404) continue;
+        const tip = j => [edges.getX(j) + 1.41, edges.getY(j) + hinge.y, -42.665];
+        line(tip(i), tip(i + 1), silver, .21, 2);
+      }
+    });
+    moving("Monitor pivot", () => {
+      const neck = tube(45.37, hinge.y, hinge.z, 1.81, 3.86, black, true);
+      neck.rotation.z = PI / 2;
+      neck.name = "Monitor tilt shaft";
+      for (const y of [barrelY - 18.77, barrelY + 18.77]) ring(hinge.x, y, hinge.z, 2.63, silver, true, 0.53);
+    });
+    // The narrow return and lower stop stay on the rear cover when the screen swings out.
+    const seat = new T.Shape();
+    seat.moveTo(-38.48, -41.54).lineTo(18.23, -41.54).lineTo(18.23, -41.96)
+      .lineTo(-18.91, -41.96).lineTo(-19.26, -42.23).lineTo(-23.56, -42.23)
+      .lineTo(-23.91, -41.96).lineTo(-38.48, -41.96).closePath();
+    const liner = mesh(new T.ExtrudeGeometry(seat, {
+      depth: 1.66, bevelSize: .055, bevelThickness: .065, bevelSegments: 3,
+    }).rotateX(PI / 2).rotateZ(PI / 2), -42.41, 0, 0, black);
+    liner.name = 'Monitor pull liner';
+    liner.userData.finish = 'dark';
+    // The skirt follows the command dial. It rolls back into the shoulder at its lower end.
+    mount(-72.47, 0, -31.07, 0, 0, () => {
+      turned('Dial shelf', [[0, 26.02], [10.24, 26.02], [10.36, 26.24], [10.48, 26.53],
+        [10.52, 27.17], [10.61, 29.91], [10.56, 30.14], [10.43, 30.28], [10.27, 30.32],
+        [9.65, 30.32], [9.58, 30.42], [9.51, 30.49], [0, 30.49]], black, 0, 112).userData.finish = 'shell';
+    });
+    const saddle = evf.carrier();
+    saddle.name = 'Eyepiece support';
+    saddle.userData.eyepiece = true;
+    saddle.userData.finish = 'shell';
+    const sensor = rearPanel(0, 45.84, -56, 5.98, 2.98, .67, .53, ink);
+    sensor.name = 'Eye sensor seal';
+    const irisWindow = rearPanel(0, 45.84, -56.14, 5.06, 2.34, .29, .42, ink);
+    irisWindow.name = 'Eye sensor window';
+    irisWindow.userData.finish = 'dark';
+    for (const x of [-1.06, 1.06]) {
+      const cell = rearPanel(x, 45.84, -56.33, 1.44, 1.56, .036, .21, ink);
+      cell.name = 'Eye sensor cell';
+      cell.userData.finish = 'sensor';
+    }
+    outline(0, 45.84, -56.33, 5.26, 2.58, .52, silver, .35);
+    const skirt = rearPanel(0, 23.83, -55.91, 27.82, .42, 2.24, .2, black);
+    skirt.name = 'Eyepiece lower lip';
+    skirt.userData.finish = 'socket';
+    line([-12.72, 23.81, -56.11], [12.72, 23.81, -56.11], blue, .47);
+    const bridge = roundedPath(0, -23.67, 3.07, 3.68, 1.31);
+    bridge.holes.push(new T.Path().absarc(0, -24.21, .94, 0, tau));
+    const indexPlate = mesh(new T.ExtrudeGeometry(bridge, {
+      depth: .41, bevelThickness: .05, bevelSize: .024, bevelSegments: 2, curveSegments: 20,
+    }).rotateX(PI / 2), 0, 54.94, 0, silver);
+    indexPlate.name = 'Accessory shoe stop';
+    indexPlate.userData.finish = 'alloy';
+    for (const x of [-2.5, 0, 2.5]) {
+      const stop = x === 0 ? -32.14 : -36.39;
+      const notch = rearPanel(x, 54.44, (stop - 38.45) / 2, x === 0 ? 1.49 : .89, 38.45 + stop, .07, .25, black);
+      notch.rotation.x = -PI / 2;
+      notch.name = 'Accessory shoe contact guide';
+      notch.userData.finish = 'control';
+    }
+    // A continuous cast surround and two separate wells on the grip side.
+    {
+      // Both lands share the mount edge. The dark undercut extends farther into the grip.
+      const land = path => path.lineTo(-29.11, -24.62).quadraticCurveTo(-28.64, -24.24, -29.11, -23.56)
+        .bezierCurveTo(-34.97, -15.51, -37.91, -4.17, -36.46, 7.56)
+        .quadraticCurveTo(-36.37, 8.21, -37.89, 8.22).closePath();
+      const heel = land(new T.Shape().moveTo(-37.89, 8.22).lineTo(-42.04, 8.45)
+        .bezierCurveTo(-45.12, 8.56, -45.99, 7.23, -46.17, 4.66)
+        .bezierCurveTo(-47.29, -7.14, -43.22, -18.91, -36.96, -26.93)
+        .quadraticCurveTo(-35.23, -29.14, -32.89, -27.51));
+      const fn = land(new T.Shape().moveTo(-37.89, 8.22).lineTo(-40.92, 8.37)
+        .bezierCurveTo(-43.53, 8.45, -44.23, 7.21, -44.4, 4.42)
+        .bezierCurveTo(-45.49, -6.70, -42.45, -17.79, -35.81, -26.55)
+        .quadraticCurveTo(-34.91, -27.63, -33.42, -26.61));
+      const release = new T.Shape().moveTo(37.42, 7.75).lineTo(42.91, 7.59)
+        .bezierCurveTo(46.06, 7.49, 47.10, 5.90, 47.10, -.08)
+        .bezierCurveTo(47.10, -6.10, 46.06, -7.65, 42.91, -7.75).lineTo(37.42, -7.91)
+        .quadraticCurveTo(36.93, -7.86, 37.04, -7.34)
+        .quadraticCurveTo(38.53, -.08, 37.04, 7.18)
+        .quadraticCurveTo(36.93, 7.71, 37.42, 7.75).closePath();
+      for (const [name, shape] of [["Fn", fn], ["Lens release", release]]) {
+        frontMould(name + ' root', name === 'Fn' ? heel : shape, .48, .52, name === 'Fn' ? .38 : .46, .38, 'control');
+        frontMould(name + ' well', name === 'Fn' ? heel : shape, .58, .97, .05, .04, 'recess');
+        frontEdge(shape, name === 'Fn' ? 2.53 : 2.76, blue);
+      }
+      for (const [name, x, y, az, tx, ty] of frontKeys) {
+        const lock = name === "Lens release", hole = frontProfile(lock, true);
+        const center = new T.Vector2(x - (lock ? 0 : .1), y), origin = new T.Vector2();
+        const socket = new T.Path(hole.getPoints(12).map(p => p.rotateAround(origin, az).add(center)));
+        (lock ? release : fn).holes.push(socket);
+        frontEdge(socket, lock ? 2.76 : 2.53, blue);
+        if (lock) continue;
+        mark(name, tx, ty, 2.6, 4.74, 3.38, 0, 0, 0, 0xeeeef0);
+      }
+      frontMould('Fn surround', fn, .92, 1.27, .191, .34, 'frontPaint');
+      frontMould('Lens release surround', release, .92, 1.47, .24, .37, 'frontPaint');
+      mount(-40.67, -9.23, 0, 0, .216, () => {
+        // A ramp falls gently towards Fn1 and has a short, steeper face towards Fn2.
+        const slope = new T.Shape().moveTo(-1.05, 2.32).lineTo(-.94, 2.67)
+          .quadraticCurveTo(-.82, 3.08, -.53, 3.09).lineTo(.08, 3.09)
+          .bezierCurveTo(.54, 3.09, .92, 2.5, 1.86, 2.4).lineTo(1.86, 2.32).closePath();
+        const ledge = frontMould('Fn divider', slope, 0, 6.66, .055, .108, 'frontPaint');
+        ledge.geometry.rotateY(PI / 2).rotateX(PI / 2).translate(-2.17, 0, 0);
+        line([-2.17, .24, 3.13], [4.49, .24, 3.13], silver, .45);
+      });
+      const [ribName, ribX, ribY, ribAngle] = frontKeys[1];
+      mount(ribX, ribY, 0, 0, ribAngle, () => {
+        // The raised ridge curves towards the mount at both ends.
+        const mid = -.055, half = 3.23, y = -.12, r = .245, bend = .012 * half * half;
+        const rib = new T.Shape().moveTo(mid + bend + r, y - half)
+          .quadraticCurveTo(mid - bend + r, y, mid + bend + r, y + half)
+          .absarc(mid + bend, y + half, r, 0, Math.PI, false)
+          .quadraticCurveTo(mid - bend - r, y, mid + bend - r, y - half)
+          .absarc(mid + bend, y - half, r, Math.PI, Math.PI * 2, false).closePath();
+        frontMould('Fn2 tactile rib', rib, 4.03, .114, .099, .166, 'frontCap');
+        for (let i = -8; i <= 8; i++) point(mid + bend * (i / 8) ** 2, y + half * i / 8, 4.32, silver);
+      }, ribName);
+    }
+    // The cross recess opens onto the dark backing of the connector-side screw.
+    const screwFace = new T.Shape().absarc(0, 0, 1.46, 0, tau);
+    screwFace.holes.push(new T.Path().moveTo(-.24, .83).lineTo(.24, .83).lineTo(.24, .24)
+      .lineTo(.83, .24).lineTo(.83, -.24).lineTo(.24, -.24).lineTo(.24, -.83).lineTo(-.24, -.83)
+      .lineTo(-.24, -.24).lineTo(-.83, -.24).lineTo(-.83, .24).lineTo(-.24, .24).closePath());
+    const portScrew = mesh(new T.ExtrudeGeometry(screwFace, {
+      depth: .05, bevelSize: .053, bevelThickness: .035, bevelSegments: 3, curveSegments: 32,
+    }), portFace(29.3) + .074, 29.3, -29.19, black);
+    portScrew.rotation.set(-Math.atan(portSlope), PI / 2, 0, 'YXZ');
+    portScrew.name = 'Port screw';
+    portScrew.userData.finish = 'control';
+    const shoeLip = shell([
+      [55.84, 0, -20.54, 23.39, 2.42, .9],
+      [56.91, 0, -20.54, 23.15, 2.32, .84],
+      [57.42, 0, -20.56, 22.65, 1.93, .79],
+      [57.62, 0, -20.58, 21.84, 1.41, .55],
+    ], black, null);
+    shoeLip.name = 'Accessory shoe front lip';
+    shoeLip.userData.finish = 'shell';
+    buildCardBay();
+    buildBatteryBay();
+    onLens = true;
+    // Two telescoping sleeves retain their overlap throughout the zoom stroke.
+    for (const [name, profile] of sleeves) {
+      const sleeve = moving(name, () => mesh(new T.LatheGeometry(profile.map(v => new T.Vector2(...v)), 144), 0, 0, 0, black));
+      sleeve.rotation.x = PI / 2;
+      sleeve.name = "Zoom " + name;
+      sleeve.userData.finish = "poly";
+      const [r, z] = profile[4];
+      moving(name, () => ring(0, 0, z, r, silver));
+    }
+    for (const [joint, z, inner, outer] of [[null, 110.88, 38.74, 41.42], ["Extension", 110.96, 37.97, 41.62]]) {
+      const seal = [[inner, -.028], [outer, -.028], [outer, .028], [inner, .028], [inner, -.028]];
+      const rim = moving(joint, () => mesh(new T.LatheGeometry(seal.map(p => new T.Vector2(...p)), 144), 0, 0, z, black));
+      rim.name = "Zoom seal";
+      rim.rotation.x = PI / 2;
+      rim.userData.finish = "rubber";
+    }
+    onLens = false;
+    buildBodyMount(flangeZ);
+    // Underside seats for the tripod base, folded FPC and the board's two outer tabs.
+    if (engraved && Z63_CASE[5]) for (const [name, casting] of Object.entries(Z63_CASE[5])) {
+      const m = solid.getObjectByName(name);
+      m.geometry.dispose();
+      m.geometry = decodeCasting(casting);
+    }
+    // All lens geometry is authored from its seating face. Apply this datum once, including
+    // the strokes on the lens and the optical assembly, before freezing the neutral pose.
+    const lensJoints = new Set();
+    for (const m of [...solid.children, ...assembly.children]) {
+      if (!m.userData.lens && m.parent !== assembly) continue;
+      m.userData.lens = true;
+      m.userData.joint ||= 'Lens';
+      m.position.z += flangeZ;
+      lensJoints.add(m.userData.joint);
+    }
+    owners.forEach((list, i) => list.forEach((name, j) => {
+      if (lensJoints.has(name)) layers[i][3 * j + 2] += flangeZ;
+    }));
+    // Share the exact cut vertices with each paint fill. The casing draws only through the last side wall.
+    function fitLegends(parts) {
+      const a = new T.Vector3(), b = new T.Vector3(), c = new T.Vector3(), p = new T.Vector3();
+      const pigments = new Map();
+      for (const [id, name, casting, fills, panels] of Z63_ENGRAVED) {
+        const body = parts[id];
+        if (body.name !== name) throw Error('Wrong engraving carrier: ' + name);
+        const g = decodeCasting(casting), { position, normal } = g.attributes;
+        body.geometry.dispose();
+        body.geometry = g;
+        body.userData.fills = fills;
+        if (panels) body.userData.panels = panels;
+        body.updateMatrix();
+        g.setDrawRange(0, fills[0][4]);
+        for (const [i, title, color, depth, start, count] of fills) {
+          const fill = parts[i];
+          if (!fill.userData.inlay || fill.name !== title || fill.userData.joint !== body.userData.joint)
+            throw Error('Wrong engraving: ' + title);
+          const metal = color === silver;
+          if (!pigments.has(color)) pigments.set(color, new T.MeshStandardMaterial({
+            color, roughness: metal ? .32 : .57, metalness: metal ? .62 : .06,
+            envMapIntensity: color < 0x555555 ? .055 : metal ? .6 : .49,
+          }));
+          fill.material = pigments.get(color);
+          body.matrix.decompose(fill.position, fill.quaternion, fill.scale);
+          const indices = g.index.array.subarray(start, start + count);
+          const xyz = new Float32Array(count * 3), normals = new Float32Array(count * 3);
+          moving(body.userData.joint, () => {
+            let carry = .5;
+            for (let j = 0; j < count; j += 3) {
+              a.fromBufferAttribute(position, indices[j]);
+              b.fromBufferAttribute(position, indices[j + 1]);
+              c.fromBufferAttribute(position, indices[j + 2]);
+              a.toArray(xyz, j * 3); b.toArray(xyz, j * 3 + 3); c.toArray(xyz, j * 3 + 6);
+              for (let k = 0; k < 3; k++) p.fromBufferAttribute(normal, indices[j + k]).toArray(normals, (j + k) * 3);
+              // Stratify the point layer over the recessed floor, including small cutouts and curved scales.
+              b.sub(a); c.sub(a);
+              carry += p.crossVectors(b, c).length() * 14;
+              while (carry >= 1) {
+                const u = Math.sqrt(rand()), v = rand();
+                p.copy(a).addScaledVector(b, u * (1 - v)).addScaledVector(c, u * v).applyMatrix4(body.matrix);
+                point(p.x, p.y, p.z, color < 0x555555 ? silver : color, 2);
+                carry--;
+              }
+            }
+          });
+          fill.geometry.setAttribute('position', new T.BufferAttribute(xyz, 3));
+          fill.geometry.setAttribute('normal', new T.BufferAttribute(normals, 3));
+          fill.userData.depth = depth;
+        }
+      }
+    }
+    if (engraved) fitLegends([...solid.children, ...assembly.children]);
+    // Sample triangles in Blender; only the packed vertex data is decoded here.
+    const particleGeometry = new T.BufferGeometry();
+    const packet = Uint8Array.from(atob(Z63_POINTS), (c) => c.charCodeAt(0));
+    if (!packet.length || packet.length % 10) throw Error("Invalid Z6III point cloud");
+    const data = new DataView(packet.buffer),
+      count = packet.length / 10;
+    const field = new Float32Array(count * 3),
+      normals = new Int8Array(count * 3),
+      properties = new Uint8Array(count * 2);
+    for (let i = 0; i < count; i++) {
+      for (let j = 0; j < 3; j++) {
+        field[i * 3 + j] = data.getInt16(i * 10 + j * 2, true) / 128;
+        normals[i * 3 + j] = data.getInt8(i * 10 + 6 + j);
+      }
+      properties[i * 2] = packet[i * 10 + 9];
+      properties[i * 2 + 1] = Math.floor(rand() * 256);
+    }
+    if (bareLens) {
+      // The index keeps the packed offsets used for zoom and dismount animation intact.
+      const [start, n] = Z63_RANGES.Hood;
+      const indices = Uint32Array.from({length: count - n}, (_, i) => i < start ? i : i + n);
+      particleGeometry.setIndex(new T.BufferAttribute(indices, 1));
+    }
+    particleGeometry.setAttribute("position", new T.BufferAttribute(field, 3));
+    particleGeometry.setAttribute("normal", new T.BufferAttribute(normals, 3, true));
+    particleGeometry.setAttribute("detail", new T.BufferAttribute(properties, 2));
+    const pixelSize = { value: 1 };
+    const surface = new T.Points(
+      particleGeometry,
+      new T.ShaderMaterial({
+        transparent: true,
+        depthWrite: false,
+        uniforms: { pixelSize },
+        vertexShader: `
+        attribute vec2 detail;
+        uniform float pixelSize;
+        varying vec4 colour;
+        void main(){
+          float grain=detail.y/255.;
+          vec3 n=normalize(normalMatrix*normal);
+          vec4 p=modelViewMatrix*vec4(position,1.);
+          float f=dot(n,normalize(-p.xyz));
+          float rim=pow(clamp(1.-abs(f),0.,1.),1.76);
+          float key=dot(n,normalize(vec3(-.45,.8,.4)));
+          float light=.115+.51*smoothstep(-.52,.97,key);
+          vec3 tint=mix(vec3(.49,.60,.72),vec3(.97,.985,1.),clamp(light+rim,0.,1.));
+          float energy=(.68+.48*grain)*(light+rim*.80);
+          if(detail.x==1.){tint=vec3(1.,.083,.12);energy=1.;}
+          if(detail.x==2.){
+            tint=vec3(.42,.83,.89);energy*=.9;
+            if(position.z>104.){
+              vec2 q=position.xy/29.+.21*vec2(modelViewMatrix[0].z,modelViewMatrix[1].z);
+              float arc=dot(normalize(q),vec2(-.68,.73));
+              energy+=smoothstep(.35,.87,arc)*.82;
+              if(arc<-.7)tint=vec3(.75,.62,.93);
+            }
+          }
+          if(detail.x==3.)energy*=1.45;
+          if(detail.x==4.)energy*=.4;
+          if(detail.x==5.)energy*=.62;
+          if(detail.x==6.){
+            float relief=sin(position.y*6.5+5.*grain)*cos(4.8*position.x+2.1*position.z);
+            energy*=.89+.19*relief+.38*rim;
+          }
+          if(detail.x==7.)energy*=1.03+.26*rim;
+          if(detail.x==8.){tint=vec3(1.,.73,.27);energy=1.;}
+          if(detail.x==9.){
+            float reflection=.5+.5*sin((position.x+position.y)*.19);
+            tint=mix(vec3(.25,.54,.94),vec3(.43,.89,.62),reflection);
+            energy*=.85;
+          }
+          colour=vec4(tint,clamp(energy,0.,1.));
+          gl_PointSize=max(1.,pixelSize*(.309+.21*grain+.165*rim)*${camera.position.z.toFixed(1)}/(-p.z));
+          p.z += detail.x == 4. ? .04 : .47;
+          gl_Position=projectionMatrix*p;
+        }`,
+        fragmentShader: `
+        varying vec4 colour;
+        void main(){
+          float r=length(gl_PointCoord-.5);
+          gl_FragColor=vec4(colour.rgb,colour.a*(1.-smoothstep(.17,.50,r)));
+        }`,
+      }),
+    );
+    surface.position.copy(solid.position);
+    model.add(surface);
+    if (!layers.every((a) => a.every(Number.isFinite))) throw Error("Invalid particle position");
+    const clouds = layers.map((arr, i) => {
+      let g = new T.BufferGeometry();
+      g.setAttribute("position", new T.Float32BufferAttribute(arr, 3));
+      g.setAttribute("color", new T.Float32BufferAttribute(colors[i], 3));
+      let m = new T.PointsMaterial({
+        vertexColors: true,
+        transparent: true,
+        opacity: [0.58, 0.92, 1][i],
+        sizeAttenuation: false,
+        depthWrite: false,
+      });
+      m.onBeforeCompile = (s) => {
+        s.vertexShader = s.vertexShader.replace(
+          "#include <project_vertex>",
+          "#include <project_vertex>\nmvPosition.z+=" + (i === 2 ? ".035" : ".43") + ";gl_Position=projectionMatrix*mvPosition;",
+        );
+        s.fragmentShader = s.fragmentShader.replace(
+          "#include <color_fragment>",
+          "if(distance(gl_PointCoord,vec2(.5))>.5)discard;\n#include <color_fragment>",
+        );
+      };
+      let p = new T.Points(g, m);
+      p.position.copy(solid.position);
+      p.renderOrder = 2;
+      p.visible = i !== 2;
+      model.add(p);
+      return p;
+    });
+    let yaw = 0.705,
+      pitch = 0.315,
+      zoom = 1,
+      playing = !matchMedia("(prefers-reduced-motion: reduce)").matches,
+      phase = 0,
+      last = 0,
+      frame = 0;
+    function draw(videoFrame = false) {
+      renderer.shadowMap.autoUpdate = false;
+      if (videoFrame !== true) renderer.shadowMap.needsUpdate = true;
+      model.rotation.set(pitch, yaw + 0.2 * Math.sin(phase), 0, "XYZ");
+      if (service?.layer === 'explode') service.explosion.orient(model);
+      if (focusPoint)
+        model.position.copy(localFocus.copy(focusPoint).applyQuaternion(model.quaternion)).negate();
+      else model.position.set(0, cut ? 0 : 6, 0);
+      if (service?.active) {
+        model.position.x += service.offsetX;
+        model.position.y += service.offset;
+      }
+      renderer.render(scene, camera);
+      service?.guide?.project();
+    }
+    function resize() {
+      const { clientWidth: w, clientHeight: h } = document.documentElement;
+      const d = Math.min(devicePixelRatio, 2),
+        scale =
+          (service?.active ? service.scale(w,h) : cut ? Math.min(w / sectionWidth, h / 156) : Math.min(w / 289, h / (205 + 90 * Math.sin(pitch) ** 2))) *
+          zoom;
+      if (renderer.getPixelRatio() !== d) renderer.setPixelRatio(d);
+      if (canvas.clientWidth !== w || canvas.clientHeight !== h) renderer.setSize(w, h);
+      camera.aspect = w / h;
+      camera.fov = (360 / PI) * Math.atan(h / (2 * scale * camera.position.z));
+      camera.updateProjectionMatrix();
+      const grain = mechanics.state.evf ? Math.min(scale, 19) : scale;
+      pixelSize.value = d * grain;
+      // PointsMaterial already applies the device pixel ratio. Size the strokes once in CSS pixels.
+      clouds.forEach((p, i) => p.material.size = Math.max(1, grain * [.27, .36, .201][i]));
+      draw();
+    }
+    function animate(t) {
+      if (!playing) return;
+      phase += Math.min(60, t - last) * 0.00042;
+      last = t;
+      draw();
+      frame = requestAnimationFrame(animate);
+    }
+    function play(v) {
+      playing = v;
+      spin.textContent = v ? "暂停" : "播放";
+      cancelAnimationFrame(frame);
+      if (v) frame = requestAnimationFrame(animate);
+    }
+    spin.onclick = () => { mechanics.finder(false); play(!playing); };
+    let sectionWidth = 160, cut = false,
+      focusPoint = null,
+      studio, service;
+    const localFocus = new T.Vector3();
+    const parts = [...solid.children, ...assembly.children];
+    if (engraved) {
+      installZ63Fasteners(T,solid,parts);
+      installLensService(T,solid,parts,flangeZ);
+    }
+    for (const m of parts) {
+      if (bareLens && m.userData.joint === 'Hood') m.visible = false;
+      m.userData.ink = m.material;
+      if (!m.userData.finish && !m.userData.inlay && !m.material.map && !m.userData.ior && !m.userData.circuit) {
+        const c = m.material.color?.getHex();
+        m.userData.finish =
+          m.parent === assembly
+            ? "dark"
+            : c === silver
+              ? "alloy"
+              : c === ink
+                ? "dark"
+                : c === rubber
+                  ? "rubber"
+                  : c === 0xd6162a
+                    ? "red"
+                    : c === 0xee2c22
+                      ? "record"
+                      : m.userData.grooves
+                        ? "wheel"
+                        : m.geometry.type === "LatheGeometry" || c === black
+                          ? "control"
+                          : "poly";
+      }
+    }
+    function view(a, b, x, y, z, mag = 1) {
+      lcdZoom.setAttribute("aria-pressed", "false");
+      focusPoint = x === undefined ? null : new T.Vector3(x, y, z).add(solid.position);
+      play(false);
+      yaw = a;
+      pitch = b;
+      zoom = mag;
+      phase = 0;
+      resize();
+    }
+    function inspect(...args) {
+      mechanics.finder(false, false);
+      if (cut || service?.active) setMode(false);
+      view(...args);
+    }
+    const mechanics = createMechanics(T, parts, surface, clouds, owners, Z63_RANGES, hinge, displays, zoomStops, portCovers, iris);
+    service = createServiceView(T,model,solid,parts);
+    reset.onclick = () => {
+      mechanics.reset();
+      inspect(0.705, 0.315);
+    };
+    gripView.onclick = () => inspect(1.07, 0.675, -59, 11, -4, 1.68);
+    viewTop.onclick = () => inspect(PI, 1.36, -16, 27, -12, 1.56);
+    fnDetail.onclick = () => inspect(.31, .035, -41, -9, 3, 4.36);
+    releaseDetail.onclick = () => inspect(-.48, .18, 43, 0, 3, 5.32);
+    headOn.onclick = () => mechanics.state.detached ? inspect(0, 0, -16, 7, 0, 1.64) : inspect(0.04, 0.025);
+    viewRear.onclick = () => {
+      mechanics.frameScreen(mechanics.state.screen > 0.01);
+      hint.textContent = '点目镜进入取景器　·　点屏框翻转';
+    };
+    viewPorts.onclick = () => mechanics.inspectPorts();
+    viewSlots.onclick = () => mechanics.inspectBay("Card door");
+    viewBattery.onclick = () => mechanics.inspectBay("Battery door");
+    let priorMode, pausedGuide;
+    function leaveService() {
+      if (service.active) setMode(...priorMode, null, true);
+    }
+    function setMode(pure, inside = false, layer = null, restoring = false) {
+      if (layer && !service.active) priorMode = [surface.visible, cut];
+      pausedGuide = layer==='explode' && service.layer==='guide' ? [service.guide.onLens,service.guide.index] : null;
+      openGuide.textContent = pausedGuide ? '返回教程' : '拆解教程';
+      const real = !pure && !inside;
+      mechanics.cancel();
+      if (inside || layer) mechanics.finder(false, false);
+      if (!layer) service.close();
+      bodyInside.setAttribute('aria-pressed',Boolean(layer) && layer !== 'guide' && layer !== 'explode');
+      explodeKit.setAttribute('aria-pressed',layer === 'explode');
+      explodeKit.textContent = layer === 'explode' ? '一键复原' : '一键爆炸';
+      explodeKit.title = layer === 'explode' ? '收起所有零件并返回原视图' : '展开机身与镜头的全部分件';
+      openGuide.setAttribute('aria-pressed',layer === 'guide');
+      const wasCut = cut;
+      cut = inside;
+      dots.setAttribute("aria-pressed", pure && !cut);
+      physical.setAttribute("aria-pressed", real && !layer);
+      cutaway.setAttribute("aria-pressed", cut);
+      if (real) studio ??= createStudio(T, scene, renderer, draw);
+      studio?.set(real);
+      for (const lens of glassParts) {
+        lens.material.uniforms.studioLight.value = real ? studio.panorama : null;
+        lens.material.uniforms.lit.value = Number(real);
+      }
+      document.body.classList.toggle("studio", real);
+      section.visible = cut;
+      legend.hidden = !cut;
+      solid.visible = assembly.visible = !cut && !layer;
+      surface.visible = pure;
+      clouds.forEach((p) => (p.visible = pure));
+      for (const part of parts) {
+        const { finish, ink } = part.userData;
+        part.material = real && finish ? studio.materials[finish] : ink;
+        part.material.colorWrite = !pure;
+        part.castShadow = part.receiveShadow = real && (!!finish || part.userData.inlay === true) && part.parent === solid;
+      }
+      mechanics.refresh();
+      if (!mechanics.state.evf) hint.textContent = cut ? "13 组 16 片　·　9 叶片　·　拖动焦距查看镜组移动" : "按下按钮　·　拖动拨轮　·　空白处旋转";
+      if (layer) service.open(layer);
+      else if (restoring) resize();
+      else if (cut) view(-PI / 2, 0);
+      else if (wasCut) view(0.705, 0.315);
+      else resize();
+    }
+    dots.onclick = () => setMode(true);
+    physical.onclick = () => setMode(false);
+    cutaway.onclick = () => setMode(false, true);
+    bodyInside.onclick = () => service.active && !['guide','explode'].includes(service.layer) ? leaveService() : setMode(false, false, 'inside');
+    explodeKit.onclick = () => service.layer === 'explode' ? service.explosion.restore() :
+      openExplosion(service.layer==='guide'&&service.guide.onLens?'lens':null);
+    openGuide.onclick = () => {
+      if(service.layer==='guide') return leaveService();
+      const lensView=service.layer==='explode'&&['lens','barrel','lensBoard','glass'].includes(service.explosion.region);
+      const resume=pausedGuide || (lensView ? [true,0] : null);
+      setMode(false,false,'guide');
+      if(resume) service.guide.lesson(...resume);
+    };
+    function openExplosion(region) {
+      setMode(false,false,'explode');
+      if(region) Array.from(blastNav.children).find(b=>b.dataset.region===region)?.click();
+    }
+    guideOptics.onclick = () => openExplosion('glass');
+    canvas.onwheel = (e) => {
+      e.preventDefault();
+      if (!service.active && mechanics.scroll(e)) return;
+      lcdZoom.setAttribute("aria-pressed", "false");
+      zoom = T.MathUtils.clamp(zoom * Math.exp(-e.deltaY * 0.001), 0.55, 4.5);
+      resize();
+    };
+    window.onresize = () => {
+      if (mechanics.state.evf) return mechanics.frameFinder();
+      if (lcdZoom.getAttribute('aria-pressed') === 'true') mechanics.enlarge();
+      else resize();
+    };
+    setMode(true);
+    if (/^#explode(?:-[a-zA-Z]+)?$/.test(location.hash)) openExplosion(location.hash.slice(9));
+    if (/^#lens-guide(?:-\d{1,2})?$/.test(location.hash)) {
+      setMode(false,false,'guide');
+      service.guide.lesson(true,Number(location.hash.slice(12)||1)-1);
+    }
+    if (/^#guide(?:-\d{1,2})?$/.test(location.hash)) {
+      setMode(false, false, 'guide');
+      if (location.hash.includes('-')) service.guide.go(Number(location.hash.slice(7))-1);
+    }
+    if (["#inside", "#board", "#board-front", "#thermal", "#imager", "#finder-core", "#top-core", "#back-core", "#body-core"].includes(location.hash)) {
+      setMode(false, false, location.hash.slice(1).split('-')[0]);
+      if (location.hash === '#board-front') serviceFlip.click();
+    }
+    if (["#mount", "#menu", "#setup", "#live", "#evf", "#fn", "#release", "#grip", "#studio", "#kit", "#roof", "#shoulder", "#right-shoulder", "#dial", "#card", "#buttons", "#ports", "#eyepiece", "#slots", "#battery", "#screen", "#stowed", "#monitor", "#top", "#m6ga"].includes(location.hash)) {
+      physical.click();
+      if (location.hash === "#menu" || location.hash === "#setup") menuToggle.click();
+      if (location.hash === "#setup") mechanics.showSetup();
+      if (location.hash === "#live") { viewRear.click(); mechanics.power(true); }
+      if (location.hash === "#mount") mechanics.exchange();
+      if (location.hash === "#evf") { viewRear.click(); mechanics.finder(true); }
+      if (location.hash === "#fn") fnDetail.click();
+      if (location.hash === "#release") releaseDetail.click();
+      if (location.hash === "#monitor") viewRear.click();
+      if (location.hash === "#top") { viewTop.click(); mechanics.power(true); }
+      if (location.hash === "#m6ga") { inspect(3.32, 1.23, -51, 34, -10, 2.83); mechanics.power(true); }
+      if (location.hash === "#screen") { mechanics.power(true); mechanics.flip(true); }
+      if (location.hash === "#stowed") { viewRear.click(); mechanics.flip(false, false, true); }
+      if (location.hash === "#buttons") inspect(3.04, 0.12, -20, -1, -46, 1.93);
+      if (location.hash === "#ports") viewPorts.click();
+      if (location.hash === "#eyepiece") inspect(-2.45, .185, 13.76, 36.25, -46.29, 4.54);
+      if (location.hash === "#slots") viewSlots.click();
+      if (location.hash === "#battery") viewBattery.click();
+      if (location.hash === "#dial") inspect(PI, 1.545, 34.5, 36, -21.33, 4.5);
+      if (location.hash === "#card") inspect(1.75, 0.115, -78, -1, -10, 1.77);
+      if (location.hash === "#kit") inspect(-.353, .29, 1.4, 5.24, 36.32, 1.18);
+      if (location.hash === "#grip") gripView.click();
+      if (location.hash === "#roof") inspect(-0.66, 0.47, 1, 39, -14, 2.45);
+      if (location.hash === "#shoulder") inspect(-2.16, 0.285, 34, 25, -38, 3.5);
+      if (location.hash === "#right-shoulder") inspect(2.41, .246, -44.6, 25.9, -40.86, 3.98);
+    }
+    resize();
+    play(playing);
+  </script>
+</html>

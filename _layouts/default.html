@@ -35,7 +35,8 @@
       <a href="{{ '/' | relative_url }}"{% if nav_id == 'stable' %} aria-current="page"{% endif %} data-nav="stable">首页</a>
       <a href="{{ '/progress/' | relative_url }}"{% if nav_id == 'progress' %} aria-current="page"{% endif %} data-nav="progress">功能进度</a>
       <a href="{{ '/installer/' | relative_url }}"{% if nav_id == 'installer' %} aria-current="page"{% endif %} data-nav="installer">安装器</a>
-      <a href="{{ '/guides/' | relative_url }}"{% if nav_id == 'guides' %} aria-current="page"{% endif %} data-nav="guides">教程与文档</a>
+      <a href="{{ '/simulator/' | relative_url }}"{% if nav_id == 'simulator' %} aria-current="page"{% endif %} data-nav="simulator">模拟器</a>
+      <a href="{{ '/guides/' | relative_url }}"{% if nav_id == 'guides' %} aria-current="page"{% endif %} data-nav="guides">教程</a>
       <a href="{{ '/about/' | relative_url }}"{% if nav_id == 'about' %} aria-current="page"{% endif %} data-nav="about">关于</a>
     </nav>
     {% if layout.nav_id or page.layout == 'about' %}<i class="doc-progress" aria-hidden="true"></i>{% endif %}
