@@ -170,7 +170,7 @@ export async function inspectRoot(handle) {
   }
   const entries = await root.list();
   const has = (pattern) => entries.some((e) => pattern.test(e.name));
-  const known = has(/^(DCIM|NIKON|FENESTRA)$/i) || has(/^SAPPLED.*\.BIN$/i);
+  const known = has(/^(DCIM|NIKON|FENESTRA)$/i) || has(/^SAPP.*\.BIN$/i);
   const visible = entries.filter((e) => !e.name.startsWith('.') && !/^(System Volume Information|\$RECYCLE\.BIN)$/i.test(e.name));
   if (has(/^(Windows|Program Files|Users|Applications|Library|etc|usr)$/i)) {
     fail('system-volume', '这看起来是电脑的系统盘，不能当作存储卡');

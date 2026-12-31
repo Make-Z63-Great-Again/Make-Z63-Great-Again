@@ -4,7 +4,7 @@
 
 import { read, sameName, stat } from './card.js';
 import * as txn from './txn.js';
-import { SAPPLED } from './txn.js';
+import { SAPP_FILE } from './txn.js';
 import { fail, sha256hex } from './util.js';
 
 /** 站内的 SAPP（`assets/packages/sapp`）。换文件时 SHA-256 一起改。 */
@@ -24,7 +24,7 @@ export async function verify(image) {
   return image;
 }
 
-/** 返回 `{files, ready}`。`ready`：恰好一个启动文件，名为 `SAPPLED.BIN`，且与站内的一致。 */
+/** 返回 `{files, ready}`。`ready`：恰好一个启动文件，名为 `SAPPM6GAPBC.bin`，且与站内的一致。 */
 export async function inspect(card) {
   const files = [];
   for (const entry of await card.root.list()) {
@@ -34,20 +34,20 @@ export async function inspect(card) {
     files.push({ name: entry.name, bytes, current });
   }
   const [one] = files;
-  return { files, ready: files.length === 1 && one.current && sameName(one.name, SAPPLED) };
+  return { files, ready: files.length === 1 && one.current && sameName(one.name, SAPP_FILE) };
 }
 
-/** 制卡：写入 `SAPPLED.BIN`。其他启动文件改名为 `PARK*.BIN`，不删除。 */
+/** 制卡：写入 `SAPPM6GAPBC.bin`。其他启动文件改名为 `PARK*.BIN`，不删除。 */
 export async function makeCard(card, image) {
   await verify(image);
   const before = await inspect(card);
   if (before.ready) return { backup: null, changed: [] };
   const { receipt } = await txn.run(card, 'sapp', async (t) => {
     for (const file of before.files) {
-      if (file.current && sameName(file.name, SAPPLED)) continue;
+      if (file.current && sameName(file.name, SAPP_FILE)) continue;
       await t.rename(card.root, file.name, await freeParkName(card));
     }
-    await t.put(card.root, SAPPLED, image);
+    await t.put(card.root, SAPP_FILE, image);
     if (!(await inspect(card)).ready) fail('verify-failed', '写入后复查未通过');
   });
   return receipt;

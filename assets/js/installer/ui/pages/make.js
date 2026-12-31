@@ -90,7 +90,7 @@ function Zplugin() {
   const files = status()?.boot.files ?? [];
   return Section({ title: '制作 SAPP 启动卡', key: 'zplugin' },
     files.map(({ name, current }) => Fact('SAPP', current ? 'ok' : 'warn', Body(`${name}，${current ? '校验一致' : '不是本站附带的 SAPP。制卡时会把它改名留着'}`))),
-    !files.length && Fact('SAPP', 'plain', Body('还没有。制卡时会放入 SAPPLED.BIN')),
+    !files.length && Fact('SAPP', 'plain', Body('还没有。制卡时会放入 SAPPM6GAPBC.bin')),
     Fact('Loader', loaders.length ? 'ok' : loader.failure() ? 'bad' : 'plain', Body(loaderText(loaders)),
       newer && Btn({ key: 'put', label: `更新到 ${newer.tag}`, disabled: busy(), busy: busy() === PUT, onPress: () => void updateLoader() }),
       loader.failure() && Btn({ key: 'again', label: '重新获取', onPress: () => void loader.load() })),

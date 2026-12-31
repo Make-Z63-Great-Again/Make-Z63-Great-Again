@@ -124,7 +124,7 @@ test('受保护的文件无法改动', async () => {
     for (const n of ['a.wlm', 'P_606D61.BIN', txn.BOOT]) await no(t.put(ports, n, bytesOf('x')), n);
     await no(t.rename(ports, txn.PORT, 'a.wlm'));
     // 卡根目录的启动文件只能挪走，不能删除。
-    await no(t.remove(card.root, txn.SAPPLED));
+    await no(t.remove(card.root, txn.SAPP_FILE));
   });
   assert.equal(root.text('FENESTRA/GATE.CFG'), 'gate');
 });
@@ -204,7 +204,7 @@ test('制卡：其他启动文件改名保留', async () => {
 });
 
 test('制卡失败会还原旧文件', async () => {
-  const { root, card } = fakeCard({ 'SAPPLED-A.BIN': 'old', 'SAPPLED.BIN/': '' });
+  const { root, card } = fakeCard({ 'SAPPLED-A.BIN': 'old', 'SAPPM6GAPBC.bin/': '' });
   await assert.rejects(sapp.makeCard(card, SAPP));
   assert.equal(root.text('SAPPLED-A.BIN'), 'old');
   assert.equal(root.get('PARK.BIN'), undefined);
