@@ -1,4 +1,4 @@
-# 「关于」页的合影和名单。areas 是这个人在合影（1024×684）里的位置：x y 宽 高，可以有几块。
+# 「关于」页合影里的人。areas 是这个人在合影（1024×684）里的位置：x y 宽 高，可以有几块。
 # T.hiery 是灯、窗户和窗里的长颈鹿。
 - { id: ying, name: Ying, full: 樱, github: ran-ying, site: "https://rany.ing", site_name: rany.ing, note: 牛逼，破解了相机不打原神, color: "#2dd4bf", areas: [[767, 280, 215, 354]] }
 - { id: nezuko, name: Nezuko, github: OniNezuko, note: 一般人, color: "#f59e0b", areas: [[56, 280, 169, 352]] }

@@ -1,24 +1,20 @@
-<section class="wrap team" data-team>
-  <h2>我们</h2>
-  <div class="team-body">
-    <div class="team-photo">
-      <img src="{{ '/assets/images/about/cabin.jpg' | relative_url }}" width="1024" height="684" alt="像素画：大家围坐在木屋的圆桌旁喝茶">
-      {%- for p in site.data.team %}{% for a in p.areas %}
-      <button type="button" class="team-spot{% if p.front %} is-front{% elsif p.back %} is-back{% endif %}" data-person="{{ p.id }}" aria-label="{{ p.name | escape }}"{% unless forloop.first %} tabindex="-1" aria-hidden="true"{% endunless %} style="--c:{{ p.color }};left:{{ a[0] | times: 100.0 | divided_by: 1024 }}%;top:{{ a[1] | times: 100.0 | divided_by: 684 }}%;width:{{ a[2] | times: 100.0 | divided_by: 1024 }}%;height:{{ a[3] | times: 100.0 | divided_by: 684 }}%">{% if forloop.first %}<span>{{ p.name | escape }}</span>{% endif %}</button>
-      {%- endfor %}{% endfor %}
+<section class="team" aria-label="成员" data-team>
+  <img class="team-photo" src="{{ '/assets/images/about/cabin.jpg' | relative_url }}" width="1024" height="684" alt="像素画：大家围坐在木屋的圆桌旁喝茶">
+  {%- for p in site.data.team %}
+  <div data-person="{{ p.id }}" style="--c:{{ p.color }}">
+    {%- for a in p.areas %}
+    <button type="button" class="team-spot{% if p.front %} is-front{% elsif p.back %} is-back{% endif %}" aria-label="{{ p.name | escape }}"{% unless forloop.first %} tabindex="-1" aria-hidden="true"{% endunless %} style="left:{{ a[0] | times: 100.0 | divided_by: 1024 }}%;top:{{ a[1] | times: 100.0 | divided_by: 684 }}%;width:{{ a[2] | times: 100.0 | divided_by: 1024 }}%;height:{{ a[3] | times: 100.0 | divided_by: 684 }}%"></button>
+    {%- endfor %}
+    <div class="team-card">
+      <img src="{{ '/assets/images/about/' | append: p.id | append: '.webp' | relative_url }}" width="64" height="64" alt="">
+      <div>
+        <p class="team-name"><b>{{ p.name | escape }}</b>{% if p.full %}<span>{{ p.full | escape }}</span>{% endif %}</p>
+        <p class="team-note">{{ p.note | escape }}</p>
+        <p class="team-links"><a href="https://github.com/{{ p.github }}">@{{ p.github }}</a>{% if p.site %}<a href="{{ p.site }}">{{ p.site_name | escape }}</a>{% endif %}</p>
+      </div>
     </div>
-    <ul class="team-list">
-      {%- for p in site.data.team %}
-      <li id="{{ p.id }}" data-person="{{ p.id }}" style="--c:{{ p.color }}">
-        <img src="{{ '/assets/images/about/' | append: p.id | append: '.webp' | relative_url }}" width="56" height="56" alt="" loading="lazy">
-        <div>
-          <p class="team-name"><b>{{ p.name | escape }}</b>{% if p.full %}<span>{{ p.full | escape }}</span>{% endif %}</p>
-          <p class="team-note">{{ p.note | escape }}</p>
-          <p class="team-links"><a href="https://github.com/{{ p.github }}">@{{ p.github }}</a>{% if p.site %}<a href="{{ p.site }}">{{ p.site_name | escape }}</a>{% endif %}</p>
-        </div>
-      </li>
-      {%- endfor %}
-    </ul>
   </div>
+  {%- endfor %}
+  <p class="team-hint">点一下画里的人</p>
 </section>
 <script src="{{ '/assets/js/team.js' | relative_url }}" defer></script>
