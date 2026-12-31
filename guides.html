@@ -5,7 +5,7 @@ nav_id: guides
 permalink: /guides/
 ---
 {% assign loader = site.loader | where: "is_readme", true | first %}
-{% assign z63rt  = site.Z63RT  | where: "is_readme", true | first %}
+{% assign m6ga   = site.M6GA   | where: "is_readme", true | first %}
 {% assign ordered   = site.guides | where_exp: "g", "g.order" | sort: "order" %}
 {% assign unordered = site.guides | where_exp: "g", "g.order == nil" %}
 {% assign guides = ordered | concat: unordered %}
@@ -17,10 +17,10 @@ permalink: /guides/
 
 <div class="wrap">
   <ul class="guide-list">
-    {% if z63rt %}
-    <li><a href="{{ z63rt.url | relative_url }}">
-      <strong>{{ z63rt.plain_title | default: z63rt.title | escape }}</strong>
-      <span class="feature-text">怎样把 Z63RT 放进存储卡，五个功能分别在哪里打开。</span>
+    {% if m6ga %}
+    <li><a href="{{ m6ga.url | relative_url }}">
+      <strong>{{ m6ga.plain_title | default: m6ga.title | escape }}</strong>
+      <span class="feature-text">现在能装哪些插件，装好后在相机的哪个菜单里打开。</span>
       <span class="who">Z6III 用户</span>
     </a></li>
     {% endif %}

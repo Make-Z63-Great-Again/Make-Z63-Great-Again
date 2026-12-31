@@ -5,15 +5,14 @@ nav_id: installer
 permalink: /installer/manual/
 ---
 {% assign loader = site.loader | where: "is_readme", true | first %}
-{% assign z63rt = site.Z63RT | where: "is_readme", true | first %}
 {% assign m6ga = site.M6GA | where: "is_readme", true | first %}
 <div class="wrap installer-switch">
-  <p class="lead">这一页用于手动刷写启动器，以及管理 Z63RT 稳定版。安装 Fenestra 和插件，或者想让网页代劳这些步骤，请用<a href="{{ '/installer/' | relative_url }}">在线安装器</a>。</p>
+  <p class="lead">这一页给想自己动手的人看：怎样手动写入启动器，怎样自己把文件复制到存储卡。想让网页代劳，请用<a href="{{ '/installer/' | relative_url }}">在线安装器</a>。</p>
 </div>
 <div class="wrap features installer-columns">
   <section>
     <h2>启动器</h2>
-    <p>启动器是写进相机固件的一小段程序。每次开机，它都会到存储卡上查找并加载功能包。通常只需安装一次，以后更换兼容的功能包时，只要更新卡上的文件。</p>
+    <p>启动器是写进相机固件的一小段程序。每次开机，它都会到存储卡上查找并加载功能文件。通常只需安装一次，以后换功能时，只要更新卡上的文件。</p>
     {% if loader %}
     <div class="prose installer-release">
       <h3>M6GA-Loader {{ loader.version | escape }}</h3>
@@ -32,7 +31,7 @@ permalink: /installer/manual/
         <div class="installer-panel" role="tabpanel" id="panel-loader-2" aria-labelledby="tab-loader-2" data-tab-panel="loader-2" hidden></div>
 
         <template data-tab-template="loader-1">
-          <p class="installer-note"><strong>说明：</strong><code>M6GA-Loader v0.1.5</code> 目前仅提供 ZFlashKit 用的 <code>.zplugin</code>。使用本“原厂升级”方式时，请从下方按钮下载 <code>v0.1.4</code> 的 <code>z63-c201.z63diff</code>（启动、双卡与热恢复行为一致，仅不含 Loader 版本号透传）。</p>
+          <p class="installer-note"><strong>先看这里：</strong>用差分合成的升级包还没有在真机上试过升级，建议优先用<a href="{{ '/installer/#flash' | relative_url }}">在线安装器</a>或方式二。</p>
           <p><strong>准备物品与说明</strong>：</p>
           <ul>
             <li>电脑（需安装 Python 3.11 或更高版本，仅使用标准库，无需额外安装依赖）。</li>
@@ -52,20 +51,20 @@ permalink: /installer/manual/
               <pre><code>py -3 loader.py apply --profile profiles/z63-c201.toml --original Z6_3_0201.bin --patch z63-c201.z63diff --output restored/Z6_3_0201.bin</code></pre>
             </li>
             <li>
-              <p><strong>核对 SHA-256 校验值</strong>：命令会自动校验原版文件、差分包和合成结果，请确认终端输出的 <code>modified_sha256</code> 与下列 <code>v0.1.4</code> 预期值完全一致（任一项不符请立即停止使用）：</p>
+              <p><strong>核对 SHA-256 校验值</strong>：命令会自动校验原版文件、差分包和合成结果，请确认终端输出的 <code>modified_sha256</code> 与下列 <code>{{ loader.version | escape }}</code> 预期值完全一致（任一项不符请立即停止使用）：</p>
               <ul>
                 <li>原厂 <code>Z6_3_0201.bin</code>：<code>2369c01dcc194c1b9517e91ad2ee8bab8ff03cf52635473404ce8553b59ce131</code></li>
-                <li><code>z63-c201.z63diff</code>：<code>f3f0c5e77057a65427d1f4ba57158cf1e38ab2ae84ce9e6f32610aabe7c2b6c8</code></li>
-                <li>合成后 <code>restored/Z6_3_0201.bin</code>：<code>9b1c423e55e84b3fe711c6e8616dd688e4d50b97ff9f5b2e8c4ae9baf9de974f</code></li>
+                <li><code>z63-c201.z63diff</code>：<code>aaef17fb1d1341ef9e67e6844184e3fdd068922d8ef54535f652ee2dc3171b8c</code></li>
+                <li>合成后 <code>restored/Z6_3_0201.bin</code>：<code>6ce6e3019eabac1a7f4173f0a52c91ddfcb36e329bfb4fd06d016718de1bc51a</code></li>
               </ul>
               <p class="installer-note"><strong>切勿将 <code>z63-c201.z63diff</code> 直接拷进存储卡交给相机升级。</strong></p>
             </li>
             <li>
-              <p><strong>在相机上完成原厂方式升级</strong>：将合成后的 <code>restored/Z6_3_0201.bin</code> 复制到 SD 卡或 CFB 卡<strong>根目录</strong>（文件名保持为 <code>Z6_3_0201.bin</code>）。把卡插入相机开机，进入 <code>设定菜单 → 固件版本 → 更新</code>，按屏幕提示确认并等待进度走完提示完成；关机后可删掉卡根目录的 <code>Z6_3_0201.bin</code>，然后继续按右侧步骤安装功能包。</p>
+              <p><strong>在相机上完成原厂方式升级</strong>：将合成后的 <code>restored/Z6_3_0201.bin</code> 复制到 SD 卡或 CFB 卡<strong>根目录</strong>（文件名保持为 <code>Z6_3_0201.bin</code>）。把卡插入相机开机，进入 <code>设定菜单 → 固件版本 → 更新</code>，按屏幕提示确认并等待进度走完提示完成；关机后可删掉卡根目录的 <code>Z6_3_0201.bin</code>，然后继续制作存储卡。</p>
             </li>
           </ol>
           <div class="actions installer-actions">
-            {% if loader.diff_release_url or loader.release_url %}<a class="btn" href="{{ loader.diff_release_url | default: loader.release_url | escape }}">获取 M6GA-Loader {{ loader.diff_version | default: loader.version | escape }} ↗</a>{% endif %}
+            {% if loader.release_url %}<a class="btn" href="{{ loader.release_url | escape }}">获取 M6GA-Loader {{ loader.version | escape }} ↗</a>{% endif %}
           </div>
         </template>
 
@@ -74,7 +73,7 @@ permalink: /installer/manual/
           <ul>
             <li>电脑（macOS 或 Windows）。</li>
             <li>尼康 Z6III 相机（<strong>电池充满电</strong>，且当前固件<strong>必须是原厂 <code>C2.01</code> 版本</strong>；若不是 <code>C2.01</code>，请先按尼康官方方式升级到 <code>C2.01</code>）。</li>
-            <li><strong>CFexpress Type B（CFB）内存卡一张</strong>（服务模式启动卡必须使用 CFB 卡，请提前备份卡内数据；日常加载功能包时支持 A 槽 CFB 优先、B 槽 SD 回退）。</li>
+            <li><strong>CFexpress Type B（CFB）内存卡一张</strong>（服务模式启动卡必须使用 CFB 卡，请提前备份卡内数据；日常加载功能时支持 A 槽 CFB 优先、B 槽 SD 回退）。</li>
             <li>CFB 读卡器与支持数据传输的 USB-C 数据线（确认接口适配，建议直连电脑接口而非不稳定扩展坞）。</li>
           </ul>
           <ol>
@@ -82,7 +81,7 @@ permalink: /installer/manual/
               <p><strong>下载并安装 ZFlashKit 与启动器插件</strong>：</p>
               <ul>
                 <li>前往 <a href="https://github.com/AnyZcam/ZFlashKit/releases/tag/v0.2.2" target="_blank" rel="noopener">ZFlashKit v0.2.2</a> 下载并安装对应系统版本（macOS 选 <code>zflashkit-0.2.2.dmg</code>，Windows 选 <code>zflashkit-setup-0.2.2-amd64.exe</code>）。</li>
-                <li>点击下方“获取 M6GA-Loader ↗”进入发布页，下载 <code>z63-ultra-c201-loader.zplugin</code>（SHA-256：<code>8f5e070bd0f12ee5d7ea84c091cfe9ceee511f6b0028c5120395472edc88ed61</code>）。</li>
+                <li>点击下方“获取 M6GA-Loader ↗”进入发布页，下载 <code>z63-ultra-c201-loader.zplugin</code>（SHA-256：<code>51e061e94ec410514b989c40e768634d049d203fa39dd85da9a8c7a568f23f33</code>）。</li>
               </ul>
             </li>
             <li>
@@ -122,7 +121,7 @@ permalink: /installer/manual/
                 <li>在 Z6III 信息页点击底部的 <strong>安装</strong>。</li>
                 <li>在“安装”页找到“或使用这台电脑上的 .zplugin 文件”，点击 <strong>浏览文件…</strong>，选择下载好的 <code>z63-ultra-c201-loader.zplugin</code>。</li>
                 <li>核对“开始之前”的 4 项检查全部通过后，勾选左下角 <strong>“相机已充好电，我会让相机保持连接并保持开机”</strong>，点击 <strong>开始安装</strong>（写入过程切勿断电或拔线）。</li>
-                <li>出现绿色对勾“<strong>插件已安装</strong>”后点击 <strong>好</strong>，随后<strong>拔掉相机电池并重新装回电池</strong>再开机，即可按右侧步骤安装功能包。</li>
+                <li>出现绿色对勾“<strong>插件已安装</strong>”后点击 <strong>好</strong>，随后<strong>拔掉相机电池并重新装回电池</strong>再开机，即可制作存储卡。</li>
               </ul>
               <div class="installer-shots">
                 <figure>
@@ -155,129 +154,47 @@ permalink: /installer/manual/
     {% endif %}
   </section>
   <section>
-    <h2>功能包</h2>
-    <p>功能包是放在存储卡上的一组文件，决定相机能用哪些扩展功能，例如自定义快门声。启动器加载这些文件后，你就能在相机菜单里找到新选项。</p>
-    <div class="prose installer-release installer-card-box" data-card-manager
-         data-z63rt-version="{{ z63rt.version | escape }}"
-         data-boot-sha256="{{ z63rt.boot_bin_sha256 | escape }}"
-         data-port-sha256="{{ z63rt.port_sha256 | escape }}"
-         data-fenestra-version="{{ m6ga.beta_version | escape }}"
-         data-fenestra-boot-sha256="{{ m6ga.beta_boot_bin_sha256 | escape }}"
-         data-fenestra-port-sha256="{{ m6ga.beta_port_sha256 | escape }}">
-      <div class="installer-card-head">
-        <h3>选择存储卡</h3>
-        <span class="installer-card-name" data-card-name hidden></span>
-      </div>
-      <p class="installer-hint" data-card-intro>将 SD 卡或 CFexpress B 型卡插入读卡器连接电脑，选择存储卡根目录后即可在下方一键写入或移除功能包。</p>
-      <div class="installer-card-status" data-card-status hidden></div>
-      <p class="installer-progress" role="status" aria-live="polite" data-card-progress hidden></p>
-      <div class="actions installer-actions">
-        <button type="button" class="btn" data-card-pick>选择存储卡目录</button>
-        <button type="button" class="btn btn-quiet" data-card-refresh hidden>重新扫描</button>
-        <button type="button" class="btn btn-quiet" data-card-remove hidden>移除卡上功能包</button>
-      </div>
-    </div>
-    {% if z63rt %}
+    <h2>存储卡</h2>
+    <p>底座 Fenestra 和插件都放在存储卡的 <code>FENESTRA</code> 文件夹里。SD 卡和 CFexpress B 型卡都可以，两张都有时先读 CFexpress 卡。</p>
     <div class="prose installer-release">
-      <h3>Z63RT {{ z63rt.version | escape }}</h3>
-      <p class="installer-hint">请先装好启动器，再进行以下步骤。</p>
-      <div class="installer-section">
-        <h4>1. 安装 Boot 和 Port</h4>
-        <p class="installer-section-desc">写入 <code>BOOT.BIN</code>、<code>Z6III-C201.PORT</code> 及必需中文字库，不会覆盖已有的插件或自定义快门声。</p>
-        <div class="installer-diff-list">
-          <div class="installer-diff-row">
-            <div class="installer-diff-main">
-              <strong>BOOT</strong>
-              <code>FENESTRA/BOOT.BIN</code>
-            </div>
-            <div class="installer-diff-side">
-              <span class="installer-diff-detail" data-diff-detail="boot"></span>
-              <span class="installer-tag" data-diff-badge="boot">待选存储卡</span>
-            </div>
-          </div>
-          <div class="installer-diff-row">
-            <div class="installer-diff-main">
-              <strong>Port</strong>
-              <code>NikonRuntime/ports/Z6III-C201.PORT</code>
-            </div>
-            <div class="installer-diff-side">
-              <span class="installer-diff-detail" data-diff-detail="port"></span>
-              <span class="installer-tag" data-diff-badge="port">待选存储卡</span>
-            </div>
-          </div>
-        </div>
-        <div class="actions installer-actions">
-          <button type="button" class="btn"
-                  data-install-core
-                  data-pack-url="{{ z63rt.card_zip | relative_url }}"
-                  data-pack-sha256="{{ z63rt.card_zip_sha256 | escape }}"
-                  data-pack-version="{{ z63rt.version | escape }}">安装 Boot 和 Port</button>
-        </div>
-      </div>
-
-      <div class="installer-section">
-        <div class="installer-section-head">
-          <h4>2. 安装插件</h4>
-          <button type="button" class="installer-link-btn" data-plugin-toggle-all>全选</button>
-        </div>
-        <div class="installer-check-list">
-          <label class="installer-check-item">
-            <input type="checkbox" data-plugin-check value="shutter_sound.zmod" />
-            <span class="installer-check-body">
-              <span class="installer-check-title"><strong>换快门声</strong><code>shutter_sound.zmod</code></span>
-              <span class="installer-check-desc">设定菜单 → 照相机声音 → 类型；WAV 放 <code>NikonRuntime/DATA/shutter_sound/</code>，推荐 48 kHz 16 位单声道、不超过 1.36 秒。</span>
-            </span>
-            <span class="installer-tag" data-diff-plugin="shutter_sound.zmod">待选存储卡</span>
-          </label>
-          <label class="installer-check-item">
-            <input type="checkbox" data-plugin-check value="grid_unlock.zmod" />
-            <span class="installer-check-body">
-              <span class="installer-check-title"><strong>更多网格线</strong><code>grid_unlock.zmod</code></span>
-              <span class="installer-check-desc">拍照 <code>d17</code> / 录像 <code>g16</code> 网格类型全部解锁（含 <code>2.35:1</code> 等）。</span>
-            </span>
-            <span class="installer-tag" data-diff-plugin="grid_unlock.zmod">待选存储卡</span>
-          </label>
-          <label class="installer-check-item">
-            <input type="checkbox" data-plugin-check value="lang_switch.zmod" />
-            <span class="installer-check-body">
-              <span class="installer-check-title"><strong>切换菜单语言</strong><code>lang_switch.zmod</code></span>
-              <span class="installer-check-desc">设定菜单 → 语言（Language）解锁机内全部语言。</span>
-            </span>
-            <span class="installer-tag" data-diff-plugin="lang_switch.zmod">待选存储卡</span>
-          </label>
-          <label class="installer-check-item">
-            <input type="checkbox" data-plugin-check value="video_orient.zmod" />
-            <span class="installer-check-body">
-              <span class="installer-check-title"><strong>竖拍方向</strong><code>video_orient.zmod</code></span>
-              <span class="installer-check-desc">我的菜单 → Z63RT 中设置竖拍方向写入规则。</span>
-            </span>
-            <span class="installer-tag" data-diff-plugin="video_orient.zmod">待选存储卡</span>
-          </label>
-          <label class="installer-check-item">
-            <input type="checkbox" data-plugin-check value="qr_scan.zmod" />
-            <span class="installer-check-body">
-              <span class="installer-check-title"><strong>扫二维码</strong><code>qr_scan.zmod</code></span>
-              <span class="installer-check-desc">我的菜单 → Z63RT 中开启，拍照取景左上角显示结果。</span>
-            </span>
-            <span class="installer-tag" data-diff-plugin="qr_scan.zmod">待选存储卡</span>
-          </label>
-        </div>
-        <div class="actions installer-actions">
-          <button type="button" class="btn"
-                  data-install-plugins="selected"
-                  data-pack-url="{{ z63rt.card_zip | relative_url }}"
-                  data-pack-sha256="{{ z63rt.card_zip_sha256 | escape }}"
-                  data-pack-version="{{ z63rt.version | escape }}"
-                  disabled>安装所选插件</button>
-          <button type="button" class="btn btn-quiet"
-                  data-install-plugins="all"
-                  data-pack-url="{{ z63rt.card_zip | relative_url }}"
-                  data-pack-sha256="{{ z63rt.card_zip_sha256 | escape }}"
-                  data-pack-version="{{ z63rt.version | escape }}">全部安装（5）</button>
-        </div>
-      </div>
+      <h3>1. 放入 Fenestra</h3>
+      <ol>
+        <li>下载并解压 Fenestra。</li>
+        <li>把解压出来的 <code>FENESTRA</code> 文件夹复制到存储卡根目录。</li>
+        <li>检查卡上有 <code>FENESTRA/BOOT.BIN</code> 和 <code>FENESTRA/PORTS/P_236BBD.BIN</code> 这两个文件。</li>
+      </ol>
+      {%- comment -%} 下载地址取自站内镜像，运行 scripts/sync-releases.mjs 后自动跟着变 {%- endcomment %}
+      <ul class="installer-files">
+        {% for file in site.static_files %}{% if file.path contains '/releases/M6GA-Fenestra/' and file.extname == '.zip' %}{% unless file.path contains 'fpb1' %}
+        <li><a href="{{ file.path | relative_url }}" download>{{ file.path | split: '/' | last | escape }}</a></li>
+        {% endunless %}{% endif %}{% endfor %}
+      </ul>
     </div>
-    {% endif %}
+    <div class="prose installer-release">
+      <h3>2. 放入插件</h3>
+      <ol>
+        <li>下载并解压需要的插件包。</li>
+        <li>把里面的 <code>.wlm</code> 文件放进卡上的 <code>FENESTRA/PLUGINS/</code>，只放想用的就行。</li>
+        <li>要用自定义快门声，把 WAV 文件放进 <code>FENESTRA/SHUTTER_SOUND/</code>。</li>
+      </ol>
+      <ul class="installer-files">
+        {% for file in site.static_files %}{% if file.path contains '/releases/M6GA-Plugins/' and file.extname == '.zip' %}
+        <li><a href="{{ file.path | relative_url }}" download>{{ file.path | split: '/' | last | escape }}</a></li>
+        {% endif %}{% endfor %}
+      </ul>
+      <table>
+        <thead><tr><th>文件</th><th>功能</th></tr></thead>
+        <tbody>{% for f in m6ga.features %}
+          <tr><td><code>{{ f.file | escape }}</code></td><td>{{ f.name | escape }}</td></tr>{% endfor %}
+        </tbody>
+      </table>
+      <p class="installer-note">用在线安装器做过的卡，请继续用它增删插件。手动改文件不会更新卡上的启动包 <code>BOOTPKG.BIN</code>。</p>
+    </div>
+    <div class="prose installer-release">
+      <h3>3. 开机打开功能</h3>
+      <p>安全弹出存储卡，插回相机开机。“设定菜单”里出现“扩展功能”就装好了。插件默认是关的，在这里打开。每个插件的用法见<a href="{{ '/m6ga/readme/' | relative_url }}">Fenestra 和插件怎样用</a>。</p>
+      <p>以前装过 Z63RT 的卡，先看<a href="{{ '/z63rt/readme/' | relative_url }}">怎样换过来</a>。</p>
+    </div>
   </section>
 </div>
 

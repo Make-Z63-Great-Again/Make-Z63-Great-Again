@@ -3,7 +3,7 @@ layout: default
 nav_id: stable
 ---
 {% assign loader = site.loader | where: "is_readme", true | first %}
-{% assign z63rt  = site.Z63RT  | where: "is_readme", true | first %}
+{% assign m6ga   = site.M6GA   | where: "is_readme", true | first %}
 
 <div class="reel" data-reel="{{ '/assets/models/z6iii-points.bin' | relative_url }}">
   <div class="reel-stage" aria-hidden="true">
@@ -47,18 +47,19 @@ nav_id: stable
       <li><strong>确认相机</strong><span>机型是尼康 Z6III。其他机型请不要安装。</span></li>
       {% if loader %}<li><strong>写入启动器 Loader {{ loader.version | escape }}</strong><span>只需要做一次。在<a href="{{ '/installer/#flash' | relative_url }}">在线安装器</a>里按提示连接相机写入，或照<a href="{{ '/installer/manual/' | relative_url }}">手动安装说明</a>操作。</span>
         <p class="warn">我们的插件会改动相机的固件。写入启动器这一步会修改相机自带的系统，这不是尼康官方提供的做法，请自己权衡。</p></li>{% endif %}
-      {% if z63rt %}<li><strong>制作存储卡并开机检查</strong><span>用读卡器把存储卡接上电脑，在在线安装器的<a href="{{ '/installer/#card' | relative_url }}">制卡</a>页装好 Fenestra，再到<a href="{{ '/installer/#plugins' | relative_url }}">插件</a>页挑选功能。想用稳定版 Z63RT，请到<a href="{{ '/installer/manual/' | relative_url }}">手动安装</a>页写入，开机后“我的菜单”最下方出现 Z63RT 即成功。</span></li>{% endif %}
+      <li><strong>制作存储卡</strong><span>用读卡器把存储卡接上电脑，在在线安装器的<a href="{{ '/installer/#card' | relative_url }}">制卡</a>页装好底座 Fenestra，再到<a href="{{ '/installer/#plugins' | relative_url }}">插件</a>页挑选功能。</span></li>
+      <li><strong>开机，打开需要的功能</strong><span>把卡插回相机开机，“设定菜单”里出现“扩展功能”就装好了。插件默认是关的，在这里打开。</span></li>
     </ol>
   </div>
 
-  {% if z63rt %}
-  <aside class="pack" id="z63rt">
-    <h2>现在能下载的：Z63RT</h2>
-    {% if z63rt.version %}<p>版本 {{ z63rt.version | escape }}</p>{% endif %}
+  {% if m6ga %}
+  <aside class="pack" id="plugins">
+    <h2>现在能装的功能</h2>
+    <p>{% if m6ga.version %}Fenestra {{ m6ga.version | escape }}{% else %}公测版 Fenestra {{ m6ga.beta_version | escape }}，还没有正式稳定版{% endif %}</p>
     <div class="uses">
-      {% for f in z63rt.features %}
+      {% for f in m6ga.features %}
       <details name="use"><summary>{{ f.name | escape }}</summary>
-        <p>{{ f.use | default: f.plain | escape }}</p>{% if f.more %}
+        <p>{{ f.use | escape }}</p>{% if f.more %}
         <p>{{ f.more | escape }}</p>{% endif %}</details>
       {% endfor %}
     </div>

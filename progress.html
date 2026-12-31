@@ -10,7 +10,7 @@ permalink: /progress/
 
 <div class="wrap page-head">
   <h1>功能进度</h1>
-  <p class="lead">这里汇总 {{ all_items.size }} 项功能的研发与发布进度。独立版和 M6GA 主线分别发布，使用前请核对功能页列出的版本和配套要求。{% unless m6ga.version %}目前首页可下载稳定版 <a href="{{ '/#z63rt' | relative_url }}">Z63RT</a>{% if m6ga.beta_version %}，也可在<a href="{{ '/installer/' | relative_url }}">在线安装器</a>体验 Fenestra 公测版 {{ m6ga.beta_version | escape }}{% endif %}。{% endunless %}{% if m6ga.version %}主线当前版本 {{ m6ga.version | escape }}{% if m6ga.release_url %}，<a href="{{ m6ga.release_url }}">去下载页</a>{% endif %}。{% endif %}N-RAW、ProRes、Log 这些词的意思，见<a href="{{ '/guides/glossary/' | relative_url }}">名词解释</a>。</p>
+  <p class="lead">这里汇总 {{ all_items.size }} 项功能的研发与发布进度。独立版和 M6GA 主线分别发布，使用前请核对功能页列出的版本和配套要求。{% unless m6ga.version %}主线目前是公测版 Fenestra {{ m6ga.beta_version | escape }}，{{ m6ga.features.size }} 个插件已经能装，见<a href="{{ '/#plugins' | relative_url }}">首页</a>。{% endunless %}{% if m6ga.version %}主线当前版本 {{ m6ga.version | escape }}{% if m6ga.release_url %}，<a href="{{ m6ga.release_url }}">去下载页</a>{% endif %}。{% endif %}N-RAW、ProRes、Log 这些词的意思，见<a href="{{ '/guides/glossary/' | relative_url }}">名词解释</a>。</p>
 </div>
 
 <div class="wrap" data-filter-scope>

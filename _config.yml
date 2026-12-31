@@ -22,9 +22,6 @@ collections:
   plugins:
     output: true
     permalink: /plugins/:name/
-  Z63RT:
-    output: true
-    permalink: /z63rt/:name/
   M6GA:
     output: true
     permalink: /m6ga/:name/
@@ -55,13 +52,6 @@ defaults:
       layout: "module"
       layer: "plugins"
       repo: "M6GA-Plugins"
-  - scope:
-      path: ""
-      type: "Z63RT"
-    values:
-      layout: "module"
-      layer: "Z63RT"
-      repo: "Z63RT"
   - scope:
       path: ""
       type: "M6GA"
