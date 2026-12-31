@@ -1,4 +1,4 @@
-<section class="team" aria-label="成员" data-team>
+<section class="team" aria-label="合影" data-team>
   <img class="team-photo" src="{{ '/assets/images/about/cabin.jpg' | relative_url }}" width="1024" height="684" alt="像素画：大家围坐在木屋的圆桌旁喝茶">
   {%- for p in site.data.team %}
   <div data-person="{{ p.id }}" style="--c:{{ p.color }}">
@@ -10,11 +10,11 @@
       <div>
         <p class="team-name"><b>{{ p.name | escape }}</b>{% if p.full %}<span>{{ p.full | escape }}</span>{% endif %}</p>
         <p class="team-note">{{ p.note | escape }}</p>
-        <p class="team-links"><a href="https://github.com/{{ p.github }}">@{{ p.github }}</a>{% if p.site %}<a href="{{ p.site }}">{{ p.site_name | escape }}</a>{% endif %}</p>
+        <p class="team-links">{% if p.github %}<a href="https://github.com/{{ p.github }}">@{{ p.github }}</a>{% endif %}{% if p.site %}<a href="{{ p.site }}">{{ p.site_name | escape }}</a>{% endif %}</p>
       </div>
     </div>
   </div>
   {%- endfor %}
-  <p class="team-hint">点一下画里的人</p>
+  <p class="team-hint">点一下画里的人、灯笼或窗户</p>
 </section>
 <script src="{{ '/assets/js/team.js' | relative_url }}" defer></script>
