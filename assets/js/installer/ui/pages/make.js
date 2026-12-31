@@ -66,7 +66,6 @@ function Official() {
     Note(done
       ? '这张卡已经做好。先在电脑上推出，再装进相机更新，步骤在「刷写」页'
       : '在电脑上合成带 Loader 的升级固件，写到卡的根目录，并一并装好 Core 与 Port。照片和插件不受影响，固件不会上传'),
-    Note('合成的固件还没有在真机上验证过。它的版本号仍是 C2.01，相机可能拒绝同版本升级'),
     h('div', { class: 'row' },
       Btn({ key: 'write', label: WRITE, kind: done ? 'plain' : 'primary', disabled: !status() || !file || !using || busy(), busy: busy() === WRITE, onPress: () => void makeUpgrade() }),
       done && Next()));

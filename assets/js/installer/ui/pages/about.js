@@ -60,7 +60,7 @@ export const view = () => [
     failure() && h('div', { class: 'row' }, Note(failure()), Btn({ label: '再试一次', kind: 'link', onPress: () => void askDesktop() }))),
   Section({ title: '使用前请知道' },
     Body('本项目与尼康无关，不提供尼康固件。Nikon 与 Z6III 是其权利人的商标。'),
-    Body('在线安装器还没有在真实相机上验证过。在相机上刷写可能使它无法启动，风险由使用者承担。'),
+    Body('在相机上刷写可能使它无法启动，风险由使用者承担。'),
     Body('Loader、Fenestra 和插件都只允许非商业使用。')),
   Section({ title: '致谢与许可' },
     h('ul', { class: 'lines' }, CREDITS.map(([name, what, licence, url]) =>
