@@ -14,6 +14,7 @@ permalink: /progress/
 </div>
 
 <div class="wrap" data-filter-scope>
+  <div class="mix" aria-hidden="true">{% for kind in site.data.kinds %}{% assign hits = all_items | where: "kind", kind.id %}{% if hits.size > 0 %}<i data-mix="{{ kind.id }}" data-kind="{{ kind.id }}" style="flex-grow:{{ hits.size }}"></i>{% endif %}{% endfor %}</div>
   <div class="filters" role="group" aria-label="按项目类型筛选">
     <button type="button" data-kind-filter="all" aria-pressed="true">
       <span class="filter-top">全部 <span class="num">{{ all_items.size }}</span></span>
@@ -22,7 +23,7 @@ permalink: /progress/
     {% for kind in site.data.kinds %}
     {% assign hits = all_items | where: "kind", kind.id %}
     <button type="button" data-kind-filter="{{ kind.id }}" aria-pressed="false">
-      <span class="filter-top">{{ kind.label | escape }} <span class="num">{{ hits.size }}</span></span>
+      <span class="filter-top"><span data-dot>{{ kind.label | escape }}</span> <span class="num">{{ hits.size }}</span></span>
       <span class="filter-text">{{ kind.short | escape }}</span>
     </button>
     {% endfor %}

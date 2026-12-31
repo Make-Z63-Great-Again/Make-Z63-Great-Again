@@ -2,13 +2,16 @@
 document.querySelectorAll('[data-filter-scope]').forEach((scope) => {
   const buttons = scope.querySelectorAll('[data-kind-filter]');
   const topics = scope.querySelectorAll('[data-topic]');
+  const mix = scope.querySelectorAll('[data-mix]');
   const result = scope.querySelector('[data-result-status]');
   let current = 'all';
+  let latest = null;
 
   function apply(next) {
     current = next === current ? 'all' : next;
     let shown = 0;
     buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.kindFilter === current)));
+    mix.forEach((part) => part.toggleAttribute('data-off', current !== 'all' && part.dataset.mix !== current));
     topics.forEach((topic) => {
       let n = 0;
       topic.querySelectorAll('[data-kind]').forEach((item) => {
@@ -22,5 +25,24 @@ document.querySelectorAll('[data-filter-scope]').forEach((scope) => {
     if (result) result.textContent = `显示 ${shown} 项研发内容`;
   }
 
-  buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.kindFilter)));
+  /** 留下的条目滑到新位置，其余淡出。名字只在这一刻加上，免得拖慢换页。 */
+  function animate(next) {
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return apply(next);
+    const moving = [...scope.querySelectorAll('.feature, .topic h2')];
+    moving.forEach((el, i) => { el.style.viewTransitionName = `item-${i}`; });
+    const root = document.documentElement;
+    root.classList.add('is-sorting');
+    const clear = () => {
+      if (change !== latest) return;
+      root.classList.remove('is-sorting');
+      moving.forEach((el) => { el.style.viewTransitionName = ''; });
+    };
+    const change = document.startViewTransition(() => apply(next));
+    latest = change;
+    // 连着点两次或马上换页时，过渡会被跳过，结果照样生效。
+    change.ready.catch(() => {});
+    change.finished.then(clear, clear);
+  }
+
+  buttons.forEach((b) => b.addEventListener('click', () => animate(b.dataset.kindFilter)));
 });
