@@ -1,23 +1,21 @@
 // 在线安装器的入口：接上浏览器的能力，画出导航、当前页和浮在下方的消息。
 
 import { browserWeb } from './core/release.js';
-import * as webserial from './core/webserial.js';
+import * as sapp from './core/sapp.js';
 import { chooseCard, confirmCard, forget, glance, pending, refresh, remembered, resume, setFs } from './ui/card.js';
 import { h, patch } from './ui/dom.js';
 import { Overlay, listen } from './ui/drop.js';
-import { camera, committed, probe, restorePending } from './ui/flash.js';
 import * as about from './ui/pages/about.js';
 import * as flash from './ui/pages/flash.js';
 import * as logs from './ui/pages/logs.js';
 import * as make from './ui/pages/make.js';
-import { JobBanner } from './ui/pages/operation.js';
 import * as plugins from './ui/pages/plugins.js';
 import * as recovery from './ui/pages/recovery.js';
 import * as state from './ui/pages/status.js';
 import * as themes from './ui/pages/themes.js';
 import { Banner, Btn, Check, ChooseCard, DESKTOP, Glyph, Note } from './ui/parts.js';
 import { onChange } from './ui/signal.js';
-import { busy, card, env, go, loadJournal, notice, page, pluginDetail, pluginTab, recall, say, status, themeDetail } from './ui/store.js';
+import { busy, card, env, go, loadJournal, notice, page, pluginDetail, pluginTab, recall, status, themeDetail } from './ui/store.js';
 import { Tour, startTour, tourFocus } from './ui/tour.js';
 import { M6Error, fail } from './core/util.js';
 
@@ -48,12 +46,12 @@ const handles = (() => {
 Object.assign(env, {
   web: browserWeb(new URL('releases/', PACKAGES)),
   async sapp() {
-    const response = await fetch(new URL('sapp/SAPP-Z6III-0.2.1.bin', PACKAGES)).catch(() => null);
-    if (!response?.ok) fail('http', '没能取得修复版 SAPP，请检查网络后重试');
+    if (sapp.missing()) fail('sapp-missing', sapp.MISSING);
+    const response = await fetch(new URL(`sapp/${sapp.BUNDLED.file}`, PACKAGES)).catch(() => null);
+    if (!response?.ok) fail('http', '没能取得 SAPP，请检查网络后重试');
     return new Uint8Array(await response.arrayBuffer());
   },
-  serial: webserial,
-  support: { card: 'showDirectoryPicker' in window, serial: webserial.supported() },
+  support: { card: 'showDirectoryPicker' in window },
   handles,
   async pickDirectory() {
     try {
@@ -63,7 +61,7 @@ Object.assign(env, {
       throw new M6Error('denied', `没能打开这张卡：${error.message}`);
     }
   },
-  /** 几个网页同时改一张卡或一台相机会互相破坏。 */
+  /** 几个网页同时改一张卡会互相破坏。 */
   lock: (name, work) => navigator.locks.request(`m6ga-${name}`, { ifAvailable: true }, (lock) =>
     lock ? work() : fail('locked', '另一个网页正在进行同样的操作，请等它完成，或先关掉那个网页')),
   save(name, data) {
@@ -76,12 +74,12 @@ Object.assign(env, {
 // ── 页面 ──────────────────────────────────────────────
 
 const PAGES = [
-  // 前一半按上手的顺序：先刷 Loader，相机才会加载卡上的插件。
+  // 前一半按上手的顺序：先把卡做好，挑好插件，再到相机上刷写。
   ['status', '状态', state],
   ['card', '制卡', make],
-  ['flash', '刷写', flash],
   ['plugins', '插件', plugins],
   ['theme', '主题', themes],
+  ['flash', '刷写', flash],
   ['logs', '日志', logs],
   ['recovery', '恢复', recovery],
   ['about', '关于', about],
@@ -171,9 +169,9 @@ function Confirm() {
 }
 
 /** 能力不全时一直显示，但不挡住能用的部分。 */
-const Unsupported = () => (!env.support.card || !env.support.serial) && Banner({
+const Unsupported = () => !env.support.card && Banner({
   key: 'unsupported', tone: 'warn',
-  text: '这个浏览器不能直接读写存储卡和连接相机。请在电脑上用 Chrome 或 Edge 打开本页，或者使用桌面版安装器',
+  text: '这个浏览器不能直接读写存储卡。请在电脑上用 Chrome 或 Edge 打开本页，或者使用桌面版安装器',
   ...DESKTOP,
 });
 
@@ -186,9 +184,7 @@ function App() {
       h('div', { class: 'page', key: page(), id: `page-${page()}` }, module(page()).view()),
       h('div', { class: 'dock', key: 'dock' },
         h('div', { class: 'notices', key: 'notices', role: 'status' },
-          now && Banner({ key: now.text, tone: now.tone, text: now.text, action: now.undo && '撤销', onAction: now.undo, onDismiss: () => notice.set(null), live: true }),
-          JobBanner()),
-        flash.bar())),
+          now && Banner({ key: now.text, tone: now.tone, text: now.text, action: now.undo && '撤销', onAction: now.undo, onDismiss: () => notice.set(null), live: true })))),
     Tour(),
     Confirm(),
     Overlay(),
@@ -235,11 +231,9 @@ function schedule() {
 
 // ── 启动 ──────────────────────────────────────────────
 
-/** 看看卡和相机还在不在。只在网页看得见时做。 */
+/** 看看卡还在不在。只在网页看得见时做。 */
 async function look() {
-  if (document.hidden) return;
-  await glance();
-  if (page() === 'flash' || camera()) await probe();
+  if (!document.hidden) await glance();
 }
 
 loadJournal();
@@ -250,7 +244,7 @@ onChange(schedule);
 draw();
 listen(document.documentElement);
 addEventListener('popstate', () => { if (location.hash) visit(location.hash); });
-addEventListener('beforeunload', (e) => { if (committed() || busy()) e.preventDefault(); });
+addEventListener('beforeunload', (e) => { if (busy()) e.preventDefault(); });
 addEventListener('focus', () => void look());
 (async function watch() {
   try {
@@ -258,10 +252,7 @@ addEventListener('focus', () => void look());
   } catch (error) {
     console.error(error);
   }
-  setTimeout(watch, page() === 'flash' ? 2000 : 3000);
+  setTimeout(watch, 3000);
 })();
 if (env.support.card) void resume(true);
-// 别的网页还在写相机时，那份记录归它处理。
-if (recall('pending')) {
-  env.lock('camera', async () => restorePending()).catch((error) => say('warn', error.message));
-} else if (!direct && !recall('tour') && env.support.card) startTour();
+if (!direct && !recall('tour') && env.support.card) startTour();

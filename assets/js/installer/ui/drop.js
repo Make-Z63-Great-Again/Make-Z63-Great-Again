@@ -2,59 +2,40 @@
 
 import { dropCard } from './card.js';
 import { h } from './dom.js';
-import { camera, finish, fit, held, idle, job, openImages, setMode, unsettled } from './flash.js';
-import { roleOf } from './pages/flash.js';
-import { openLoader } from './pages/loader.js';
 import { dropRuntime } from './pages/make.js';
 import { dropWlm, dropZplugin } from './pages/plugins.js';
 import { signal } from './signal.js';
-import { busy, go, openFlash, page, say, status } from './store.js';
+import { busy, go, say, status } from './store.js';
+import { channel, openStock } from './upgrade.js';
 
 /** 文件正拖在网页上方。浏览器在松开之前不告诉网页文件名。 */
 const over = signal(false);
 
 const cardFree = () => (busy() ? '正在进行别的操作，完成后再拖入' : null);
-const cameraFree = () => (unsettled() ? '先读取上一次写入的结果，再拖入文件' : idle() ? null : '相机正在工作，完成后再拖入');
-/** 换 Loader 只读文件，自动读取和检查相机时也可以。 */
-const loaderFree = () => (unsettled() || held() ? cameraFree() ?? '相机正在写入或演练，完成后再换 Loader' : null);
-
-function toFlash(mode, step) {
-  // 上一次的结果已经看过了。
-  if (job()) finish();
-  setMode(mode === 'loader' ? fit('loader', camera()?.archive) : mode);
-  openFlash(step);
-}
 
 /** 这些文件用在哪里；用不上时返回原因。 */
 export function route(files) {
   const [file] = files;
   if (!file) return '只能拖入本地文件';
-  const roles = files.map((f) => roleOf(f.name));
-  if (roles.every(Boolean) && new Set(roles).size === roles.length) {
-    return cameraFree() ?? (() => {
-      toFlash('images', 'file');
-      return openImages(Object.fromEntries(files.map((f, i) => [roles[i], f])));
-    });
-  }
-  if (files.length > 1) return '一次只能拖入一个文件（EG 与 LI 镜像可以一起拖）';
+  if (files.length > 1) return '一次只能拖入一个文件';
   switch (/\.([^.]+)$/.exec(file.name)?.[1].toLowerCase()) {
     case 'zplugin':
-      // 插件页有离线检查，其余地方都当作要装进相机。
-      if (page() === 'plugins') return cardFree() ?? (() => dropZplugin(file));
-      return loaderFree() ?? (() => {
-        toFlash('loader', 'write');
-        return openLoader(file);
-      });
+      return cardFree() ?? (() => dropZplugin(file));
     case 'wlm':
       return cardFree() ?? (status() ? () => dropWlm(file) : '先选择存储卡，再拖入 .wlm');
     case 'zip':
     case 'bin':
       return cardFree() ?? (() => {
         go('card');
+        // 尼康的更新包都叫 Z6_3_ 加版本号，重复下载时后面还会带「(1)」。
+        if (/^z6_3_\d.*\.bin$/i.test(file.name)) {
+          channel.set('official');
+          return openStock(file);
+        }
         return dropRuntime(file);
       });
     default:
-      return '这种文件用不上。可以拖入 .zplugin、.wlm、Core 与 Port 的 .zip，或原厂镜像 .bin';
+      return '这种文件用不上。可以拖入 .zplugin、.wlm、Core 与 Port 的 .zip，或官方固件 Z6_3_0201.bin';
   }
 }
 
@@ -89,4 +70,4 @@ export function listen(target) {
 }
 
 export const Overlay = () => over() && h('div', { class: 'drop', key: 'drop', 'aria-hidden': 'true' },
-  h('div', {}, h('strong', {}, '松开，安装器会按文件类型处理'), h('span', {}, '存储卡、.zplugin、.wlm、Core 与 Port 的 .zip，或原厂镜像 .bin')));
+  h('div', {}, h('strong', {}, '松开，安装器会按文件类型处理'), h('span', {}, '存储卡、.zplugin、.wlm、Core 与 Port 的 .zip，或官方固件 Z6_3_0201.bin')));

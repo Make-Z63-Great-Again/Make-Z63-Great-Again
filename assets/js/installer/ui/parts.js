@@ -38,8 +38,6 @@ export const Link = (label, href, kind = 'link') =>
 export const Body = (...kids) => h('p', { class: 'body' }, kids);
 export const Note = (...kids) => h('p', { class: 'note' }, kids);
 export const Code = (text) => h('code', { class: 'mono' }, text);
-export const Row = (...kids) => h('div', { class: 'row' }, kids);
-export const Gap = () => h('span', { class: 'gap' });
 
 /** 桌面版能不能下载，由「关于」页查了再说。 */
 export const DESKTOP = { action: '桌面版', onAction: () => go('about') };
@@ -66,7 +64,6 @@ export const Section = ({ title, meta, side, key, id }, ...kids) =>
     (title || side) && h('header', { class: 'part-head' }, h('div', {}, title && h('h3', {}, title), meta && Note(meta)), side && h('div', { class: 'row' }, side)),
     kids);
 
-export const Inset = (...kids) => h('div', { class: 'inset' }, kids);
 export const Tag = (label, tone = 'plain') => h('span', { class: `tag tag-${tone}` }, label);
 export const Heading = (title, text) => h('header', { class: 'page-title' }, h('h2', {}, title), text && Note(text));
 
@@ -93,8 +90,8 @@ export const Field = ({ label, hint, value, disabled, onChange, ...rest }) =>
     }),
     hint && h('small', {}, hint));
 
-/** 一组页签，方向键可以切换。`items` 是 `[id, 名称]`。 */
-export function Tabs({ label, items, value, onPick, numbered }) {
+/** 一组页签，方向键可以切换。`items` 是 `[id, 名称]`，`kind` 是另加的样式。 */
+export function Tabs({ label, items, value, onPick, numbered, kind }) {
   const move = (event) => {
     const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
     if (!step) return;
@@ -104,7 +101,7 @@ export function Tabs({ label, items, value, onPick, numbered }) {
     onPick(items[next][0]);
     event.currentTarget.children[next].focus();
   };
-  return h('div', { class: numbered ? 'tabs tabs-steps' : 'tabs', role: 'tablist', 'aria-label': label, onKeydown: move },
+  return h('div', { class: ['tabs', numbered && 'tabs-steps', kind].filter(Boolean).join(' '), role: 'tablist', 'aria-label': label, onKeydown: move },
     items.map(([id, name], index) =>
       h('button', {
         key: id, type: 'button', role: 'tab', 'aria-selected': String(id === value), tabindex: id === value ? 0 : -1, onClick: () => onPick(id),

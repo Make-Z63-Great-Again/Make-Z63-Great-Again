@@ -1,9 +1,8 @@
-// 恢复：清除启动标志、还原卡上的备份、去卸载 Loader。
+// 恢复：清除启动标志、还原卡上的备份。
 
 import * as modules from '../../core/modules.js';
 import { CLEAR, changeCard, clearFlag, ops } from '../card.js';
 import { h } from '../dom.js';
-import { idle, openUninstall } from '../flash.js';
 import { bytes, time } from '../format.js';
 import { Body, Btn, Empty, Fact, Heading, NoCard, Note, Section } from '../parts.js';
 import { signal } from '../signal.js';
@@ -66,6 +65,4 @@ export const view = () => [
           h('div', {}, h('strong', {}, OPERATION[b.operation] ?? b.operation), Note(time(b.createdMs)), Note(b.files.join('、'))),
           b.restorable ? Btn({ label: '恢复', disabled: busy(), onPress: () => void restore(b) }) : Note('仅供查看'))))
       : Empty('no-backups', '没有备份。每次改动卡之前都会自动备份')),
-  Section({ title: '卸载 Loader', side: Btn({ label: '去卸载', disabled: !idle(), onPress: openUninstall }) },
-    Body('用相机里的存档，把 Loader 改动过的地方恢复原样。与存储卡上的备份无关。')),
 ];

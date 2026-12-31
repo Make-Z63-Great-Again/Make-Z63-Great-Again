@@ -3,7 +3,6 @@
 import { cardLogs, exportLogs } from '../../core/logs.js';
 import * as reports from '../../core/report.js';
 import { h } from '../dom.js';
-import { lastLoader } from '../flash.js';
 import { bytes, time } from '../format.js';
 import { Body, Btn, Code, Heading, Mark, NoCard, Note, Section } from '../parts.js';
 import { installed, nameOnCard } from '../plugins.js';
@@ -62,7 +61,7 @@ const analyze = () =>
     const now = card();
     // 重新读一遍，相机可能刚写过新的日志。
     logs.set(await cardLogs(now));
-    let done = await reports.analyze(now, { loader: lastLoader(), names: names(), installer: APP });
+    let done = await reports.analyze(now, { names: names(), installer: APP });
     if (card() !== now) return;
     const kept = recall('reports', []);
     // 重新分析同一次启动时，写过的备注还在。

@@ -9,7 +9,7 @@
 
 import { FENESTRA, read, sameName } from './card.js';
 import { parseName } from './names.js';
-import { FENESTRA_TAG } from './profile.js';
+import { FENESTRA_TAG, PACKAGE } from './profile.js';
 import { M6Error, bytesOf, fail, same, sha256hex, wrap } from './util.js';
 
 export const BOOTPKG = 'BOOTPKG.BIN';
@@ -24,6 +24,8 @@ export const THEMES = 'THEMES';
 export const isTheme = (name) => /^[A-Za-z0-9_][A-Za-z0-9_ .-]*\.Z6T$/i.test(name) && !name.includes('..');
 /** 事务里单个文件的读取上限：启动包最大 64 MiB。 */
 const LIMIT = 64 * 1024 * 1024;
+/** 固件文件的读取上限。 */
+const FIRMWARE_LIMIT = 256 * 1024 * 1024;
 
 /** `THEMES` 本身，或者其中一层主题文件夹。 */
 function underThemes(fenestra, dir) {
@@ -33,6 +35,15 @@ function underThemes(fenestra, dir) {
 
 /** 相机从名为 `SAPPLED*.BIN` 的文件启动。 */
 export const isBootFile = (name) => /^SAPPLED.*\.BIN$/i.test(name);
+
+/** 由安装器放在根目录的 Loader，名字里带版本。 */
+export const isLoader = (name) => /^M6GA-Loader-[\w@-]+(\.[\w@-]+)*\.zplugin$/i.test(name);
+
+/** 官方升级通道的固件文件。 */
+export const isFirmware = (name) => sameName(name, PACKAGE);
+/** `Z6_3_0201.OLD`、`Z6_3_0201.OLD1`……相机不会当成固件。 */
+const OLD = PACKAGE.replace(/\.bin$/i, '.OLD');
+const isOldFirmware = (name) => /^\d*$/.test(name.toUpperCase().slice(OLD.length)) && sameName(name.slice(0, OLD.length), OLD);
 
 /** `20261226-080000`，UTC。 */
 const compact = (ms) => new Date(ms).toISOString().slice(0, 19).replace(/[-:]/g, '').replace('T', '-');
@@ -106,6 +117,33 @@ class Txn {
     return true;
   }
 
+  /**
+   * 写入固件文件。它有一百多 MiB，所以不做备份：原来的由 `known(旧内容)` 判断，
+   * 认识的直接换掉，不认识的改名留着。
+   */
+  async putFirmware(data, known) {
+    const { root } = this.card;
+    await this.#authorize(root, PACKAGE, 'write');
+    const existing = await root.find(PACKAGE);
+    if (existing?.isDir) fail('exists', `卡上的 ${PACKAGE} 是文件夹，请先改名`);
+    const old = existing && (await read(existing, FIRMWARE_LIMIT));
+    if (old && same(old, data)) return;
+    if (old && (await known(old))) this.#undo.push(() => root.write(existing.name, old));
+    else {
+      if (old) {
+        const taken = (await root.list()).map((e) => e.name.toUpperCase());
+        let name = OLD;
+        for (let n = 1; taken.includes(name.toUpperCase()); n += 1) name = `${OLD}${n}`;
+        await this.rename(root, existing.name, name);
+      }
+      this.#undo.push(async () => {
+        if (await root.findFile(PACKAGE)) await root.delete(PACKAGE);
+      });
+    }
+    await root.write(PACKAGE, data);
+    this.changed.push(`写入 ${PACKAGE}`);
+  }
+
   /** 备份后删除。 */
   async remove(dir, name) {
     await this.#authorize(dir, name, 'remove');
@@ -126,7 +164,7 @@ class Txn {
     await this.#authorize(dir, to, 'move');
     const entry = (await dir.find(from)) ?? fail('not-found', `卡上没有 ${from}`);
     if (await dir.find(to)) fail('exists', `${to} 已经存在`);
-    const data = await read(entry, LIMIT);
+    const data = await read(entry, isFirmware(from) ? FIRMWARE_LIMIT : LIMIT);
     this.#undo.push(async () => {
       if (!(await dir.findFile(entry.name))) await dir.write(entry.name, data);
       if (await dir.findFile(to)) await dir.delete(to);
@@ -177,8 +215,8 @@ class Txn {
       allowed = isTheme(name) && action !== 'move';
     } else if (is(this.card.root)) {
       allowed =
-        (action === 'write' && upper === SAPPLED) ||
-        (action === 'move' && (isBootFile(name) || /^PARK\d*\.BIN$/.test(upper)));
+        (action === 'write' && (upper === SAPPLED || isFirmware(name) || isLoader(name))) ||
+        (action === 'move' && (isBootFile(name) || /^PARK\d*\.BIN$/.test(upper) || isFirmware(name) || isOldFirmware(name)));
     }
     if (!allowed) fail('protected', `${name} 受保护，安装器不会改动它`);
   }

@@ -9,13 +9,20 @@ import { embeddedPort, versionIn } from '../../assets/js/installer/core/corefile
 import * as modules from '../../assets/js/installer/core/modules.js';
 import { isStable } from '../../assets/js/installer/core/release.js';
 import * as runtime from '../../assets/js/installer/core/runtime.js';
+import * as sapp from '../../assets/js/installer/core/sapp.js';
 import * as switches from '../../assets/js/installer/core/switches.js';
 import * as themes from '../../assets/js/installer/core/themes.js';
+import * as upgrade from '../../assets/js/installer/core/upgrade.js';
 import { bytesOf, concat, crc32, le32, put32, sha256hex, textOf } from '../../assets/js/installer/core/util.js';
 import { compareVersions, splitTag } from '../../assets/js/installer/core/version.js';
 import { archive } from '../../assets/js/installer/core/zip.js';
 import { fakeCard } from './fake-card.mjs';
 import { Site, code } from './fakes.mjs';
+
+test('站内的 SAPP 与登记的 SHA-256 一致', async () => {
+  const image = new Uint8Array(readFileSync(new URL(`../../assets/packages/sapp/${sapp.BUNDLED.file}`, import.meta.url)));
+  assert.equal(await sha256hex(image), sapp.BUNDLED.sha256);
+});
 
 const BOOT = 'FENESTRA/BOOT.BIN';
 const PORT = 'FENESTRA/PORTS/P_236BBD.BIN';
@@ -290,6 +297,8 @@ test('本站镜像里的官方发布包都能用', async () => {
   const shelf = await catalog.load(web, true);
   assert.equal(shelf.release.warning, null);
   assert.ok(shelf.known.length > 0);
+  // Loader 的差分是为原厂 C2.01 做的。
+  assert.ok((await upgrade.load(web, false)).release);
   // 官方插件可以装进启动包。
   const p = new switches.Package(release.port.data.slice(16, 48));
   for (const item of shelf.release.plugins) p.put(switches.slotOf(table, item.stem), item.data);

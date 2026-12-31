@@ -1,9 +1,7 @@
 本目录中的文件供在线安装器下载，均不是尼康固件，且只允许非商业使用。
 
-sapp/SAPP-Z6III-0.2.1.bin
-  ZFlashCore 的修改版。原作者 AnyZcam，https://github.com/AnyZcam/ZFlashCore
-  许可：CC BY-NC-SA 4.0，https://creativecommons.org/licenses/by-nc-sa/4.0/
-  改动：偏移 0x2B0B0 处的一条指令由 54FFFA81 改为 D503201F，不再要求存档记录的固件号与机型表相等。
+sapp/SAPPM6GAPBC.bin
+  本项目自己的机内安装程序，与 https://m6ga.rany.ing/SAPPM6GAPBC.bin 相同
 
 releases/M6GA-Loader/
   https://github.com/Make-Z63-Great-Again/M6GA-Loader

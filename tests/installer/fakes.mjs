@@ -1,7 +1,7 @@
-// 合成的插件、镜像与发布站点，内容没有意义，不含任何尼康数据。
+// 合成的插件与发布站点，内容没有意义，不含任何尼康数据。
 import { FIRMWARE_CODE } from '../../assets/js/installer/core/profile.js';
 import { apiOf } from '../../assets/js/installer/core/release.js';
-import { M6Error, bytesOf, concat, crc16, crc32, le32, put16, sha256, sha256hex } from '../../assets/js/installer/core/util.js';
+import { M6Error, bytesOf, concat, crc32, le32, put16, sha256, sha256hex } from '../../assets/js/installer/core/util.js';
 
 export const code = (want) => (e) => e.code === want || new Error(`${e.code ?? e.stack}：${e.message}`);
 export const le16 = (...values) => {
@@ -33,16 +33,6 @@ export async function v7(members) {
     field('Nikon'), field('Z6III'), await sha256(body), body,
   );
 }
-
-export function eg(bytes = 6000, version = 'Ver.02.01.00') {
-  const out = Uint8Array.from({ length: bytes }, (_, i) => Math.imul(i, 2654435761) >>> 24);
-  out.set(le32(0x14000010));
-  out.set(bytesOf(`Engine %s - %d\0${version}\0`), 1000);
-  return out;
-}
-
-export const li = (pages = 3) => concat(bytesOf('NISI'), new Uint8Array(pages * 2048 - 4).fill(0x5a));
-export const member = (data) => concat(data, le16(crc16(data)).reverse());
 
 /** 合成的发布站点。`live=false` 模拟查不到 GitHub。 */
 export class Site {

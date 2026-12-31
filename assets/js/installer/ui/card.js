@@ -1,14 +1,16 @@
 // 选择存储卡，以及改动卡的几件整件事：制卡、清除启动标志、重建启动包。
 
 import { Card, inspectRoot } from '../core/card.js';
+import * as loaders from '../core/loader.js';
 import * as modules from '../core/modules.js';
 import * as recovery from '../core/recovery.js';
 import * as runtimes from '../core/runtime.js';
 import * as sapp from '../core/sapp.js';
 import * as themes from '../core/themes.js';
+import * as upgrades from '../core/upgrade.js';
 import { fail } from '../core/util.js';
 import { compareVersions } from '../core/version.js';
-import { runtime } from './feeds.js';
+import { loader, runtime } from './feeds.js';
 import { changeText } from './format.js';
 import { signal } from './signal.js';
 import { act, busy, card, env, logged, reason, say, status } from './store.js';
@@ -35,6 +37,7 @@ export async function loadCard() {
   try {
     const found = {
       boot: await sapp.inspect(now),
+      loaders: await loaders.inspect(now),
       /** 卡上没有 FENESTRA 目录时为空。 */
       plugins: (await now.fenestra()) ? await modules.inventory(now) : null,
       fenestra: await runtimes.onCard(now),
@@ -153,6 +156,8 @@ const saved = ({ receipt }) => (receipt?.backup ? `备份在 ${receipt.backup}` 
 // 会改动卡的核心操作，每一件都留下记录。
 export const ops = {
   makeSapp: (c) => logged('制作启动卡', async () => ({ receipt: await sapp.makeCard(c, await env.sapp()) }), saved),
+  putLoader: (c, using) => logged(`放入 Loader ${using.tag}`, async () => ({ receipt: await loaders.install(c, using) }), saved),
+  makeUpgrade: (c, file, using) => logged(`制作升级固件（Loader ${using.tag}）`, async () => ({ receipt: await upgrades.make(c, file, using) }), saved),
   installRuntime: (c, pack) => logged(`安装 Core 与 Port（${pack.tag ?? pack.name}）`, () => runtimes.install(c, pack), saved),
   install: (c, name, data, sha) => logged(`安装插件 ${name}`, () => modules.install(c, name, data, sha), saved),
   uninstall: (c, stem) => logged(`卸载插件 ${stem}`, () => modules.uninstall(c, stem), saved),
@@ -170,7 +175,7 @@ export const runtimeReady = () => {
   const on = status()?.fenestra;
   return Boolean(on?.core && on.port && !on.problem);
 };
-export const cardReady = () => Boolean(status()?.boot.ready) && runtimeReady();
+export const cardReady = () => Boolean(status()?.boot.ready && status().loaders.length) && runtimeReady();
 
 /** 缺少 Core 或 Port 时装上官方版本。返回装了什么；本来就齐全时为空。 */
 export async function ensureRuntime(now) {
@@ -239,23 +244,55 @@ async function freshen(now) {
   }
 }
 
+/** 升级文件写好以后，补齐或更新 Core 与 Port。返回整件事的结果，`done` 是已经做好的部分。 */
+export async function withRuntime(now, done, ...more) {
+  let added;
+  try {
+    if (runtimeReady()) added = await freshen(now);
+    else added = `装上了 ${await ensureRuntime(now)}`;
+  } catch (error) {
+    fail('no-runtime', `${done}，但${reason(error)}。可以稍后再点一次，或把本地文件拖进来`);
+  }
+  return [done, added, ...more].filter(Boolean).join('。');
+}
+
 export const MAKE = '一键制卡';
 export const makeCard = () =>
   changeCard(MAKE, async (now) => {
     const done = status()?.boot.ready ? null : await ops.makeSapp(now);
-    let added;
-    try {
-      const had = runtimeReady();
-      const got = had ? await freshen(now) : await ensureRuntime(now);
-      added = had ? got : got && `装上了 ${got}`;
-    } catch (error) {
-      fail('no-runtime', `启动文件已就绪，但${reason(error)}。可以稍后再点一次，或把本地文件拖进来`);
-    }
-    return [
-      '这张卡已经做好',
-      added,
-      done?.receipt.backup && `原来的启动文件备份在 ${done.receipt.backup}`,
-    ].filter(Boolean).join('。');
+    const { text, why } = await putLoader(now);
+    const all = await withRuntime(now, '启动文件已就绪', text, done?.receipt.backup && `原来的启动文件备份在 ${done.receipt.backup}`);
+    if (why) fail('no-loader', `${all}。但没能放入 Loader：${why}。可以稍后再点一次`);
+    return all;
+  });
+
+/** 卡上的 Loader 与官方的不同时，该换成的版本。卡上还没有时也算。 */
+export function newerLoader() {
+  const found = loader.listing()?.release;
+  return found && !status()?.loaders.some((l) => l.sha256 === found.sha256) ? found : null;
+}
+
+/** SAPP 从根目录里选 Loader 来安装。卡上已经有时，换不了新的也不算失败。 */
+async function putLoader(now) {
+  const [had] = status()?.loaders ?? [];
+  try {
+    if (!loader.listing()?.release) await loader.load();
+    if (!loader.listing()?.release) fail('no-loader', loader.failure() ?? '官方仓库还没有稳定版');
+    const found = newerLoader();
+    if (!found) return {};
+    await ops.putLoader(now, found);
+    return { text: `放入了 Loader ${found.tag}` };
+  } catch (error) {
+    return had ? { text: `Loader 仍是 ${had.name}，没能更新：${reason(error)}` } : { why: reason(error) };
+  }
+}
+
+export const PUT = '更新 Loader';
+export const updateLoader = () =>
+  changeCard(PUT, async (now) => {
+    const { text, why } = await putLoader(now);
+    if (why) fail('no-loader', `没能放入 Loader：${why}`);
+    return text ?? 'Loader 不需要更新';
   });
 
 export const CLEAR = '清除启动标志';

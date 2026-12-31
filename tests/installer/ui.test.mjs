@@ -1,27 +1,27 @@
-// 页面背后的流程：真实的站内镜像、假的存储卡和假的相机。
+// 页面背后的流程：真实的站内镜像和假的存储卡。
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { beforeEach, test } from 'node:test';
 import * as cards from '../../assets/js/installer/ui/card.js';
 import { route } from '../../assets/js/installer/ui/drop.js';
-import { catalog, loader, themes } from '../../assets/js/installer/ui/feeds.js';
-import * as flash from '../../assets/js/installer/ui/flash.js';
-import { LoaderChoice, openLoader } from '../../assets/js/installer/ui/pages/loader.js';
+import { catalog, themes, upgrade } from '../../assets/js/installer/ui/feeds.js';
+import * as sapp from '../../assets/js/installer/core/sapp.js';
+import { bytesOf, sha256hex } from '../../assets/js/installer/core/util.js';
+import * as flash from '../../assets/js/installer/ui/pages/flash.js';
 import * as make from '../../assets/js/installer/ui/pages/make.js';
 import { chapters } from '../../assets/js/installer/ui/pages/market.js';
 import * as themePage from '../../assets/js/installer/ui/pages/themes.js';
+import * as statusPage from '../../assets/js/installer/ui/pages/status.js';
 import * as plugins from '../../assets/js/installer/ui/plugins.js';
-import { busy, cameraBusy, card, env, keep, notice, recall, status } from '../../assets/js/installer/ui/store.js';
-import { Camera } from './fake-camera.mjs';
+import { busy, card, env, notice, status } from '../../assets/js/installer/ui/store.js';
+import { channel, onCard, openStock, stock } from '../../assets/js/installer/ui/upgrade.js';
 import { FakeDir } from './fake-card.mjs';
 
 const PACKAGES = new URL('../../assets/packages/', import.meta.url);
 const file = async (path) => new Uint8Array(await readFile(new URL(path, PACKAGES)));
 const memory = new Map();
-let camera = null;
-const port = {};
+const SAPP = bytesOf('sapp');
 
-flash.PACE.settle = 5;
 Object.assign(env, {
   web: {
     mirror: async () => JSON.parse(await readFile(new URL('releases/releases.json', PACKAGES), 'utf8')),
@@ -30,17 +30,17 @@ Object.assign(env, {
     text: async () => { throw new Error('断网'); },
     file: (...path) => file(`releases/${path.join('/')}`),
   },
-  sapp: () => file('sapp/SAPP-Z6III-0.2.1.bin'),
-  serial: { ports: async () => (camera && !camera.gone ? [port] : []), ask: async () => null, open: async () => camera },
+  sapp: async () => SAPP,
   lock: (_, work) => work(),
   storage: { getItem: (k) => memory.get(k) ?? null, setItem: (k, v) => memory.set(k, v), removeItem: (k) => memory.delete(k) },
 });
 
 beforeEach(() => {
-  camera = null;
-  flash.finish();
   cards.forget();
   notice.set(null);
+  channel.set('official');
+  stock.set(null);
+  Object.assign(sapp.BUNDLED, { file: '', sha256: '' });
 });
 
 /** 选好一张空卡。 */
@@ -76,74 +76,18 @@ test('空卡：装插件会一并装好 Core 与 Port，停用、撤销、卸载
   assert.equal(plugins.onCard('shutter').state, 'enabled');
 });
 
-/** 连上相机，选好 Loader 并检查通过。 */
-async function prepare(change, mode) {
-  camera = new Camera(change);
-  await flash.probe();
-  assert.ok(flash.camera(), notice()?.text);
-  await loader.load();
-  assert.ok(loader.listing()?.release, loader.failure());
-  flash.setMode(mode);
-  flash.preselect();
-  await flash.makePlan(mode);
-  assert.ok(flash.plan()?.ready, notice()?.text);
-}
-
-test('安装 Loader：写一次，记住装了什么', async () => {
-  await prepare({ archive: 1 }, 'loader');
-  await flash.execute();
-  assert.equal(flash.job().end.state, 'done');
-  assert.equal(camera.writes, 1);
-  assert.equal(recall('pending'), null);
-  assert.ok(flash.lastLoader().name);
-});
-
-test('更换 Loader：旧的卸干净才装新的', async () => {
-  await prepare({ archive: 2, installed: 'M6GA-Loader v0.1.4' }, 'replace');
-  const running = flash.execute();
-  while (!camera.seen.some(([op]) => op === 0x16)) await new Promise((r) => setTimeout(r));
-  Object.assign(camera, { archive: 1, installed: '' });
-  await running;
-  assert.equal(flash.job().end.state, 'done');
-  assert.equal(camera.writes, 2);
-});
-
-test('更换 Loader：相机仍报告旧存档时不写第二段', async () => {
-  await prepare({ archive: 2, installed: 'M6GA-Loader v0.1.4' }, 'replace');
-  await flash.execute();
-  assert.equal(camera.writes, 1);
-  assert.equal(notice().tone, 'warn');
-  assert.equal(flash.flashMode(), 'loader');
-});
-
-test('写入时断线：刷新网页后仍能读取结果，且不再写第二次', async () => {
-  await prepare({ archive: 1, job: { unplug: true } }, 'loader');
-  await flash.execute();
-  assert.equal(flash.job().end.state, 'unknown');
-  assert.ok(flash.unsettled());
-  const kept = recall('pending');
-  assert.ok(kept);
-  flash.finish();
-  keep('pending', kept);
-  flash.restorePending();
-  assert.equal(flash.job().end.state, 'unknown');
-  Object.assign(camera, { gone: false });
-  await flash.aftermath();
-  assert.equal(flash.job().end.state, 'done', notice()?.text);
-  assert.equal(camera.writes, 1);
-  assert.equal(recall('pending'), null);
-});
-
-test('拖入文件：按类型去到该去的地方，用不上时说明原因', () => {
-  const refuse = (...names) => typeof route(names.map((name) => ({ name }))) === 'string';
+test('拖入文件：按类型去到该去的地方，用不上时说明原因', async () => {
+  const to = (...names) => route(names.map((name) => ({ name, size: 1, arrayBuffer: async () => new ArrayBuffer(1) })));
+  const refuse = (...names) => typeof to(...names) === 'string';
   assert.ok(!refuse('a.zplugin') && !refuse('BOOT.BIN') && !refuse('pack.zip'));
   assert.ok(refuse('a.txt') && refuse('a.zplugin', 'b.zplugin') && refuse());
   assert.ok(refuse('a.wlm'), '没有选卡');
-  cameraBusy.set('读取相机');
-  assert.ok(!refuse('a.zplugin'), '换 Loader 只读文件，读取相机时也可以');
-  cameraBusy.set('读取结果');
-  assert.ok(refuse('a.zplugin'));
-  cameraBusy.set(null);
+  // 官方固件去制卡页的官方通道，并当场核对。
+  channel.set('zplugin');
+  await to('Z6_3_0201 (1).bin')();
+  assert.equal(channel(), 'official');
+  assert.equal(stock(), null);
+  assert.match(notice().text, /不是原厂 C2\.01 固件/);
 });
 
 test('使用说明按二级标题分开，代码块里的不算', () => {
@@ -157,29 +101,69 @@ test('使用说明按二级标题分开，代码块里的不算', () => {
 const textIn = (node) => Array.isArray(node) ? node.map(textIn).join(' ')
   : node && typeof node === 'object' ? textIn(node.kids ?? node.children ?? []) : typeof node === 'string' || typeof node === 'number' ? String(node) : '';
 
-test('Loader 页：官方与本地并排列出；换了要写的内容，旧的检查作废', async () => {
-  await loader.load();
-  const { release } = loader.listing();
-  const text = () => textIn(LoaderChoice());
-  assert.match(text(), /GitHub 官方版本/);
-  assert.match(text(), /本地文件/);
-  const data = await file(`releases/M6GA-Loader/${release.tag}/${release.name}`);
-  const local = (name) => ({ name, size: data.length, arrayBuffer: async () => data.slice().buffer });
-  // 自动读取相机时也能选；连着打开几个时，以最后一个为准。
-  cameraBusy.set('读取相机');
-  await Promise.all([openLoader(local('a.zplugin')), openLoader(local('b.zplugin'))]);
-  assert.equal(flash.selected()?.name, 'b.zplugin', notice()?.text);
-  assert.match(text(), /b\.zplugin/);
-  // 相机正在写入时不能换。
-  cameraBusy.set('读取结果');
-  await openLoader(local('c.zplugin'));
-  assert.equal(flash.selected().name, 'b.zplugin');
+test('官方通道：选好固件才能制作；差分来自本站镜像', async () => {
+  const root = await choose();
+  await upgrade.load();
+  const { release } = upgrade.listing();
+  assert.match(textIn(make.view()), new RegExp(`${release.tag}，差分文件已下载并校验`.replaceAll('.', '\\.')));
+  assert.match(textIn(make.view()), /选择官方 C2\.01 固件/);
+  await openStock({ name: 'a.bin', size: 3, arrayBuffer: async () => new ArrayBuffer(3) });
   assert.equal(notice().tone, 'bad');
-  cameraBusy.set(null);
+  root.put('Z6_3_0201.bin', 'x');
+  await cards.refresh();
+  make.tick();
+  while (!onCard()) await new Promise((r) => setTimeout(r));
+  assert.equal(onCard(), 'other');
+  assert.match(textIn(make.view()), /不认识的 Z6_3_0201\.bin/);
+});
+
+test('zplugin 通道：还没有 SAPP 时说明原因；有了就一键做好', async () => {
+  const root = await choose();
+  channel.set('zplugin');
+  assert.match(textIn(make.view()), /还没有附带新版 SAPP/);
+  await cards.makeCard();
+  assert.equal(notice().tone, 'bad');
+  assert.equal(root.get('SAPPLED.BIN'), undefined);
+  sapp.BUNDLED.sha256 = await sha256hex(SAPP);
+  assert.match(textIn(flash.view()), /还没有做好/);
+  await cards.makeCard();
+  assert.equal(notice().tone, 'ok', notice().text);
+  assert.deepEqual(root.bytes('SAPPLED.BIN'), SAPP);
+  assert.match(textIn(make.view()), /校验一致/);
+  // SAPP 只列出根目录里的 .zplugin，所以 Loader 也要放好。
+  const [loader] = status().loaders;
+  assert.match(loader.name, /^M6GA-Loader-v[\d.]+\.zplugin$/);
+  assert.match(textIn(make.view()), /与官方的 v[\d.]+ 一致/);
+  await root.delete?.(loader.name) ?? root.removeEntry(loader.name);
+  await cards.refresh();
+  assert.match(textIn(flash.view()), /还没有做好/);
+  await cards.makeCard();
+  assert.match(notice().text, /放入了 Loader v/);
+  assert.doesNotMatch(textIn(flash.view()), /还没有做好/);
+  assert.match(textIn(statusPage.view()), /SAPP 校验一致/);
+});
+
+test('刷写页按通道给出相机上的步骤，不提数据线', () => {
+  const text = () => textIn(flash.view());
+  assert.match(text(), /第 1 步，共 3 步/);
+  flash.places.official.set(1);
+  assert.match(text(), /固件版本/);
+  channel.set('zplugin');
+  const titles = ['插入启动卡', '按住三键开机', '点「确定」', '点「安装 loader」', '选中 Loader', '点「开始刷写」', '安装完成'];
+  titles.forEach((title, i) => {
+    flash.places.zplugin.set(i);
+    // 一次只显示一步。
+    assert.deepEqual(titles.filter((t) => textIn(flash.view()).includes(t)), [title]);
+    assert.doesNotMatch(text(), /数据线|USB/);
+    assert.equal(/下一步/.test(text()), i < titles.length - 1);
+  });
+  assert.match(text(), /去装插件/);
+  assert.match(textIn(statusPage.view()), /存储卡/);
 });
 
 test('卡上装的版本写明在制卡页；主题页没有发布时说明原因', async () => {
   await choose();
+  sapp.BUNDLED.sha256 = await sha256hex(SAPP);
   await cards.makeCard();
   assert.equal(notice().tone, 'ok', notice().text);
   assert.match(cards.installedText(), /^已安装 v\d/);

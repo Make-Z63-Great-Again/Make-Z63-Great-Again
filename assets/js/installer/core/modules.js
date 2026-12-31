@@ -86,7 +86,7 @@ export async function inventory(card) {
 
 // 参考资料没有给出 .wlm 的魔数，这里只排除已知的其他格式。
 const FOREIGN = [
-  ['ZPLUGIN\0', 'ZFlashCore 插件（.zplugin）'],
+  ['ZPLUGIN\0', '相机固件插件（.zplugin）'],
   ['FXBPKG01', '启动包'],
   [textOf(MAGIC_V2), '启动包'],
   ['FNP1', 'Fenestra Port'],

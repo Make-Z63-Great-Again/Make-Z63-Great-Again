@@ -4,6 +4,7 @@ import * as catalogs from '../core/catalog.js';
 import * as loaders from '../core/loader.js';
 import * as runtimes from '../core/runtime.js';
 import * as themed from '../core/themes.js';
+import * as upgrades from '../core/upgrade.js';
 import { signal } from './signal.js';
 import { env, reason } from './store.js';
 
@@ -47,5 +48,8 @@ function feed(load, anyway) {
 
 export const catalog = feed(catalogs.load, true);
 export const runtime = feed(runtimes.load, true);
+/** Loader 的差分，用来合成升级固件。 */
+export const upgrade = feed(upgrades.load, false);
+/** 机内 zplugin 升级通道要装的 Loader。 */
 export const loader = feed(loaders.load, false);
 export const themes = feed(themed.load, true);

@@ -1,4 +1,4 @@
-// 官方发布的共同部分：插件、Core 与 Port、Loader 用同一套获取、开关和说明。
+// 官方发布的共同部分：插件、Core 与 Port 用同一套获取、开关和说明。
 
 import { h } from '../dom.js';
 import { Guide } from '../markdown.js';
