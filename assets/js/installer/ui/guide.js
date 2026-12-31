@@ -123,4 +123,4 @@ const SCENES = { insert: InsertCard, power: PowerOn };
 
 /** 演示一个动作的画面：动画名，或者 SAPP 的第几屏。旁边的文字说的是同一件事，所以读屏时跳过。 */
 export const Stage = (scene, file) =>
-  h('div', { class: 'stage', key: scene, 'aria-hidden': 'true' }, h('div', { class: 'stage-in' }, SCENES[scene]?.() ?? SappScreen(scene, file)));
+  h('div', { class: `stage stage-${scene}`, key: scene, 'aria-hidden': 'true' }, h('div', { class: 'stage-in' }, SCENES[scene]?.() ?? SappScreen(scene, file)));

@@ -46,7 +46,7 @@ async function askDesktop() {
 }
 
 export const view = () => [
-  h('section', { class: 'hero-card' }, Art('camera'),
+  h('section', { class: 'hero-card' }, h('div', { class: 'hero-art' }, Art('camera', 1.25)),
     h('div', { class: 'stack' }, h('h2', {}, APP), Note('为 Nikon Z6III 制作升级用的存储卡、安装插件。所有文件都在你的电脑上处理，不会上传'),
       h('div', { class: 'row' }, Link('反馈问题', `${SITE}/issues`, 'plain')))),
   Section({ title: '这个网页' },

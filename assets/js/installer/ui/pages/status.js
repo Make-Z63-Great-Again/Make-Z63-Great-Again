@@ -3,9 +3,9 @@
 import { CLEAR, REBUILD, clearFlag, installedText, rebuild, refresh } from '../card.js';
 import { h } from '../dom.js';
 import { bytes, time } from '../format.js';
-import { Body, Btn, Fact, Heading, NoCard, Note, Section } from '../parts.js';
+import { Body, Btn, ChooseCard, Empty, Fact, Heading, Note, Section } from '../parts.js';
 import { SEALED, countText, sealed } from '../plugins.js';
-import { busy, card, go, status } from '../store.js';
+import { busy, card, env, go, status } from '../store.js';
 
 const PACKAGE = {
   empty: ['plain', '没有启用的插件，不需要启动包'],
@@ -53,7 +53,13 @@ function CardFacts({ boot, plugins, flag, fenestra: { core, port, problem } }) {
 const Unread = () => h('div', { class: 'stack' },
   Note('没有读到这张卡。请重新插好存储卡，再试一次'), h('div', { class: 'row' }, Btn({ label: '重试', onPress: () => void refresh() })));
 
+/** 还没有卡时，页面上只有这一件事可做。 */
+const Start = () => env.support.card
+  ? Empty('no-card', '用读卡器接上相机的存储卡，再选中它', ChooseCard())
+  : Empty('no-card', '要查看卡上的内容，请用电脑上的 Chrome 或 Edge 打开本页。插件和主题在这里可以照常浏览',
+    Btn({ label: '看看有哪些插件', onPress: () => go('plugins') }));
+
 export const view = () => [
   Heading('状态', '这张卡上有什么。有问题的那一行旁边就是处理它的按钮'),
-  Section({ title: card() ? `存储卡 ${card().name}` : '存储卡' }, status() ? CardFacts(status()) : busy() ? Note('正在读取…') : card() ? Unread() : NoCard()),
+  Section({ title: card() ? `存储卡 ${card().name}` : '存储卡' }, status() ? CardFacts(status()) : busy() ? Note('正在读取…') : card() ? Unread() : Start()),
 ];
