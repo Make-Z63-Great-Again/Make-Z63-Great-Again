@@ -1,0 +1,35 @@
+---
+layout: default
+title: Z6III 模拟器
+plain: 在网页里操作一台尼康 Z6III：开机、翻菜单、拨转盘、拆开看结构。
+permalink: /simulator/
+nav_id: simulator
+---
+{% assign app = '/assets/simulator/index.html' | relative_url %}
+<div class="reel sim" data-sim="{{ app }}" data-files="33" data-cloud="{{ '/assets/models/z6iii-points.bin' | relative_url }}">
+  <canvas aria-hidden="true"></canvas>
+  <img class="reel-still" src="{{ '/assets/images/z6iii-points.webp' | relative_url }}" alt="" width="1200" height="1000" loading="lazy" />
+  <div class="reel-text sim-cover">
+    <section class="wrap">
+      <h1>Z6III 模拟器</h1>
+      <p class="lead">在网页里操作一台 Z6III。按键、拨轮、翻转屏和菜单都能动，也能把机身和镜头拆开看。</p>
+      <p class="actions"><a class="btn" href="{{ app }}" data-view="">打开模拟器</a></p>
+      <p class="sim-views">直接看：<a href="{{ app }}#menu" data-view="#menu">菜单</a><a href="{{ app }}#evf" data-view="#evf">取景器</a><a href="{{ app }}#explode" data-view="#explode">爆炸图</a><a href="{{ app }}#guide" data-view="#guide">拆解教程</a></p>
+      <p class="fine">第一次打开要下载约 8 MB，建议用电脑和 Wi-Fi。</p>
+    </section>
+  </div>
+  <p class="sim-load" role="status" hidden><span>正在载入模拟器</span><progress max="1" value="0" aria-label="载入进度"></progress></p>
+</div>
+
+<section class="wrap block sim-notes">
+  <h2>能做什么</h2>
+  <ul class="sim-list">
+    <li><strong>转动和缩放</strong><span>拖动空白处旋转，滚轮或双指缩放。</span></li>
+    <li><strong>开机操作</strong><span>点「开机」后，机背屏幕、肩屏和取景器都会亮。按 M 进菜单，可以改设置。</span></li>
+    <li><strong>拨轮和按键</strong><span>直接按机身上的按键，拖动拨轮。Fn 键按住再拨，可以调白平衡和对焦。</span></li>
+    <li><strong>拆开看</strong><span>「一键爆炸」展开全部零件，「拆解教程」一步步演示拆装机身和镜头。</span></li>
+    <li><strong>用摄像头试拍</strong><span>只在你点「开启摄像头」后才申请权限，画面不会离开你的电脑。</span></li>
+  </ul>
+  <p class="fine">模型按公开照片和尼康公开的维修手册制作，尺寸和内部结构有估算，不能当作维修依据。它模拟的是操作和外观，不运行相机固件，也不能用来测试插件。</p>
+</section>
+<script type="module" src="{{ '/assets/js/simulator.js' | relative_url }}"></script>

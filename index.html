@@ -5,35 +5,37 @@ nav_id: stable
 {% assign loader = site.loader | where: "is_readme", true | first %}
 {% assign z63rt  = site.Z63RT  | where: "is_readme", true | first %}
 
-<section class="hero"><div class="wrap">
-  <div class="hero-text">
-    <h1><span><b>给尼康 Z6III</b></span> <span><b>加上原厂没有的功能</b></span></h1>
-    <p class="lead">把功能文件放进存储卡，开机后就能多出一些拍照和录像的选项。</p>
-    <p class="actions"><a class="btn btn-key" href="#start">怎样开始</a><a class="btn btn-quiet" href="{{ '/progress/' | relative_url }}">查看主线进度</a>{% if site.contact_qq_group and site.contact_qq_group_url %}<a class="btn btn-quiet" href="{{ site.contact_qq_group_url | escape }}" target="_blank" rel="noopener" title="QQ 群 {{ site.contact_qq_group }}">加群交流</a>{% endif %}</p>
+<div class="reel" data-reel="{{ '/assets/models/z6iii-points.bin' | relative_url }}">
+  <div class="reel-stage" aria-hidden="true">
+    <canvas></canvas>
+    <img class="reel-still" src="{{ '/assets/images/z6iii-points.webp' | relative_url }}" alt="" width="1200" height="1000" loading="lazy" />
   </div>
-  {% include hero-camera.html %}
-</div></section>
-
-<section class="wrap block how-block" id="how">
-  <h2>它是怎样工作的</h2>
-  <div class="story">
-    <ol class="how">
-      <li class="is-now">
-        <strong>先给相机写入一个启动器</strong>
-        <span>它叫 Loader，是一小段程序，只需要写一次。</span>
-      </li>
-      <li>
-        <strong>把功能文件放进存储卡</strong>
-        <span>想加功能或换功能，改卡上的文件就行，不用再动相机。</span>
-      </li>
-      <li>
-        <strong>开机，在菜单里找到新选项</strong>
-        <span>卡上没有这些文件时，相机不会加载新功能。</span>
-      </li>
-    </ol>
-    {% include story-stage.html %}
+  <div class="reel-text">
+    <section class="wrap">
+      <h1><span><b>给尼康 Z6III</b></span> <span><b>加上原厂没有的功能</b></span></h1>
+      <p class="lead">把功能文件放进存储卡，开机后就能多出一些拍照和录像的选项。</p>
+      <p class="actions"><a class="btn" href="#start">怎样开始</a><a class="btn btn-quiet" href="{{ '/progress/' | relative_url }}">查看主线进度</a>{% if site.contact_qq_group and site.contact_qq_group_url %}<a class="btn btn-quiet" href="{{ site.contact_qq_group_url | escape }}" target="_blank" rel="noopener" title="QQ 群 {{ site.contact_qq_group }}">加群交流</a>{% endif %}</p>
+    </section>
+    <section class="wrap" id="how">
+      <h2>先给相机写入一个启动器</h2>
+      <p>它叫 Loader，是一小段程序，只需要写一次。</p>
+    </section>
+    <section class="wrap">
+      <h2>把功能文件放进存储卡</h2>
+      <p>想加功能或换功能，改卡上的文件就行，不用再动相机。</p>
+    </section>
+    <section class="wrap">
+      <h2>开机，在菜单里找到新选项</h2>
+      <p>卡上没有这些文件时，相机不会加载新功能。</p>
+    </section>
+    <section class="wrap">
+      <h2>手边没有相机，也能先摸一摸</h2>
+      <p>网页里的 Z6III 可以转动、开机、翻菜单、拨转盘，还能一件件拆开看。</p>
+      <p class="actions"><a class="btn" href="{{ '/simulator/' | relative_url }}">打开 Z6III 模拟器</a></p>
+    </section>
   </div>
-</section>
+</div>
+<noscript><style>.reel-stage canvas { display: none; } .reel-still { display: block; }</style></noscript>
 
 <section class="wrap block start" id="start">
   <div>
@@ -63,4 +65,4 @@ nav_id: stable
   </aside>
   {% endif %}
 </section>
-<script type="module" src="{{ '/assets/js/story.js' | relative_url }}"></script>
+<script type="module" src="{{ '/assets/js/reel.js' | relative_url }}"></script>
