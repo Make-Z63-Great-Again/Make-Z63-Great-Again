@@ -51,6 +51,6 @@ updated: 2026-12-31
 
 1. 用读卡器把存储卡接上电脑，打开在线安装器的[制卡]({{ '/installer/#card' | relative_url }})页，装好 Fenestra。
 2. 到[插件]({{ '/installer/#plugins' | relative_url }})页挑选需要的功能。
-3. 把卡插回相机开机，`设定菜单` 里出现 `扩展功能`，说明加载成功。插件默认是关的，在这里打开。
+3. 把卡插回相机开机，`设定菜单` 最上面出现 `扩展功能`，说明加载成功。插件默认是关的，在这里打开。
 
 想自己复制文件，看[手动安装]({{ '/installer/manual/' | relative_url }})。每个插件的用法见 [Fenestra 和插件怎样用]({{ '/m6ga/readme/' | relative_url }})。
