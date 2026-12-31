@@ -3,6 +3,7 @@ layout: about
 title: 关于
 heading: 关于 M6GA
 nav_id: about
+team: true
 permalink: /about/
 ---
 
