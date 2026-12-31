@@ -477,7 +477,7 @@ code { font-family: ui-monospace, SFMono-Regular, Consolas, Menlo, monospace; fo
 .team-links { display: flex; flex-wrap: wrap; gap: 0 14px; margin-top: 2px; font-size: 14px; line-height: 1.7; }
 .team-hint { display: none; }
 @media (max-width: 640px) {
-  .team { width: 100%; left: 0; translate: none; margin-bottom: 150px; }
+  .team { width: 100%; left: 0; translate: none; margin-bottom: 172px; }
   .team-card { left: 0 !important; top: auto !important; bottom: -150px; width: 100%; max-width: none; min-height: 138px; box-shadow: inset 0 0 0 2px var(--c); }
   .team-hint { position: absolute; inset: auto 0 -150px; display: grid; place-items: center; height: 138px; border-radius: 14px; background: var(--panel); color: var(--muted); font-size: 15px; }
   .has-open > .team-hint { visibility: hidden; }
