@@ -23,6 +23,8 @@ document.querySelectorAll('[data-filter-scope]').forEach((scope) => {
       if (count) count.textContent = `${n} 项`;
     });
     if (result) result.textContent = `显示 ${shown} 项研发内容`;
+    // 筛选记在这条浏览记录里，从功能页退回来时还是原来的样子。
+    history.replaceState({ kind: current }, '');
   }
 
   /** 留下的条目滑到新位置，其余淡出。名字只在这一刻加上，免得拖慢换页。 */
@@ -45,4 +47,6 @@ document.querySelectorAll('[data-filter-scope]').forEach((scope) => {
   }
 
   buttons.forEach((b) => b.addEventListener('click', () => animate(b.dataset.kindFilter)));
+  const kept = history.state?.kind;
+  if (kept && kept !== 'all' && [...buttons].some((b) => b.dataset.kindFilter === kept)) apply(kept);
 });
