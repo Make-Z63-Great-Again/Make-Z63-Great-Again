@@ -31,7 +31,12 @@ document.querySelectorAll('[data-filter-scope]').forEach((scope) => {
   function animate(next) {
     if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return apply(next);
     const moving = [...scope.querySelectorAll('.feature, .topic h2')];
-    moving.forEach((el, i) => { el.style.viewTransitionName = `item-${i}`; });
+    // 只给画面里的起名：看不见的不用动，手机上也不会卡。
+    const name = () => moving.forEach((el, i) => {
+      const box = el.getBoundingClientRect();
+      el.style.viewTransitionName = box.height && box.bottom > 0 && box.top < innerHeight ? `item-${i}` : '';
+    });
+    name();
     const root = document.documentElement;
     root.classList.add('is-sorting');
     const clear = () => {
@@ -39,7 +44,7 @@ document.querySelectorAll('[data-filter-scope]').forEach((scope) => {
       root.classList.remove('is-sorting');
       moving.forEach((el) => { el.style.viewTransitionName = ''; });
     };
-    const change = document.startViewTransition(() => apply(next));
+    const change = document.startViewTransition(() => { apply(next); name(); });
     latest = change;
     // 连着点两次或马上换页时，过渡会被跳过，结果照样生效。
     change.ready.catch(() => {});
