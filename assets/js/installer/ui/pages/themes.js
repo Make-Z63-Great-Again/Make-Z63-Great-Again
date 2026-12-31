@@ -95,7 +95,7 @@ export function view() {
       Btn({ label: '重新获取', disabled: themes.loading() || busy(), onPress: () => void themes.load() })),
     Before(),
     Fetching(themes, '主题与预览图'),
-    listing && !release && Empty('no-plugins', listing.test ? nothing(listing.test, '主题') : '官方仓库还没有发布主题。发布后会出现在这里'),
+    listing && !release && Empty('no-themes', listing.test ? nothing(listing.test, '主题') : '官方仓库还没有发布主题。发布后会出现在这里'),
     release?.warning && Note(release.warning),
     release && h('ul', { class: 'themes', key: 'themes' }, release.themes.map(Card)),
     onCard()?.length > 0 && Mine(onCard()),

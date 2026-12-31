@@ -93,7 +93,8 @@
 .banner { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 10px; background: var(--panel); font-size: 15px; line-height: 1.55; }
 .banner p { flex: 1; overflow-wrap: anywhere; }
 .banner .b { flex: none; padding: 5px 12px; background: var(--bg); }
-.banner .mark { background: none; }
+.banner .mark:not(.mark-plain) { width: 26px; height: 26px; background: color-mix(in srgb, currentColor 18%, transparent); }
+.banner .mark svg { width: 17px; height: 17px; }
 .banner-ok { background: var(--ok-bg); }
 .banner-warn { background: var(--warn-bg); }
 .banner-bad { background: var(--bad-bg); }
@@ -106,16 +107,11 @@
 
 /* 插图 */
 .art { flex: none; display: block; max-width: 100%; }
-.hero-card { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 20px clamp(20px, 4vw, 40px); padding: clamp(20px, 3vw, 32px); border-radius: 20px; background: var(--hero); color: var(--hero-ink);
-  --art-body: #f1f1ea; --art-shade: #cfcfc5; --art-line: #12120f; --art-soft: #98988c; --art-screen: #b4b4a9; }
-#installer .hero-card .note { color: var(--hero-muted); }
-.hero-card :focus-visible { outline-color: var(--hero-ink); }
-.hero-card .b-primary { background: var(--hero-btn); border-color: var(--hero-btn); color: var(--hero-on-btn); }
-@media (hover: hover) { .hero-card .b-primary:hover:not(:disabled) { background: var(--hero-btn-hover); border-color: var(--hero-btn-hover); } }
-.hero-card .b-plain { color: var(--hero-ink); border-color: var(--hero-line); }
-@media (hover: hover) { .hero-card .b-plain:hover:not(:disabled) { border-color: var(--hero-ink); } }
-.hero-card :is(.b-link, .b-quiet) { color: var(--hero-ink); }
-.empty { display: grid; justify-items: center; gap: 14px; padding: 40px 20px; text-align: center; }
+.hero-card { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 20px clamp(20px, 4vw, 40px); padding: 12px clamp(20px, 3vw, 32px) 12px 12px; border-radius: 20px; background: var(--panel); }
+/* 相机画在黄底上，用浅色版的颜色，描边在两种主题下都看得清。 */
+.hero-art { display: grid; place-items: center; padding: 28px 32px; border-radius: 12px; background: var(--spot); overflow: hidden;
+  --art-body: #fff; --art-shade: #e6e6de; --art-line: #12120f; --art-soft: #98988c; --art-screen: #cdcdc3; }
+.empty { display: grid; justify-items: center; gap: 12px; padding: 20px 20px 28px; text-align: center; text-wrap: balance; }
 
 /* 表单 */
 .check { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; }
@@ -130,7 +126,7 @@
 @media (hover: hover) { .tabs button:hover { color: var(--ink); } }
 .tabs [aria-selected="true"] { background: var(--bg); color: var(--ink); font-weight: 650; }
 .channels { border-radius: 999px; }
-.channels button { flex: 1 1 0; display: grid; justify-items: center; gap: 1px; padding: 9px 18px; border-radius: 999px; white-space: normal; }
+.channels button { text-wrap: balance; flex: 1 1 0; display: grid; justify-items: center; gap: 1px; padding: 9px 18px; border-radius: 999px; white-space: normal; }
 .channels small { color: var(--muted); font-size: 13px; font-weight: 400; }
 .tabs-steps { flex-wrap: wrap; background: none; padding: 0; gap: 8px; }
 .tabs-steps button { display: flex; align-items: center; gap: 8px; padding: 7px 14px 7px 8px; }
@@ -209,6 +205,9 @@
 /* 刷写 */
 .stage { display: grid; place-items: center; min-height: 302px; padding: 16px; border-radius: 16px; background: var(--panel); overflow: hidden; }
 .stage-in { position: relative; width: 440px; height: 270px; }
+/* 插卡这一幕只有机身一处动作，放大到占满画面，机身居中。 */
+.stage-insert { place-content: center; }
+.stage-insert .stage-in { zoom: 1.6; }
 .stage-in .art { max-width: none; overflow: visible; }
 .layer { position: absolute; inset: 0; }
 .at { position: absolute; }
@@ -266,15 +265,20 @@
   .desk { max-width: none; min-height: 60vh; }
 }
 @media (max-width: 640px) {
-  .hero-card { grid-template-columns: minmax(0, 1fr); }
+  .hero-card { grid-template-columns: minmax(0, 1fr); padding: 12px 12px 20px; }
+  .hero-card > .stack { padding-inline: 8px; }
   .items { grid-template-columns: minmax(0, 1fr); }
   .fact { grid-template-columns: minmax(0, 1fr); }
   .fact-text { padding-left: 30px; }
   .banner { flex-wrap: wrap; }
   .banner p { flex: 1 1 70%; }
+  .banner > .b { margin-left: 38px; }
   .detail-head { flex-wrap: wrap; }
   .stage { min-height: 0; padding: 12px 0; }
   .stage-in { zoom: .72; }
+  .stage-insert .stage-in { zoom: 1.15; }
+  .channels button { padding-inline: 8px; font-size: 14px; }
+  .channels small { font-size: 12.5px; }
   .walk .stage { height: 226px; }
   .walk .walk-help { height: auto; min-height: 226px; }
   .walk-help li { padding: 0 20px; }

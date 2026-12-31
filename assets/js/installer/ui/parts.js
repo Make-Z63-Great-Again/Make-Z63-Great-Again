@@ -75,7 +75,7 @@ export const Banner = ({ tone = 'plain', text, action, onAction, onDismiss, key,
     onDismiss && h('button', { type: 'button', class: 'x', 'aria-label': '关闭提示', onClick: onDismiss },
       h('svg', { viewBox: '0 0 16 16', width: 14, height: 14, 'aria-hidden': 'true' }, h('path', { d: MARK.bad }))));
 
-export const Empty = (art, text, ...kids) => h('div', { class: 'empty' }, Art(art), Note(text), kids);
+export const Empty = (art, text, ...kids) => h('div', { class: 'empty' }, Art(art, 1.6), Note(text), kids);
 
 export const Check = ({ label, checked, disabled, onChange, hint }) =>
   h('label', { class: 'check' },

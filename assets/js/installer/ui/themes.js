@@ -5,7 +5,7 @@ import { changeCard, ops } from './card.js';
 import { themes } from './feeds.js';
 import { installed, same } from './plugins.js';
 import { signal } from './signal.js';
-import { card, status } from './store.js';
+import { card, env, status } from './store.js';
 
 /** 相机靠这个插件读取主题。 */
 const PLUGIN = 'theme';
@@ -33,7 +33,7 @@ export const titleOf = (mine) => named(mine)?.name ?? (mine.name || mine.path);
 
 /** 装之前或装之后还差什么 `{text, plugins}`；什么都不缺时为空。 */
 export function missing() {
-  if (!status()) return { text: '可以先看看有哪些主题。安装前，请先选择存储卡', plugins: false };
+  if (!status()) return { text: env.support.card ? '可以先看看有哪些主题。安装前，请先选择存储卡' : '这个浏览器不能写存储卡，这里只能浏览。安装请用电脑上的 Chrome 或 Edge，或桌面版安装器', plugins: false };
   if (!status().plugins) return { text: '这张卡还没有制作过，请先到制卡页制卡', plugins: false };
   const plugin = installed().find((m) => same(m.stem, PLUGIN));
   if (plugin && plugin.state !== 'disabled') return null;
