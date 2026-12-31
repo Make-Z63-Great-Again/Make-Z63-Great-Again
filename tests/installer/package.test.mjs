@@ -296,3 +296,16 @@ test('本站镜像里的官方发布包都能用', async () => {
   p.checkPort(release.port.data);
   await switches.Package.parse(await p.build());
 });
+
+test('网站上写的版本和插件与本站镜像一致', () => {
+  const text = (path) => readFileSync(new URL(`../../${path}`, import.meta.url), 'utf8');
+  const { repos } = JSON.parse(text('assets/packages/releases/releases.json'));
+  const one = (source, key) => source.match(new RegExp(`^${key}: "(.+)"$`, 'm'))?.[1];
+  const loader = text('content/_loader/README.md');
+  const m6ga = text('content/_M6GA/README.md');
+  assert.equal(one(loader, 'version'), repos['M6GA-Loader'].find((r) => !r.prerelease).tag_name);
+  assert.equal(one(m6ga, 'version') ?? one(m6ga, 'beta_version'), repos['M6GA-Fenestra'][0].tag_name);
+  const stems = repos['M6GA-Plugins'].flatMap((r) => Object.keys(JSON.parse(text(`assets/packages/releases/M6GA-Plugins/${r.tag_name}/guides.json`))));
+  const listed = [...m6ga.matchAll(/^    file: (.+)\.wlm$/gm)].map((m) => m[1]);
+  assert.deepEqual(listed.sort(), [...new Set(stems)].sort());
+});

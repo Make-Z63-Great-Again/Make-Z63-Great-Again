@@ -209,19 +209,19 @@ function menu(count) {
   const glass = rounded(180, 122, 3);
   glass.forEach((a, i) => { const b = glass[(i + 1) % glass.length]; s.line([...a, 3.2], [...b, 3.2], LINE, 0.4, 5); });
   s.fill(body, 2.9, DIM, 0.12);
-  s.text('我的菜单', -62, 41, 3.4, 14, LINE, { density: 20 });
+  s.text('设定菜单', -62, 41, 3.4, 14, LINE, { density: 20 });
   s.line([-68, 34, 3.4], [84, 34, 3.4], LINE, 0.4, 5).line([-70, 56, 3.4], [-70, -56, 3.4], BODY, 0.4, 5);
   for (let i = 0; i < 6; i++) {
     const y = 44 - i * 17.6;
-    if (i === 5) s.rect(-85, y - 5, 10, 10, 3.4, KEY, 3);
+    if (i === 4) s.rect(-85, y - 5, 10, 10, 3.4, KEY, 3);
     else s.add(110, BODY, () => { const a = s.rand() * 6.3; return [-80 + 4 * Math.cos(a), y + 4 * Math.sin(a), 3.4, 0, 0, 1]; });
   }
-  ['添加项目', '删除项目', '为项目排序', '选择标签'].forEach((row, i) => {
+  ['格式化存储卡', '语言', '时区和日期', '显示屏亮度'].forEach((row, i) => {
     s.text(row, -57, 18.5 - i * 17, 3.4, 12, LINE, { density: 20, weight: 600 });
     s.line([-62, 12 - i * 17, 3.4], [84, 12 - i * 17, 3.4], BODY, 0.3, 2);
   });
   // 新的一行：黄字，外面一圈黄框。
-  s.text('Z63RT', -57, -54.6, 3.5, 13.5, KEY, { density: 20, weight: 800 });
+  s.text('扩展功能', -57, -54.6, 3.5, 12.5, KEY, { density: 20, weight: 800 });
   const [x0, x1, y0, y1] = [-63, 84, -58, -41.5];
   s.rect(x0, y0, x1 - x0, y1 - y0, 3.3, KEY, 0.25);
   s.line([x0, y0, 3.4], [x1, y0, 3.4], KEY, 0.6, 9).line([x1, y0, 3.4], [x1, y1, 3.4], KEY, 0.6, 9).line([x1, y1, 3.4], [x0, y1, 3.4], KEY, 0.6, 9).line([x0, y1, 3.4], [x0, y0, 3.4], KEY, 0.6, 9);

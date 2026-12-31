@@ -9,12 +9,13 @@
 | 关于页面的标题和正文 | 根目录的 `ABOUT.md` |
 | 一项功能的介绍、进度、测试记录 | `content/_plugins/`、`content/_fenestra/`、`content/_loader/` 里对应的 `.md` |
 | 新增一项功能或教程 | 复制 `_templates/module.md` 或 `_templates/guide.md` 到对应文件夹，再填写 |
-| Loader、Z63RT 的版本号和下载地址 | `content/_loader/README.md`、`content/_Z63RT/README.md` 开头的 `version` 和 `release_url` |
-| 首页 Z63RT 卡片里的用法 | `content/_Z63RT/README.md` 开头每个功能的 `use`，补充的要求写在 `more` |
+| Loader、Fenestra 的版本号和下载地址 | `content/_loader/README.md` 开头的 `version` 和 `release_url`、`content/_M6GA/README.md` 开头的 `beta_version` 和 `beta_release_url` |
+| 首页“现在能装的功能” | `content/_M6GA/README.md` 开头的 `features`：用法写在 `use`，补充的要求写在 `more` |
+| 给 Z63RT 老用户的迁移说明 | `z63rt.md` |
 | 首页的 QQ 群号和加群链接 | `_config.yml` 的 `contact_qq_group` 和 `contact_qq_group_url` |
 | M6GA 主线发布了稳定版 | 在 `content/_M6GA/README.md` 开头加上 `version` 和 `release_url`，再改一下 `plain`，“还没有稳定版”的提示会自动消失 |
 | 在线安装器的页面和功能 | `installer.html`、`assets/js/installer/`、`assets/css/installer.css`；改完运行 `npm test` |
-| 在线安装器里的 Loader、Fenestra、插件版本 | 运行 `node scripts/sync-releases.mjs`，从 GitHub 发布更新站内镜像 |
+| 在线安装器里的 Loader、Fenestra、插件版本 | 运行 `node scripts/sync-releases.mjs`，从 GitHub 发布更新站内镜像，再改上面两处版本号；没改时 `npm test` 会报错 |
 | 在线安装器的插图 | 运行 `node scripts/sync-installer-art.mjs <M6GA-Installer 目录>` |
 | 手动安装说明 | `installer-manual.html` |
 | 四种进度的叫法和解释 | `_data/status.yml` |

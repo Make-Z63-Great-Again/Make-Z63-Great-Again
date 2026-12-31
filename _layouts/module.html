@@ -37,7 +37,13 @@ nav_id: progress
       <p>{{ page.plain_note | escape }}</p>
     </div>
     {% endif %}
-    {% if page.layer == 'plugins' or page.layer == 'fenestra' %}{% unless m6ga.version or page.status == 'standalone_released' %}
+    {% assign bundled = nil %}{% if page.current_id %}{% assign bundled = m6ga.features | where: "id", page.current_id | first %}{% endif %}
+    {% if bundled %}
+    <div>
+      <strong>能下载吗</strong>
+      <p>{% if m6ga.version %}能{% else %}有公测版{% endif %}，可以在<a href="{{ '/installer/#plugins' | relative_url }}">在线安装器</a>里装。{{ bundled.use | escape }}</p>
+    </div>
+    {% elsif page.layer == 'plugins' or page.layer == 'fenestra' %}{% unless m6ga.version or page.status == 'standalone_released' %}
     <div>
       <strong>能下载吗</strong>
       <p>页面只记录研发进展，不代表它已进入当前发布清单或稳定版。</p>

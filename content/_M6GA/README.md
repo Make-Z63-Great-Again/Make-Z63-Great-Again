@@ -1,37 +1,66 @@
 ---
 is_readme: true
 title: M6GA 当前版本
+nav_id: guides
 
+# 首页、教程页、进度页、功能页和手动安装页会读取下面几行，发新版时请一起改；`npm test` 会核对版本与站内镜像一致。
 # 正式稳定版发布后再填写 version 和 release_url；公测版使用 beta_* 字段
-plain_title: "M6GA 主线（Fenestra）"
-plain: "M6GA 主线尚未发布正式稳定版；目前提供公测版 Fenestra v0.4.0-beta.1（兼容 M6GA-Loader v0.1.4+，推荐 v0.1.5，含 4 个已验证便携插件），可在在线安装器中体验。"
-beta_version: "v0.4.0-beta.1"
-beta_release_url: "https://github.com/Make-Z63-Great-Again/Make-Z63-Great-Again/releases/tag/v0.4.0-beta.1"
-beta_fenestra_url: "https://github.com/Make-Z63-Great-Again/M6GA-Fenestra/releases/tag/v0.4.0-beta.1"
-beta_plugins_url: "https://github.com/Make-Z63-Great-Again/M6GA-Plugins/releases/tag/v0.4.0-beta.1"
-beta_card_zip: "/assets/packages/fenestra/M6GA-Z6III-C201-v0.4.0-beta.1.zip"
-beta_card_zip_sha256: "17b1e9a719e12281fd441f72c6cd7ffdc0a3934b3f1134037c4aff7abe74a66c"
-beta_boot_bin_sha256: "be84000bc55d507a762a07000772112cfb129362f7e537f3154c7125c377092e"
-beta_port_sha256: "8c430e6db8a9cfed9d0c5a6a8c9a6e60f4b38e79e0739499bf122964c5ec0f1c"
-beta_plugins:
-  grid_unlock.wlm: "81cd0f27fa512d50a0978dbaa11998951633a14d01cc81d2ec5700f960239850"
-  lang_switch.wlm: "82136cecf3bbf95df1a1f0c1aaa3ea64231911f7b031abec789030b9b40404c2"
-  shutter.wlm: "375ba6e6fe5a7b53f4c0e5248db12c5ef1b6e1ebd6c24b0caeb279f3251c58bb"
-  vorient.wlm: "6d624e8f3f0a4288ef78ac85e34c5117e551256973d2cd302a0617e52f100cd7"
+plain_title: "Fenestra 和插件怎样用"
+plain: "Fenestra 是放在存储卡上的底座，插件是一个个功能文件。目前是公测版，还没有正式稳定版。"
+beta_version: "v0.5.2-beta.3"
+beta_release_url: "https://github.com/Make-Z63-Great-Again/M6GA-Fenestra/releases/tag/v0.5.2-beta.3"
+beta_plugins_url: "https://github.com/Make-Z63-Great-Again/M6GA-Plugins/releases"
+# 已经能装的插件。id 与插件文档的 current_id 相同，file 是卡上的文件名
+features:
+  - id: shutter
+    file: shutter.wlm
+    name: "自定义快门声"
+    use: "把 WAV 声音文件放进存储卡的 FENESTRA/SHUTTER_SOUND 文件夹，开机后在“设定菜单 → 相机声音 → 类型”里选，选中就能试听。"
+    more: "最多列出 13 个，每个不超过 1.5 秒。要求 16 位、8–48 kHz，文件名只用英文字母和数字。"
+  - id: grid_unlock
+    file: grid_unlock.wlm
+    name: "更多参考线"
+    use: "在“扩展功能”里打开“参考线解锁”，再到原厂的 d16（拍照）和 g17（视频）菜单里选，9 种参考线都能用，包括 2.35:1 电影画幅。"
+  - id: lang_switch
+    file: lang_switch.wlm
+    name: "切换菜单语言"
+    use: "在“扩展功能”的“语言切换”里，可以直接换成简体中文、繁體中文、English 或日本語，也可以解锁全部 36 种语言，再到原厂语言菜单里选。"
+  - id: vorient
+    file: vorient.wlm
+    name: "视频方向数据"
+    use: "竖着录的视频，在手机和剪辑软件里会自动转正。在“扩展功能”的“视频方向数据”里选自动，或指定一个方向。"
+    more: "只对设置之后新录的视频有效。"
+  - id: nraw_tier
+    file: nrawtier.wlm
+    name: "N-RAW 画质分四档"
+    use: "在“扩展功能 → 视频功能”里打开“N-RAW 档位”，再到“视频拍摄菜单 → 视频品质（N-RAW）”里选高品质、精细、标准或基本。"
+    more: "测试时有人遇到切换档位后相机自动重启，重要拍摄前请先试录。"
 ---
 
-M6GA 为项目主线（共享框架 `M6GA-Fenestra` 与便携插件 `M6GA-Plugins`），目前暂未发布正式稳定版。
+## 用之前
 
-## 当前公测版：v0.4.0-beta.1（Z6III C2.01）
+相机里要先写好[启动器 Loader]({{ '/loader/readme/' | relative_url }})，推荐 v0.1.7，最低 v0.1.5。
 
-- 整合包：[Make-Z63-Great-Again v0.4.0-beta.1](https://github.com/Make-Z63-Great-Again/Make-Z63-Great-Again/releases/tag/v0.4.0-beta.1)
-- 核心与端口：[M6GA-Fenestra v0.4.0-beta.1](https://github.com/Make-Z63-Great-Again/M6GA-Fenestra/releases/tag/v0.4.0-beta.1)
-- 便携插件：[M6GA-Plugins v0.4.0-beta.1](https://github.com/Make-Z63-Great-Again/M6GA-Plugins/releases/tag/v0.4.0-beta.1)（`lang_switch`、`grid_unlock`、`shutter`、`vorient`）
-- 兼容启动器：[M6GA-Loader v0.1.5](https://github.com/Make-Z63-Great-Again/M6GA-Loader/releases/tag/v0.1.5)（兼容 `v0.1.4+`）
+制卡和装插件都可以在[在线安装器]({{ '/installer/#card' | relative_url }})里完成。想自己复制文件，看[手动安装]({{ '/installer/manual/' | relative_url }})。
 
-可直接前往 [在线安装器]({{ '/installer/' | relative_url }}) 制卡、刷写启动器和安装插件，不用自己下载这些文件。插件默认关闭，开机后需在相机「设定菜单 → 扩展功能」中启用。
+## 能装的插件
 
-## 注意事项
+插件装好后默认是关的。开机后到相机的“设定菜单 → 扩展功能”里打开。
 
-- 安全格式化（Safe Format）尚未在真机实测，格式化前请先备份存储卡。
-- `qr_scan`（二维码识别）尚未迁移为 `.wlm` 插件，如需使用请暂选 Z63RT v0.1.5。
+{% for f in page.features %}
+### {{ f.name }}
+
+{{ f.use }}{% if f.more %} {{ f.more }}{% endif %}
+
+{% endfor %}
+
+## 注意
+
+- 这是公测版，可能遇到死机或重启。出问题时取出存储卡再开机，相机就不会加载这些功能。
+- 格式化会清掉卡上的功能文件，格式化前请先备份。
+- 旧版 Z63RT 的扫二维码还没有做成插件。
+
+## 发布页
+
+- [M6GA-Fenestra {{ page.beta_version }}]({{ page.beta_release_url }})
+- [M6GA-Plugins]({{ page.beta_plugins_url }})
