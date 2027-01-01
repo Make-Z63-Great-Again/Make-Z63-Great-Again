@@ -59,19 +59,27 @@ export async function onCard(card) {
 
 export const load = (web, test) => releases.newest(web, REPO, test, (r) => fetchBundle(web, r));
 
-/** 发布里的 `[普通包, 组合包]`，没有的不列。 */
+/** 从 v0.5.4 起包名改为 `M6GA-Z63-C201-Port-<标签>.zip`，而且只发组合包。 */
+const STEMS = [`${REPO}-z63-c201`, 'M6GA-Z63-C201-Port'];
+
+/** 发布里能用的安装包，普通包在前，组合包在后。名字都对不上、但只附了一个 `.zip` 时就用它。 */
 export function assetsOf(release) {
   const names = (release.assets ?? []).map((a) => a.name);
-  const name = (suffix) => `${REPO}-z63-c201-${release.tag_name}${suffix}.zip`;
-  const combined = [name('-fpb1'), name('-bundled')].find((n) => names.includes(n));
-  return [names.includes(name('')) && name(''), combined].filter(Boolean);
+  const named = (suffix) => STEMS.map((stem) => `${stem}-${release.tag_name}${suffix}.zip`).find((n) => names.includes(n));
+  const found = [named(''), named('-fpb1') ?? named('-bundled')].filter(Boolean);
+  if (found.length) return found;
+  const zips = names.filter((n) => /\.zip$/i.test(n));
+  return zips.length === 1 ? zips : [];
 }
 
-/** 普通包里 Core 与 Port 是两个文件；组合包是单个 `BOOT.BIN`，放在 `combined` 里。 */
+/**
+ * 普通包里 Core 与 Port 是两个文件；组合包是单个 `BOOT.BIN`。两种都有时组合包放在 `combined` 里。
+ * 是哪一种以内容为准，不看名字。
+ */
 async function fetchBundle(web, release) {
-  const [separate, combined] = assetsOf(release);
-  if (!separate) fail('no-package', `${release.tag_name} 没有附带 Z6III C2.01 的安装包`);
-  const main = await fetchOne(web, release, separate);
+  const [first, combined] = assetsOf(release);
+  if (!first) fail('no-package', `${release.tag_name} 没有附带 Z6III C2.01 的安装包`);
+  const main = await fetchOne(web, release, first);
   if (!combined) return main;
   try {
     const extra = await fetchOne(web, release, combined);

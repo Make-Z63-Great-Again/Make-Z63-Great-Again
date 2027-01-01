@@ -7,8 +7,8 @@ nav_id: guides
 # 正式稳定版发布后再填写 version 和 release_url；公测版使用 beta_* 字段
 plain_title: "Fenestra 和插件怎样用"
 plain: "Fenestra 是放在存储卡上的底座，插件是一个个功能文件。目前是公测版，还没有正式稳定版。"
-beta_version: "v0.5.2-beta.3"
-beta_release_url: "https://github.com/Make-Z63-Great-Again/M6GA-Fenestra/releases/tag/v0.5.2-beta.3"
+beta_version: "v0.5.4-beta.1"
+beta_release_url: "https://github.com/Make-Z63-Great-Again/M6GA-Fenestra/releases/tag/v0.5.4-beta.1"
 beta_plugins_url: "https://github.com/Make-Z63-Great-Again/M6GA-Plugins/releases"
 # 已经能装的插件。id 与插件文档的 current_id 相同，file 是卡上的文件名
 features:
@@ -96,4 +96,4 @@ features:
   - `dev` 分支进展：PR #74/#75（合规清理与上游直接署名）、PR #76（外置 `SHA256SUMS.txt` 逐文件校验）、PR #77（31 个插件原创 `64×64` SVG 图标）、PR #78（`m6ga.release/v2` 的 `icon_path`/`icon_url` 规范）均已合入 `dev`
 - [M6GA-Installer PR #10（草稿）](https://github.com/Make-Z63-Great-Again/M6GA-Installer/pull/10)：正在接入远程 SVG 图标（`icon_url`）与 `catalog` 目录索引（及 `tools`/`audio` 分类映射），尚未合入，并非正式发布版。
 
-> 门户站内离线镜像（`assets/packages/releases/`）已同步至 `M6GA-Plugins v0.4.1-beta.1` 与 `nraw_tier-v0.3.0-beta.1`，供网页安装器离线校验下载。
+> 门户站内离线镜像（`assets/packages/releases/`）已同步至 `M6GA-Fenestra v0.5.4-beta.1`、`M6GA-Plugins v0.4.1-beta.1` 与 `nraw_tier-v0.3.0-beta.1`，供网页安装器离线校验下载。
