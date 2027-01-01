@@ -1,7 +1,6 @@
 // 插件市场与插件详情。
 
 import { fileName, bytes } from '../format.js';
-import { runtimeReady } from '../card.js';
 import { h } from '../dom.js';
 import { catalog } from '../feeds.js';
 import { Guide } from '../markdown.js';
@@ -45,10 +44,10 @@ const Groups = (names, current) =>
 function before() {
   if (busy()) return null;
   if (!status()) {
-    return env.support.card ? '可以先看看有哪些插件。安装前，请先选择存储卡' : '这个浏览器不能写存储卡，这里只能浏览。安装请用电脑上的 Chrome 或 Edge，或桌面版安装器';
+    return env.support.card ? '可以先看看有哪些插件。安装前，请先到「加载存储卡」里选择存储卡' : '这个浏览器不能写存储卡，这里只能浏览。安装请用电脑上的 Chrome 或 Edge，或桌面版安装器';
   }
   if (sealed()) return SEALED;
-  return runtimeReady() ? null : '卡上还缺 Core 与 Port，安装第一个插件时会一并装好';
+  return null;
 }
 const Before = () => before() && Note(before());
 

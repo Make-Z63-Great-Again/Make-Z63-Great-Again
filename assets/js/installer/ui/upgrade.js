@@ -5,10 +5,10 @@ import { fail } from '../core/util.js';
 import { changeCard, ops, withRuntime } from './card.js';
 import { upgrade } from './feeds.js';
 import { signal } from './signal.js';
-import { act, card, status } from './store.js';
+import { act, card, recall, status } from './store.js';
 
 /** 选的升级通道：`official` 或 `zplugin`。制卡页和刷写页共用。 */
-export const channel = signal('official');
+export const channel = signal(['official', 'zplugin'].includes(recall('channel')) ? recall('channel') : 'official');
 
 /** 选好并核对过的原厂固件，浏览器给的 `File`。 */
 export const stock = signal(null);

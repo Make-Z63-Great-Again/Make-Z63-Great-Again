@@ -327,3 +327,47 @@
 @keyframes pop-in { from { opacity: 0; translate: 0 20px; scale: .97; } }
 @keyframes fade-in { from { opacity: 0; } }
 @keyframes draw { from { stroke-dashoffset: 14; } to { stroke-dashoffset: 0; } }
+
+/* Loader：左边是步骤的线，右边是具体操作 */
+.loader { display: grid; grid-template-columns: minmax(150px, 220px) minmax(0, 1fr); gap: 32px; align-items: start; }
+.rail { list-style: none; margin: 0; padding: 0; display: grid; }
+.rail-item { position: relative; }
+.rail-item:not(:last-child)::after { content: ''; position: absolute; left: 17px; top: 38px; bottom: -2px; width: 2px; background: var(--line); }
+.rail-item.over:not(:last-child)::after { background: var(--main); }
+.rail-item button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 36px; margin-bottom: 14px; padding: 0; border: 0; background: none; color: var(--muted); font: inherit; text-align: left; cursor: pointer; }
+.rail-item.at button { color: inherit; font-weight: 600; }
+.step-dot { position: relative; z-index: 1; flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--line); background: var(--bg); color: var(--muted); font-weight: 600; }
+.rail-item.at .step-dot { border-color: var(--main); color: var(--main); }
+.rail-item.over .step-dot { border-color: var(--main); background: var(--main); color: var(--bg); }
+.loader-step { display: grid; gap: 16px; min-width: 0; }
+.loader-step h2 { font-size: 22px; }
+.step-body { display: grid; gap: 16px; }
+.loader-go .gap { flex: 1; }
+.camera { display: grid; gap: 14px; }
+.camera .stage { height: 302px; }
+@media (max-width: 640px) {
+  .loader { grid-template-columns: 1fr; gap: 16px; }
+  .rail { grid-auto-flow: column; grid-auto-columns: max-content; gap: 8px; overflow-x: auto; }
+  .rail-item::after { display: none; }
+  .rail-item button { margin: 0; }
+  .rail-title { display: none; }
+  .rail-item.at .rail-title { display: inline; }
+  .camera .stage { height: 226px; }
+}
+
+/* 没有加载存储卡时，不能用的导航项 */
+.side nav a.disabled { opacity: .4; cursor: not-allowed; }
+@media (hover: hover) { .side nav a.disabled:hover { background: none; color: inherit; } }
+
+/* 加载存储卡页：下一步应该做什么 */
+.next { display: grid; gap: 14px; }
+.next li { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; align-items: center; gap: 14px; }
+.next-text { display: grid; gap: 2px; }
+.next .b { white-space: nowrap; }
+.volume-name { white-space: nowrap; }
+.part .row:has(> .b-quiet) .b, .part .row .b-quiet { white-space: nowrap; }
+@media (max-width: 640px) { .next li { grid-template-columns: 36px minmax(0, 1fr); } .next .b { grid-column: 2; justify-self: start; } }
+
+/* 禁用的页签 */
+.tabs button:disabled { opacity: .4; cursor: not-allowed; }
+@media (hover: hover) { .tabs button:disabled:hover { color: var(--ink-2); } }

@@ -2,6 +2,7 @@
 
 import { h } from '../dom.js';
 import { Tabs } from '../parts.js';
+import { keep } from '../store.js';
 import { channel } from '../upgrade.js';
 
 const CHANNELS = [
@@ -10,6 +11,6 @@ const CHANNELS = [
 ];
 
 export const Channels = () => Tabs({
-  label: '升级通道', kind: 'channels', value: channel(), onPick: channel.set,
+  label: '升级通道', kind: 'channels', value: channel(), onPick: (id) => { channel.set(id); keep('channel', id); },
   items: CHANNELS.map(([id, name, need]) => [id, [name, h('small', {}, need)]]),
 });

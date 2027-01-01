@@ -2,7 +2,7 @@
 
 import { dropCard } from './card.js';
 import { h } from './dom.js';
-import { dropRuntime } from './pages/make.js';
+import { dropRuntime } from './pages/runtime.js';
 import { dropWlm, dropZplugin } from './pages/plugins.js';
 import { signal } from './signal.js';
 import { busy, go, say, status } from './store.js';
@@ -26,9 +26,9 @@ export function route(files) {
     case 'zip':
     case 'bin':
       return cardFree() ?? (() => {
-        go('card');
         // 尼康的更新包都叫 Z6_3_ 加版本号，重复下载时后面还会带「(1)」。
         if (/^z6_3_\d.*\.bin$/i.test(file.name)) {
+          go('loader');
           channel.set('official');
           return openStock(file);
         }

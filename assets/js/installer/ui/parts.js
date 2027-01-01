@@ -98,21 +98,28 @@ export const Field = ({ label, hint, value, disabled, onChange, ...rest }) =>
     }),
     hint && h('small', {}, hint));
 
-/** 一组页签，方向键可以切换。`items` 是 `[id, 名称]`，`kind` 是另加的样式。 */
+/** 一组页签，方向键可以切换。`items` 是 `[id, 名称, 选项?]`，`kind` 是另加的样式。 */
 export function Tabs({ label, items, value, onPick, numbered, kind }) {
   const move = (event) => {
     const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
     if (!step) return;
     event.preventDefault();
     const at = items.findIndex(([id]) => id === value);
-    const next = (at + step + items.length) % items.length;
-    onPick(items[next][0]);
-    event.currentTarget.children[next].focus();
+    for (let i = 1; i < items.length; i += 1) {
+      const next = (at + step * i + items.length) % items.length;
+      if (!items[next][2]?.disabled) {
+        onPick(items[next][0]);
+        event.currentTarget.children[next].focus();
+        return;
+      }
+    }
   };
   return h('div', { class: ['tabs', numbered && 'tabs-steps', kind].filter(Boolean).join(' '), role: 'tablist', 'aria-label': label, onKeydown: move },
-    items.map(([id, name], index) =>
+    items.map(([id, name, opts], index) =>
       h('button', {
-        key: id, type: 'button', role: 'tab', 'aria-selected': String(id === value), tabindex: id === value ? 0 : -1, onClick: () => onPick(id),
+        key: id, type: 'button', role: 'tab', 'aria-selected': String(id === value), tabindex: id === value ? 0 : -1,
+        disabled: Boolean(opts?.disabled), title: opts?.title ?? null,
+        onClick: () => { if (!opts?.disabled) onPick(id); },
       }, numbered && h('b', {}, index + 1), name)));
 }
 
@@ -134,4 +141,4 @@ export const FileBtn = ({ accept, onFile, ...props }) =>
 export const ChooseCard = (label = '选择存储卡', kind = 'primary') =>
   Btn({ label, kind, disabled: !env.support.card || busy(), onPress: () => void chooseCard() });
 export const NoCard = () =>
-  h('div', { class: 'row' }, Note(env.support.card ? '还没有选择存储卡' : '这个浏览器不能读写存储卡'), env.support.card && ChooseCard('选择存储卡', 'plain'));
+  h('div', { class: 'row' }, Note(env.support.card ? '还没有加载存储卡' : '这个浏览器不能读写存储卡'), env.support.card && Btn({ label: '去加载存储卡', onPress: () => go('status') }));

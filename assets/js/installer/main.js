@@ -2,21 +2,20 @@
 
 import { browserWeb } from './core/release.js';
 import * as sapp from './core/sapp.js';
-import { chooseCard, confirmCard, forget, glance, pending, refresh, remembered, resume, setFs } from './ui/card.js';
+import { confirmCard, glance, pending, resume } from './ui/card.js';
 import { h, patch } from './ui/dom.js';
 import { Overlay, listen } from './ui/drop.js';
 import * as about from './ui/pages/about.js';
-import * as flash from './ui/pages/flash.js';
+import * as loader from './ui/pages/loader.js';
 import * as logs from './ui/pages/logs.js';
-import * as make from './ui/pages/make.js';
 import * as plugins from './ui/pages/plugins.js';
 import * as recovery from './ui/pages/recovery.js';
 import * as state from './ui/pages/status.js';
 import * as themes from './ui/pages/themes.js';
-import { Banner, Btn, Check, ChooseCard, DESKTOP, Glyph, Note } from './ui/parts.js';
+import { Banner, Btn, Check, DESKTOP, Glyph, Note } from './ui/parts.js';
 import { onChange } from './ui/signal.js';
 import { busy, card, env, go, loadJournal, notice, page, pluginDetail, pluginTab, recall, status, themeDetail } from './ui/store.js';
-import { Tour, startTour, tourFocus } from './ui/tour.js';
+import { Tour, placeTour, startTour, tourFocus } from './ui/tour.js';
 import { M6Error, fail } from './core/util.js';
 
 const root = document.querySelector('#installer');
@@ -74,12 +73,11 @@ Object.assign(env, {
 // ── 页面 ──────────────────────────────────────────────
 
 const PAGES = [
-  // 前一半按上手的顺序：先把卡做好，挑好插件，再到相机上刷写。
-  ['status', '状态', state],
-  ['card', '制卡', make],
+  // 前一半按上手的顺序：先在 Loader 里做卡并刷写，再挑插件和主题。
+  ['status', '加载存储卡', state],
+  ['loader', 'Loader', loader],
   ['plugins', '插件', plugins],
   ['theme', '主题', themes],
-  ['flash', '刷写', flash],
   ['logs', '日志', logs],
   ['recovery', '恢复', recovery],
   ['about', '关于', about],
@@ -92,8 +90,10 @@ const module = (id) => PAGES.find(([p]) => p === id)[2];
 const address = () =>
   page() === 'theme' && themeDetail() ? `theme/${themeDetail()}` : page() !== 'plugins' ? page() : pluginDetail() ? `plugins/${pluginDetail()}` : pluginTab() === 'mine' ? 'plugins/mine' : 'plugins';
 function visit(hash) {
-  const [id, rest] = hash.replace('#', '').split('/');
-  if (!PAGES.some(([p]) => p === id)) return false;
+  const [raw, rest] = hash.replace('#', '').split('/');
+  // 旧的收藏夹里还有 #card、#flash。
+  const id = raw === 'card' || raw === 'flash' ? 'loader' : raw;
+  if (!PAGES.some(([p]) => p === id) || locked(id)) return false;
   if (id === 'plugins') {
     pluginDetail.set(rest && rest !== 'mine' ? decodeURIComponent(rest) : null);
     if (!pluginDetail()) pluginTab.set(rest === 'mine' ? 'mine' : 'market');
@@ -103,44 +103,26 @@ function visit(hash) {
   return true;
 }
 
-function CardPanel() {
-  const now = card();
-  const wait = Boolean(busy());
-  return h('section', { class: tourFocus() === 'volume' ? 'volume ring' : 'volume', 'aria-label': '存储卡' },
-    h('h2', {}, '存储卡'),
-    now
-      ? [
-        h('p', { class: 'volume-name' }, now.name),
-        Note(busy() ?? (status() ? now.fs === 'fat32' ? 'FAT32' : 'exFAT' : '没有读到')),
-        h('div', { class: 'row' },
-          Btn({ key: 'refresh', label: '刷新', disabled: wait, onPress: () => void refresh() }),
-          Btn({ key: 'swap', label: '换一张', kind: 'quiet', disabled: wait, onPress: () => void chooseCard() }),
-          Btn({ key: 'fs', label: now.fs === 'fat32' ? '改为 exFAT' : '改为 FAT32', kind: 'quiet', disabled: wait, onPress: () => void setFs(now.fs === 'fat32' ? 'exfat' : 'fat32') }),
-          Btn({ key: 'drop', label: '移除', kind: 'quiet', disabled: wait, onPress: forget })),
-      ]
-      : !env.support.card
-        ? Note('这个浏览器不能读写存储卡')
-        : remembered()
-          ? [
-            Btn({ key: 'resume', label: `继续使用 ${remembered().handle.name || '上次的卡'}`, kind: 'primary', disabled: wait, onPress: () => void resume() }),
-            ChooseCard('选别的卡', 'quiet'),
-          ]
-          : ChooseCard());
-}
+/** 没有加载存储卡时，这几页用不了。 */
+const NEEDS_CARD = ['loader', 'logs', 'recovery'];
+const locked = (id) => NEEDS_CARD.includes(id) && !card();
 
 const Nav = () => [
-  h('nav', { 'aria-label': '安装器' }, PAGES.map(([id, label]) =>
-    h('a', {
-      key: id, href: `#${id}`, class: [tourFocus() === id && 'ring', id === SECOND && 'second'].filter(Boolean).join(' ') || null, 'aria-current': page() === id ? 'page' : null,
+  h('nav', { 'aria-label': '安装器' }, PAGES.map(([id, label]) => {
+    const off = locked(id);
+    return h('a', {
+      key: id, href: off ? null : `#${id}`, class: [tourFocus() === id && 'ring', id === SECOND && 'second', off && 'disabled'].filter(Boolean).join(' ') || null,
+      'aria-current': page() === id ? 'page' : null, 'aria-disabled': off ? 'true' : null, tabindex: off ? '-1' : null, title: off ? '先加载存储卡' : null,
       onClick: (e) => {
         if (e.ctrlKey || e.metaKey || e.shiftKey) return;
         e.preventDefault();
+        if (off) return;
         if (id === 'plugins') pluginDetail.set(null);
         if (id === 'theme') themeDetail.set(null);
         go(id);
       },
-    }, Glyph(id), label, id === 'recovery' && status()?.flag.present && h('i', { class: 'dot', role: 'img', 'aria-label': '有残留的启动标志' })))),
-  CardPanel(),
+    }, Glyph(id), label, id === 'recovery' && status()?.flag.present && h('i', { class: 'dot', role: 'img', 'aria-label': '有残留的启动标志' }));
+  })),
   h('div', { class: 'side-links' }, Btn({ label: '新手教程', kind: 'link', onPress: startTour }), h('a', { class: 'b b-link', href: root.dataset.manual }, '手动安装说明')),
 ];
 
@@ -200,7 +182,9 @@ let left = 0;
 
 function draw() {
   waiting = false;
-  if (address() === where) patch(root, App());
+  // 卡被移除了，还停在要用卡的页面上，就回到加载存储卡。
+  if (locked(page()) && !tourFocus()) go('status');
+  if (address() === where) { patch(root, App()); placeTour(root); }
   else {
     const old = where;
     where = address();
@@ -211,6 +195,7 @@ function draw() {
       void module(shown).enter?.();
     }
     patch(root, App());
+    placeTour(root);
     // 窄屏上导航可以横向滚动，把当前页带到看得见的地方。
     const tab = root.querySelector('nav [aria-current]');
     tab.parentElement.scrollLeft = tab.offsetLeft - (tab.parentElement.clientWidth - tab.offsetWidth) / 2;
@@ -241,6 +226,7 @@ const direct = visit(location.hash);
 root.replaceChildren();
 root.removeAttribute('aria-busy');
 onChange(schedule);
+addEventListener('resize', () => placeTour(root));
 draw();
 listen(document.documentElement);
 addEventListener('popstate', () => { if (location.hash) visit(location.hash); });
