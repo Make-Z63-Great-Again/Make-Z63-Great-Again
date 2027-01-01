@@ -1,0 +1,2 @@
+# 站内离线镜像文件参与 SHA-256 校验，禁止 Git 自动转换换行符。
+assets/packages/releases/** -text
