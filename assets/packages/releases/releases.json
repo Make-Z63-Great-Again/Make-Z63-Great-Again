@@ -82,18 +82,14 @@
   ],
   "M6GA-Fenestra": [
    {
-    "tag_name": "v0.5.2-beta.3",
+    "tag_name": "v0.5.4-beta.1",
     "prerelease": true,
-    "published_at": "2026-12-28T17:41:54Z",
-    "body": "**Z6III C2.01 Public Beta (`v0.5.2-beta.3`)**\n\n基于 `v0.5.2-beta.2`（不含任何彩蛋），修复第三轮内测日志与真机截图暴露的 5 项关键问题，并配套更新 `M6GA-Plugins`（`dev`）。\n\n### 主要修复与更新\n- **修复多插件并发启动 `load=4/budget` 内存枯竭**：\n  - 非回收常驻静态插件改为复用 `fx_port_allocate_session()` 预留池，避免挤占普通堆。\n  - 静态启动包 `FXBPKG02` 在遇到 `FX_BUDGET` 且仍有预载主体时，等待已启动 worker 就绪后通过 `fx_port_bootpkg_drop_preload()` 释放预载主体并重开为稀疏读重试当前插件，成功时清回 `s->error = FX_OK`。\n- **修复 `nlog_nr.level` 泄露进 `0x117` 色调模式根目录**：\n  - 新增 `fx_z63_menu3_row_targets_own_page()`，splice 时跳过所有正向 `PARENT_ROW_EQ` 条件全部命中本页行的 `INSERT_ROW` / `VALUE_SLIDER`。\n  - 暴露 `fx_z63_video_native_tone_parent()` 并在 `prepare_extra_rows` / `native_refresh` 同步父行，消除从 `OWN_PAGE` 返回 `0x117` 后残留的 `0x30FF` 父行状态。\n- **修复 `0x116`/`0x117` 色调回显与幽灵选项**：\n  - 新增 `fx_z63_log_display_menu_changed()`，在 `log_display` `COMMIT` / `CLEAR` 成功后置菜单脏刷新。\n  - `vn_tone_logs_mask()` 在 `videocol` 尚未发布 UI 视图且未注册 `menu3` 时返回 `0`，避免露出幽灵假选项；放行 `Z63_VN_IDENT_FILE` 刷新。\n- **补齐 `CONTROL_LIST` 标题回显**：\n  - `resolve_m2_label()` 为 `FX_Z63_MENU2_CONTROL_LIST` 拼接当前选中项（剥离前导 `'*'`，越界退化为纯标题）。\n- **字体发布顺序加固与简体缺字修正**：\n  - `font_publish_block()` 改为先写 `SIZES_SLOT`、`dsb sy`、再写 `PTRS_SLOT`、`dsb sy; isb`，避免切换瞬间按旧尺寸截断。\n  - 简体帮助文案「内存探测」改为「内存查看」，复检 `284,876 B` `ZH_CN.HIF` 简体字已 0 缺字。\n- **配套 `M6GA-Plugins`（`dev`）同步更新**：\n  - `ai_model_switch`：补齐 `FX_EVENT_STOP` 停机恢复（`restore_all` + `detach` + `FX_LIFE_FINISH`）防热启 `FX_STALE`，无增强模型且加载失败时第 0 项显示 `原厂模型(加载失败)`。\n  - `video_color_lut`：新增 `m3_events_drained`，在 `menu3` 注册及收到 `FX_OK` 后先持续 `POLL_EVENT` 排空队列再执行 `SET_VALUE`，防止覆盖待消费的 S-Log3 / Log3G10 选择。\n  - `debug_bridge`：`FS_WRITE_BEGIN` 写入嵌套子目录前自动逐级调用 `FS_MKDIR` 创建缺失的父目录。\n\n### 发布包说明\n- **`M6GA-Fenestra-z63-c201-v0.5.2-beta.3.zip`**：标准独立模式（含 `FENESTRA/BOOT.BIN` 与 `FENESTRA/PORTS/P_236BBD.BIN`）。\n- **`M6GA-Fenestra-z63-c201-v0.5.2-beta.3-fpb1.zip`**：FPB1 单文件组合包（仅含内嵌 Port 的 `FENESTRA/BOOT.BIN`），使用该模式时请移除旧的 `FENESTRA/PORTS/P_236BBD.BIN`。\n- **启动器兼容性**：兼容 [M6GA-Loader](https://github.com/Make-Z63-Great-Again/M6GA-Loader)（`v0.1.5+`，ABI 3，交接身份 `P_236BBD`）。\n\n### 校验信息（SHA-256）\n\n| 文件 | 大小 | SHA-256 |\n|---|---|---|\n| `FENESTRA/BOOT.BIN`（独立 Core） | 351,160 B | `4f227f3696cfacdbb9a7a4cb250858c1c2a54c8b6043921e34f828c2a9399a57` |\n| `FENESTRA/PORTS/P_236BBD.BIN`（独立 Port） | 663,688 B | `53b6db5c926f1ce35620d33ca330244002e35a526c22f87895f926b2642c80c4` |\n| `FPB1/FENESTRA/BOOT.BIN`（单文件组合包） | 1,018,944 B | `984db65f6da3ac0038debd6f0aafe5e15b183c1301ea0f67daabad18024a49bc` |\n| `M6GA-Fenestra-z63-c201-v0.5.2-beta.3.zip` | 570,870 B | `9fbef9ccfe3fa60c289401fb9468fe771cae4b9e6bb19b7135757a32acc6e41a` |\n| `M6GA-Fenestra-z63-c201-v0.5.2-beta.3-fpb1.zip` | 569,786 B | `f08f47a182b605b35f3aec89acc7c51fb5fc6ed40afe8fa4a6c555194414a9e9` |\n\n### 验证状态与已知局限\n- **验证状态**：宿主机单元测试（12/12 通过）、架构边界检查（`cycles=0 sdk_leaks=0 loader_closure=20 abi_words=14`）、AArch64 freestanding 编译检查（9/9）及干净 worktree 公开导出脱敏检查（0 违规）均已通过；**待 Z6III C2.01 真机验收**。\n- **已知局限**：取景器/EVF 右下角原厂 `N-RAW` 独立 OSD 图标暂未替换；`vorient` 竖屏 OSD 适配待后续跟进；U 模式快速开关机热唤醒窗口待进一步排查。",
+    "published_at": "2027-01-01T06:57:54Z",
+    "body": "适用于 Nikon Z6III C2.01 开发卡。此 Beta 包更新 Core 和 Port，安装前备份卡上文件，保留现有 BOOTPKG.BIN 与配置。\n\n- 高速连拍的剩余张数按实际 RAW、JPEG 或 SDR HEIF 文件计划估算。\n- 缓存紧张时降低取帧速度，余量恢复后提速，保留原厂停止保护。\n- 容量估算、连拍、缓存回收及高速 HEIF 的 QEMU 路径测试通过。\n",
     "assets": [
      {
-      "name": "M6GA-Fenestra-z63-c201-v0.5.2-beta.3-fpb1.zip",
-      "digest": "sha256:f08f47a182b605b35f3aec89acc7c51fb5fc6ed40afe8fa4a6c555194414a9e9"
-     },
-     {
-      "name": "M6GA-Fenestra-z63-c201-v0.5.2-beta.3.zip",
-      "digest": "sha256:9fbef9ccfe3fa60c289401fb9468fe771cae4b9e6bb19b7135757a32acc6e41a"
+      "name": "M6GA-Z63-C201-Port-v0.5.4-beta.1.zip",
+      "digest": "sha256:72f1adfb36bddfab2a326c3a0440bea46a471622dffa8ef86ca6cc255e856b3f"
      }
     ]
    }

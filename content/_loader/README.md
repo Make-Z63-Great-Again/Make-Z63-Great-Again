@@ -11,7 +11,7 @@ release_url: "https://github.com/Make-Z63-Great-Again/M6GA-Loader/releases/tag/v
 
 M6GA-Loader 将最小启动器写入机身固件中，只需写入一次后，可以通过向存储卡中添加框架和插件来实现免刷机增加功能。
 
-当前稳定版是 [v0.1.7](https://github.com/Make-Z63-Great-Again/M6GA-Loader/releases/tag/v0.1.7)，配合 [Fenestra]({{ '/m6ga/readme/' | relative_url }}) 使用。v0.1.8 是测试版，稳定性还有问题，请先用 v0.1.7。
+当前稳定版是 [v0.1.7](https://github.com/Make-Z63-Great-Again/M6GA-Loader/releases/tag/v0.1.7)，配合 [Fenestra]({{ '/m6ga/readme/' | relative_url }}) 使用。v0.1.8 是测试版，稳定性还有问题；v0.1.9-beta.1 也是测试版。请先用 v0.1.7。v0.1.9-beta.1 只有 `.zplugin`，没有官方升级通道要用的差分。
 
 ## v0.1.7 更新要点（相对 v0.1.5）
 

@@ -280,6 +280,16 @@ test('主题：说明、摘要、截图有一样不对就不列', async () => {
 
 // ---- 官方发布包
 
+test('改了名、只发组合包的 Core 与 Port 也认得', async () => {
+  const tag = 'v0.5.4-beta.1';
+  const old = `M6GA-Fenestra-z63-c201-${tag}`;
+  const pick = (...names) => runtime.assetsOf({ tag_name: tag, assets: names.map((name) => ({ name })) });
+  assert.deepEqual(pick(`${old}-fpb1.zip`, `${old}.zip`, 'SHA256SUMS.txt'), [`${old}.zip`, `${old}-fpb1.zip`], '普通包在前');
+  assert.deepEqual(pick(`M6GA-Z63-C201-Port-${tag}.zip`, 'SHA256SUMS.txt'), [`M6GA-Z63-C201-Port-${tag}.zip`]);
+  assert.deepEqual(pick('renamed-again.zip'), ['renamed-again.zip']);
+  assert.deepEqual(pick('a.zip', 'b.zip'), [], '分不清时不猜');
+});
+
 test('本站镜像里的官方发布包都能用', async () => {
   const base = new URL('../../assets/packages/releases/', import.meta.url);
   const at = (...path) => new Uint8Array(readFileSync(new URL(path.join('/'), base)));
