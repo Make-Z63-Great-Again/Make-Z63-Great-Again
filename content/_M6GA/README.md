@@ -7,8 +7,8 @@ nav_id: guides
 # 正式稳定版发布后再填写 version 和 release_url；公测版使用 beta_* 字段
 plain_title: "Fenestra 和插件怎样用"
 plain: "Fenestra 是放在存储卡上的底座，插件是一个个功能文件。目前是公测版，还没有正式稳定版。"
-beta_version: "v0.5.4-beta.1"
-beta_release_url: "https://github.com/Make-Z63-Great-Again/M6GA-Fenestra/releases/tag/v0.5.4-beta.1"
+beta_version: "v0.5.4-beta.2"
+beta_release_url: "https://github.com/Make-Z63-Great-Again/M6GA-Fenestra/releases/tag/v0.5.4-beta.2"
 beta_plugins_url: "https://github.com/Make-Z63-Great-Again/M6GA-Plugins/releases"
 # 已经能装的插件。id 与插件文档的 current_id 相同，file 是卡上的文件名
 features:

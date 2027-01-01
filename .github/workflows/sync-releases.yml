@@ -1,0 +1,69 @@
+name: Sync Official Releases
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+  repository_dispatch:
+    types: [release-published]
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: sync-releases
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Sync releases and docs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/sync-releases.mjs
+
+      - name: Check for changes
+        id: changes
+        run: |
+          if [ -z "$(git status --porcelain -- assets/packages/releases content/_M6GA/README.md content/_loader/README.md)" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "没有检测到上游发布或文档版本变化，跳过提交。"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            git status --short -- assets/packages/releases content/_M6GA/README.md content/_loader/README.md
+          fi
+
+      - name: Run tests
+        if: steps.changes.outputs.changed == 'true'
+        run: npm test
+
+      - name: Commit and push synced releases
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          SUMMARY=$(node -e "const fs = require('fs'); const { repos } = JSON.parse(fs.readFileSync('assets/packages/releases/releases.json', 'utf8')); const f = repos['M6GA-Fenestra']?.[0]?.tag_name ?? 'none'; const p = (repos['M6GA-Plugins'] ?? []).map((r) => r.tag_name).join(', ') || 'none'; const l = repos['M6GA-Loader']?.find((r) => !r.prerelease)?.tag_name ?? 'none'; console.log('Fenestra ' + f + ' / Plugins ' + p + ' / Loader ' + l);")
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- assets/packages/releases content/_M6GA/README.md content/_loader/README.md
+          git commit -m "chore(mirror): auto-sync ${SUMMARY}"
+          git pull --rebase origin main
+          git push origin main
+
+      - name: Trigger GitHub Pages rebuild
+        if: steps.changes.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          RESPONSE=$(gh api -X POST "repos/${{ github.repository }}/pages/builds")
+          echo "$RESPONSE"

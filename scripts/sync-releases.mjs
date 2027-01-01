@@ -21,8 +21,10 @@ import * as themes from '../assets/js/installer/core/themes.js';
 import * as upgrade from '../assets/js/installer/core/upgrade.js';
 import { parseSha, sha256hex, sleep, textOf } from '../assets/js/installer/core/util.js';
 import { extract } from '../assets/js/installer/core/zip.js';
+import { syncDocs } from './sync-docs.mjs';
 
-const OUT = join(dirname(fileURLToPath(import.meta.url)), '..', 'assets', 'packages', 'releases');
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const OUT = join(ROOT, 'assets', 'packages', 'releases');
 
 async function get(url) {
   const token = process.env.GITHUB_TOKEN;
@@ -154,3 +156,4 @@ for (const [path, data] of files) {
   await writeFile(join(OUT, path), data);
 }
 await writeFile(join(OUT, 'releases.json'), `${JSON.stringify(index, null, 1)}\n`);
+await syncDocs(index, ROOT);
