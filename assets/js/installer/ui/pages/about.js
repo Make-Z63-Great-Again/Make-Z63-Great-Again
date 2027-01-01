@@ -20,7 +20,8 @@ const ONLY_DESKTOP = [
 const CREDITS = [
   ['M6GA-Loader', '制作升级固件时用的启动器差分', 'CC BY-NC-SA 4.0', 'https://github.com/Make-Z63-Great-Again/M6GA-Loader'],
   ['Fenestra 与 M6GA-Plugins', '制卡、插件和主题页安装的内容。Required Notice: Fenestra (Copyright the Fenestra contributors). Not affiliated with or endorsed by Nikon or RED.', 'PolyForm Noncommercial 1.0.0', 'https://github.com/Make-Z63-Great-Again/M6GA-Fenestra'],
-  ['M6GA-Installer', '桌面版安装器，本页的功能与它对应', '', null],
+  ['上游项目与参考致谢', '致谢 WonderLantern/Fenestra、RdWing/z63patch、NLoader Developers、AnyZcam 等全部上游开发者与参考仓库；仅作参考/致谢，不并入不兼容的 AGPL/GPL 代码或资产。', '详见各仓 CREDITS.md', 'https://github.com/Make-Z63-Great-Again/M6GA-Plugins/blob/dev/CREDITS.md'],
+  ['M6GA-Installer', '桌面版安装器，本页的功能与它对应（PR #10 草稿正接入远程 SVG 图标与 catalog 目录索引，尚未合入正式版）', '', 'https://github.com/Make-Z63-Great-Again/M6GA-Installer/pull/10'],
 ];
 
 /** 桌面版的最新发布 `{tag, at, notes, url}`。 */

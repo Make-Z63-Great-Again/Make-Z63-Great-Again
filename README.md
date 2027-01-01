@@ -39,3 +39,10 @@
 - 开发中的插件不公开展示默认开关。稳定版发布前，默认值可能随版本改变；需要核对时以对应版本的 `plugin.json` 为准。
 
 进度页按 `kind` 筛选，不再按验证进度筛选。功能分类仍由 `category` 和 `_data/topics.yml` 决定。
+
+## 2027-01-01 公开状态与线上部署
+
+- **M6GA-Plugins**：最新公测包为 [`v0.4.1-beta.1`](https://github.com/Make-Z63-Great-Again/M6GA-Plugins/releases/tag/v0.4.1-beta.1)（`SHA256SUMS.txt` 已补齐 13 行逐文件校验）；固定目录索引 [`catalog` Release](https://github.com/Make-Z63-Great-Again/M6GA-Plugins/releases/tag/catalog)（`release-beta.json`）已上线；PR #74/#75/#76/#77/#78 已合入 `dev`（合规清理、直接署名、外置校验、31 个原创 SVG 图标与 `icon_path`/`icon_url` 规范）。
+- **M6GA-Fenestra**：PR #92/#93 已合入 `main`（移除不兼容 `blacklevel` 服务、新增 `CREDITS.md` 与上游直接署名）。
+- **M6GA-Installer**：[PR #10](https://github.com/Make-Z63-Great-Again/M6GA-Installer/pull/10)（草稿，未合入）正在接入远程 SVG 图标与 `catalog` 目录索引。
+- **线上部署**：本仓库通过 GitHub Pages（`build_type: legacy`，源分支 `main` 根目录，绑定域名 `CNAME` = `m6ga.rany.ing`）自动构建发布，无自定义 Actions 部署脚本。合并到 `main` 后会自动触发 GitHub Pages 重建，无需手动覆盖服务器文件。
