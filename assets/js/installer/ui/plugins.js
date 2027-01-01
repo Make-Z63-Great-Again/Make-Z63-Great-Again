@@ -67,6 +67,31 @@ const ART = {
 };
 export const artOf = (stem) => ART[stem.toLowerCase()] ?? 'plugin';
 
+/** 已静态同步到 assets/icons/plugins/<id>.svg 的 31 个原创插件图标。 */
+export const PLUGIN_ICONS = new Set([
+  'af_overlay', 'ai_model_switch', 'battery_guard', 'burst_c40', 'cfgmenu', 'compose',
+  'debug_bridge', 'desqueeze', 'facereg', 'fn3', 'grid_unlock', 'guide', 'gyro_sidecar',
+  'hlrange', 'lang_switch', 'nlog_nr', 'nraw_tier', 'opengate', 'photo_enhance',
+  'photo_look', 'photo_tools', 'pixel_shift', 'r3d_ne', 'raw_precapture', 'recfx',
+  'safe_format', 'shutter', 'theme', 'video_color_lut', 'vidrate', 'vorient',
+]);
+const LONG = {
+  ...Object.fromEntries(Object.entries(SHORT).map(([long, shortStem]) => [shortStem, long])),
+  afoverly: 'af_overlay',
+  burstc40: 'burst_c40',
+  phototoo: 'photo_tools',
+  pxshift: 'pixel_shift',
+  wavshut: 'shutter',
+  zhfont: 'theme',
+};
+const ICON_BASE = new URL('../../../icons/plugins/', import.meta.url);
+/** 按插件 id 或卡上短名返回站内静态 SVG 图标 URL；没有匹配时返回 null。 */
+export function iconUrlOf(stem) {
+  const key = String(stem ?? '').toLowerCase();
+  const id = PLUGIN_ICONS.has(key) ? key : LONG[key];
+  return id && PLUGIN_ICONS.has(id) ? new URL(`${id}.svg`, ICON_BASE).href : null;
+}
+
 /** 相机菜单的分类，按菜单里的顺序。 */
 const GROUPS = ['照片功能', '视频功能', '通用功能', '对焦与识别', '其他功能', '系统设置'];
 

@@ -107,6 +107,7 @@
 
 /* 插图 */
 .art { flex: none; display: block; max-width: 100%; }
+.plugin-icon { object-fit: contain; }
 .hero-card { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 20px clamp(20px, 4vw, 40px); padding: 12px clamp(20px, 3vw, 32px) 12px 12px; border-radius: 20px; background: var(--panel); }
 /* 相机画在黄底上，用浅色版的颜色，描边在两种主题下都看得清。 */
 .hero-art { display: grid; place-items: center; padding: 28px 32px; border-radius: 12px; background: var(--spot); overflow: hidden;
