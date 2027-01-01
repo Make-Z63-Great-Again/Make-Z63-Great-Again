@@ -82,14 +82,14 @@
   ],
   "M6GA-Fenestra": [
    {
-    "tag_name": "v0.5.4-beta.1",
+    "tag_name": "v0.5.4-beta.2",
     "prerelease": true,
-    "published_at": "2027-01-01T06:57:54Z",
-    "body": "适用于 Nikon Z6III C2.01 开发卡。此 Beta 包更新 Core 和 Port，安装前备份卡上文件，保留现有 BOOTPKG.BIN 与配置。\n\n- 高速连拍的剩余张数按实际 RAW、JPEG 或 SDR HEIF 文件计划估算。\n- 缓存紧张时降低取帧速度，余量恢复后提速，保留原厂停止保护。\n- 容量估算、连拍、缓存回收及高速 HEIF 的 QEMU 路径测试通过。\n",
+    "published_at": "2027-01-01T10:08:06Z",
+    "body": "适用于 Nikon Z6III C2.01 的 Fenestra 开发卡。\n\n修复 C15 切到 H+ 时旧请求可能继续被标记为 RAW 的竞态。在标记前复核当前档位和帧身份，已入队帧继续按原流程写入并释放缓存。\n\n旧版在主机和 QEMU 均复现错误准入，新版通过相同测试和连拍、缓存回收、高速 HEIF 回归。相机上的偶发死机仍需用本版实机复测。\n\n安装前备份卡上的 FENESTRA/BOOT.BIN，然后用包内同名文件替换。保留 BOOTPKG.BIN 和现有配置。回退时恢复原 BOOT.BIN。\n",
     "assets": [
      {
-      "name": "M6GA-Z63-C201-Port-v0.5.4-beta.1.zip",
-      "digest": "sha256:72f1adfb36bddfab2a326c3a0440bea46a471622dffa8ef86ca6cc255e856b3f"
+      "name": "M6GA-Z63-C201-Port-v0.5.4-beta.2.zip",
+      "digest": "sha256:9b0254eac6c5ef7a242c49f68f4672e72b8c5fe6af2863b60de57297a6403891"
      }
     ]
    }
