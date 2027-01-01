@@ -61,19 +61,19 @@ const undo = async () => {
 test('空卡：装插件会一并装好 Core 与 Port，停用、撤销、卸载都能完成', async () => {
   const root = await choose();
   await catalog.load();
-  const item = catalog.listing().release.plugins.find((p) => p.stem === 'shutter');
+  const item = catalog.listing().release.plugins.find((p) => p.stem === 'vorient');
   await plugins.install(item);
   assert.equal(notice().tone, 'ok', notice().text);
   assert.ok(root.bytes('FENESTRA/BOOT.BIN') && root.bytes('FENESTRA/BOOTPKG.BIN'));
   assert.equal(plugins.standing(item), 'latest');
-  await plugins.toggle(plugins.onCard('shutter'));
-  assert.equal(plugins.onCard('shutter').state, 'disabled');
+  await plugins.toggle(plugins.onCard('vorient'));
+  assert.equal(plugins.onCard('vorient').state, 'disabled');
   await undo();
-  assert.equal(plugins.onCard('shutter').state, 'enabled');
-  await plugins.uninstall(plugins.onCard('shutter'));
-  assert.equal(plugins.onCard('shutter'), undefined);
+  assert.equal(plugins.onCard('vorient').state, 'enabled');
+  await plugins.uninstall(plugins.onCard('vorient'));
+  assert.equal(plugins.onCard('vorient'), undefined);
   await undo();
-  assert.equal(plugins.onCard('shutter').state, 'enabled');
+  assert.equal(plugins.onCard('vorient').state, 'enabled');
 });
 
 test('拖入文件：按类型去到该去的地方，用不上时说明原因', async () => {

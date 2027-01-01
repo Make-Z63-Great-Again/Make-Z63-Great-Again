@@ -12,29 +12,56 @@ beta_release_url: "https://github.com/Make-Z63-Great-Again/M6GA-Fenestra/release
 beta_plugins_url: "https://github.com/Make-Z63-Great-Again/M6GA-Plugins/releases"
 # 已经能装的插件。id 与插件文档的 current_id 相同，file 是卡上的文件名
 features:
-  - id: shutter
-    file: shutter.wlm
-    name: "自定义快门声"
-    use: "把 WAV 声音文件放进存储卡的 FENESTRA/SHUTTER_SOUND 文件夹，开机后在“设定菜单 → 相机声音 → 类型”里选，选中就能试听。"
-    more: "最多列出 13 个，每个不超过 1.5 秒。要求 16 位、8–48 kHz，文件名只用英文字母和数字。"
-  - id: grid_unlock
-    file: grid_unlock.wlm
-    name: "更多参考线"
-    use: "在“扩展功能”里打开“参考线解锁”，再到原厂的 d16（拍照）和 g17（视频）菜单里选，9 种参考线都能用，包括 2.35:1 电影画幅。"
+  - id: cfgmenu
+    file: cfgmenu.wlm
+    name: "配置菜单开关"
+    use: "管理 Fenestra 扩展总开关与功能开关策略，支持 FXMC 配置格式。"
+  - id: debug_bridge
+    file: dbgbrdg.wlm
+    name: "USB 调试桥"
+    use: "连接电脑端工具查看运行日志与排查问题，不写入机身闪存。"
+  - id: gyro_sidecar
+    file: gyroside.wlm
+    name: "陀螺仪动作数据导出"
+    use: "录像结束后在视频旁生成 .graw 原始陀螺仪数据文件。"
   - id: lang_switch
-    file: lang_switch.wlm
+    file: langsw.wlm
     name: "切换菜单语言"
-    use: "在“扩展功能”的“语言切换”里，可以直接换成简体中文、繁體中文、English 或日本語，也可以解锁全部 36 种语言，再到原厂语言菜单里选。"
-  - id: vorient
-    file: vorient.wlm
-    name: "视频方向数据"
-    use: "竖着录的视频，在手机和剪辑软件里会自动转正。在“扩展功能”的“视频方向数据”里选自动，或指定一个方向。"
-    more: "只对设置之后新录的视频有效。"
+    use: "在“扩展功能”里打开“语言解锁”，开启后解锁原厂菜单中的 36 种语言并自动记忆，不写闪存。"
+  - id: nlog_nr
+    file: nlog_nr.wlm
+    name: "N-Log 高感降噪"
+    use: "在 N-Log 模式下提供高 ISO 降噪档位控制与 Log 互锁策略。"
   - id: nraw_tier
     file: nrawtier.wlm
     name: "N-RAW 画质分四档"
     use: "在“扩展功能 → 视频功能”里打开“N-RAW 档位”，再到“视频拍摄菜单 → 视频品质（N-RAW）”里选高品质、精细、标准或基本。"
-    more: "测试时有人遇到切换档位后相机自动重启，重要拍摄前请先试录。"
+    more: "重要拍摄前请先试录确认稳定性。"
+  - id: photo_tools
+    file: phottool.wlm
+    name: "SDR HEIF"
+    use: "在原厂 SDR 行中选择 JPEG、HEIF 或 HEIF 超精细格式。"
+  - id: raw_precapture
+    file: rawprec.wlm
+    name: "高速连拍 RAW 预拍"
+    use: "在高速连拍模式下提前缓存按下快门前的 RAW 画面。"
+  - id: safe_format
+    file: safefmt.wlm
+    name: "格式化保护"
+    use: "格式化存储卡时保留 FENESTRA 插件目录，照片和视频仍按原厂流程清除。"
+  - id: video_color_lut
+    file: videocol.wlm
+    name: "Log 与 Lut"
+    use: "提供 Log 曲线、监看 LUT 与原厂色调/文件类型互锁支持。"
+  - id: vidrate
+    file: vidrate.wlm
+    name: "录像码率"
+    use: "调整 N-RAW、H.265 与 ProRes 的录制码率。"
+  - id: vorient
+    file: vorient.wlm
+    name: "视频方向数据"
+    use: "竖着录的视频，在手机和剪辑软件里会自动转正。录制开始时锁定姿态并写入带 tx/ty 平移的旋转矩阵。"
+    more: "只对设置之后新录的视频有效。"
 ---
 
 ## 用之前
@@ -69,4 +96,4 @@ features:
   - `dev` 分支进展：PR #74/#75（合规清理与上游直接署名）、PR #76（外置 `SHA256SUMS.txt` 逐文件校验）、PR #77（31 个插件原创 `64×64` SVG 图标）、PR #78（`m6ga.release/v2` 的 `icon_path`/`icon_url` 规范）均已合入 `dev`
 - [M6GA-Installer PR #10（草稿）](https://github.com/Make-Z63-Great-Again/M6GA-Installer/pull/10)：正在接入远程 SVG 图标（`icon_url`）与 `catalog` 目录索引（及 `tools`/`audio` 分类映射），尚未合入，并非正式发布版。
 
-> 门户站内离线镜像（`assets/packages/releases/`）当前仍保留上一版校验包以匹配网页安装器测试；上游最新包请以上述 GitHub Release 页面为准。
+> 门户站内离线镜像（`assets/packages/releases/`）已同步至 `M6GA-Plugins v0.4.1-beta.1` 与 `nraw_tier-v0.3.0-beta.1`，供网页安装器离线校验下载。
