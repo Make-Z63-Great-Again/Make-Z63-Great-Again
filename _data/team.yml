@@ -2,7 +2,7 @@
 # T.hiery 是窗里的长颈鹿；灯笼是 WonderLantern，窗户是 Fenestra。back 的几项叠在一起时，后面的在上层。
 - { id: ying, name: Ying, full: 樱, github: ran-ying, site: "https://rany.ing", site_name: rany.ing, note: 牛逼，破解了相机不打原神, color: "#2dd4bf", areas: [[767, 280, 215, 354]] }
 - { id: nezuko, name: Nezuko, github: OniNezuko, note: 一般人, color: "#f59e0b", areas: [[56, 280, 169, 352]] }
-- { id: jxcz, name: JXCZ, github: J-X-C-Z, site: "https://jxcz.top", site_name: jxcz.top, note: 优化仙人, color: "#ef4444", areas: [[226, 256, 162, 380]] }
+- { id: jxcz, name: J·X·C·Z, github: J-X-C-Z, site: "https://jxcz.top", site_name: jxcz.top, note: 优化仙人, color: "#ef4444", areas: [[226, 256, 162, 380]] }
 - { id: shuguang, name: 曙光, full: 混音稀烂的曙光P, github: ShuGuangP, site: "https://space.bilibili.com/472329510", site_name: 哔哩哔哩, note: 虚拟歌姬都比尼康程序员会写代码, color: "#fb7185", areas: [[389, 255, 206, 377]] }
 - { id: normal, name: Normal, full: Normal1919, github: O5-7, note: 傻逼尼康, color: "#38bdf8", areas: [[596, 235, 170, 255]] }
 - { id: mafei, name: 马飞, full: FeiMihka, github: FeiMihka, site: "https://space.bilibili.com/34123613", site_name: 哔哩哔哩, note: 普通人, color: "#4ade80", front: true, areas: [[580, 486, 132, 158]] }
