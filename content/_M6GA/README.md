@@ -62,5 +62,11 @@ features:
 
 ## 发布页
 
-- [M6GA-Fenestra {{ page.beta_version }}]({{ page.beta_release_url }})
-- [M6GA-Plugins]({{ page.beta_plugins_url }})
+- [M6GA-Fenestra {{ page.beta_version }}]({{ page.beta_release_url }})（PR #92/#93 已合入 `main`：移除不兼容 `blacklevel` 服务、补充 `CREDITS.md` 与上游直接署名）
+- [M6GA-Plugins 全部发布]({{ page.beta_plugins_url }})
+  - 最新公测包：[v0.4.1-beta.1](https://github.com/Make-Z63-Great-Again/M6GA-Plugins/releases/tag/v0.4.1-beta.1)（Pre-release，12 个散装 `.wlm` 合集包；外置 `SHA256SUMS.txt` 已补齐 13 行逐文件校验；不含 `blacklevel`）
+  - 固定目录索引（`catalog` Release）：[`release-beta.json`](https://github.com/Make-Z63-Great-Again/M6GA-Plugins/releases/tag/catalog)（供 `M6GA-Installer` 读取插件元数据与原创 SVG 图标地址）
+  - `dev` 分支进展：PR #74/#75（合规清理与上游直接署名）、PR #76（外置 `SHA256SUMS.txt` 逐文件校验）、PR #77（31 个插件原创 `64×64` SVG 图标）、PR #78（`m6ga.release/v2` 的 `icon_path`/`icon_url` 规范）均已合入 `dev`
+- [M6GA-Installer PR #10（草稿）](https://github.com/Make-Z63-Great-Again/M6GA-Installer/pull/10)：正在接入远程 SVG 图标（`icon_url`）与 `catalog` 目录索引（及 `tools`/`audio` 分类映射），尚未合入，并非正式发布版。
+
+> 门户站内离线镜像（`assets/packages/releases/`）当前仍保留上一版校验包以匹配网页安装器测试；上游最新包请以上述 GitHub Release 页面为准。

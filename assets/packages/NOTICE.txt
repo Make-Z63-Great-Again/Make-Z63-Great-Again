@@ -12,3 +12,9 @@ releases/M6GA-Fenestra/、releases/M6GA-Plugins/
   https://github.com/Make-Z63-Great-Again/M6GA-Plugins
   许可：PolyForm Noncommercial 1.0.0，https://polyformproject.org/licenses/noncommercial/1.0.0
   Required Notice: Fenestra (Copyright the Fenestra contributors). Not affiliated with or endorsed by Nikon or RED.
+
+上游致谢与参考清单（2027-01-01 同步）：
+  https://github.com/Make-Z63-Great-Again/M6GA-Fenestra/blob/main/CREDITS.md
+  https://github.com/Make-Z63-Great-Again/M6GA-Plugins/blob/dev/CREDITS.md
+  直接致谢 WonderLantern/Fenestra、RdWing/z63patch、NLoader Developers 等全部上游开发者与参考项目。
+  仅作参考/致谢，不并入与 PolyForm Noncommercial 1.0.0 不兼容的 AGPL/GPL 代码或资产。
