@@ -5,9 +5,9 @@ import { REBUILD, rebuild, refresh } from '../card.js';
 import { h } from '../dom.js';
 import { catalog } from '../feeds.js';
 import { bytes } from '../format.js';
-import { Art, Banner, Body, Btn, Code, Empty, Fact, Field, FileBtn, Heading, NoCard, Note, Section, Tabs, Tag } from '../parts.js';
+import { Banner, Body, Btn, Code, Empty, Fact, Field, FileBtn, Heading, NoCard, Note, PluginIcon, Section, Tabs, Tag } from '../parts.js';
 import {
-  UPDATE, artOf, expected, groupOnCard, grouped, installPicked, installed, nameOnCard, named, openWlm, packaged, picked, ready, same, sealed, SEALED, toggle, uninstall, updateAll, updates,
+  UPDATE, artOf, expected, groupOnCard, grouped, iconUrlOf, installPicked, installed, nameOnCard, named, openWlm, packaged, picked, ready, same, sealed, SEALED, toggle, uninstall, updateAll, updates,
 } from '../plugins.js';
 import { signal } from '../signal.js';
 import { act, busy, card, openPlugins, pluginDetail, pluginTab, say, status } from '../store.js';
@@ -49,7 +49,7 @@ const Picked = (file) => h('div', { class: 'inset stack', key: 'picked' },
 function Module(m) {
   const item = named(m.stem);
   return h('li', { key: m.stem },
-    Art(artOf(m.stem), 0.72),
+    PluginIcon(iconUrlOf(item?.id) ?? iconUrlOf(m.stem), artOf(m.stem), 0.72),
     h('div', { class: 'item-text' },
       h('div', { class: 'item-name' }, h('strong', {}, nameOnCard(m.stem)), StateTag(m), updates().some((u) => same(u.stem, m.stem)) && Tag('可更新', 'warn')),
       Note(m.state === 'conflict'

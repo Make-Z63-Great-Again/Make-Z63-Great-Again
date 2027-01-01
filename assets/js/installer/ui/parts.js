@@ -22,6 +22,14 @@ export function Art(name, scale = 1) {
   const [width, height] = sizeOf(name).map((n) => n * scale);
   return h('svg', { class: 'art', width, height, 'aria-hidden': 'true' }, h('use', { href: `${SPRITE}#${name}` }));
 }
+/** 插件原创静态 SVG 图标（非内联 img，避免 XSS）；缺失时回退到 art.svg 占位图。 */
+export function PluginIcon(url, fallback = 'plugin', scale = 1) {
+  if (!url) return Art(fallback, scale);
+  const size = Math.round(56 * scale);
+  return h('img', {
+    class: 'art plugin-icon', src: url, width: size, height: size, alt: '', 'aria-hidden': 'true', decoding: 'async', loading: 'lazy',
+  });
+}
 export const Glyph = (name) => Art(`icon-${name}`);
 
 export const Spinner = () => h('span', { class: 'spin', 'aria-hidden': 'true' });

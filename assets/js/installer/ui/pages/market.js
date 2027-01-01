@@ -5,9 +5,9 @@ import { runtimeReady } from '../card.js';
 import { h } from '../dom.js';
 import { catalog } from '../feeds.js';
 import { Guide } from '../markdown.js';
-import { Art, Banner, Body, Btn, Code, Empty, Fact, Link, Note, Section, Tag } from '../parts.js';
+import { Banner, Body, Btn, Code, Empty, Fact, Link, Note, PluginIcon, Section, Tag } from '../parts.js';
 import {
-  UPDATE, artOf, clashes, companions, groupOf, grouped, install, installing, nameOnCard, onCard, ready, sealed, SEALED, standing, toggle, uninstall, updateAll, updates, versionOnCard,
+  UPDATE, artOf, clashes, companions, groupOf, grouped, iconUrlOf, install, installing, nameOnCard, onCard, ready, sealed, SEALED, standing, toggle, uninstall, updateAll, updates, versionOnCard,
 } from '../plugins.js';
 import { signal } from '../signal.js';
 import { busy, env, pluginDetail, status } from '../store.js';
@@ -25,7 +25,7 @@ function Install(item) {
 
 const Item = (item) =>
   h('li', { key: item.stem },
-    Art(artOf(item.stem)),
+    PluginIcon(iconUrlOf(item.id) ?? iconUrlOf(item.stem), artOf(item.stem)),
     h('div', { class: 'item-text' },
       // 整行都能点开，读屏时仍然是一个按钮。
       h('button', { type: 'button', class: 'item-open', onClick: () => pluginDetail.set(item.stem) }, item.name),
@@ -122,7 +122,7 @@ export function Detail(item, release) {
   const others = clashes(item);
   return h('article', { class: 'stack detail', key: item.stem },
     h('header', { class: 'detail-head' },
-      Art(artOf(item.stem), 1.6),
+      PluginIcon(iconUrlOf(item.id) ?? iconUrlOf(item.stem), artOf(item.stem), 1.6),
       h('div', {}, h('h2', {}, item.name), h('p', { class: 'item-by' }, Channel(item.stable), [`v${item.version || '未知'}`, groupOf(item), ...item.maintainers].join('，'))),
       Install(item)),
     Before(),

@@ -10,6 +10,7 @@ import { bytesOf, sha256hex } from '../../assets/js/installer/core/util.js';
 import * as flash from '../../assets/js/installer/ui/pages/flash.js';
 import * as make from '../../assets/js/installer/ui/pages/make.js';
 import { chapters } from '../../assets/js/installer/ui/pages/market.js';
+import { PluginIcon } from '../../assets/js/installer/ui/parts.js';
 import * as themePage from '../../assets/js/installer/ui/pages/themes.js';
 import * as statusPage from '../../assets/js/installer/ui/pages/status.js';
 import * as plugins from '../../assets/js/installer/ui/plugins.js';
@@ -170,4 +171,27 @@ test('卡上装的版本写明在制卡页；主题页没有发布时说明原�
   assert.match(textIn(make.view()), /与 GitHub 上的版本相同/);
   await themes.load();
   assert.match(textIn(themePage.view()), /官方仓库还没有发布主题/);
+});
+
+test('插件图标：31 个原创 SVG 安全可用，覆盖 v0.4.1-beta.1 短名且未知插件回退默认图', async () => {
+  assert.equal(plugins.PLUGIN_ICONS.size, 31);
+  for (const id of plugins.PLUGIN_ICONS) {
+    const url = plugins.iconUrlOf(id);
+    assert.ok(url?.endsWith(`/assets/icons/plugins/${id}.svg`), id);
+    const svg = await readFile(new URL(url), 'utf8');
+    assert.match(svg.trim(), /^<svg\b[\s\S]*<\/svg>$/);
+    assert.match(svg, /viewBox="0 0 64 64"/);
+    assert.doesNotMatch(svg, /<script|<foreignObject|<image\b|javascript:|data:|on[a-z]+\s*=/i);
+    assert.equal(svg.includes('\r'), false, `${id}.svg 含 CRLF`);
+    const urls = (svg.match(/https?:\/\/[^\s"']+/gi) ?? []).filter((u) => u !== 'http://www.w3.org/2000/svg');
+    assert.deepEqual(urls, [], `${id}.svg 含外链`);
+  }
+  const stems = ['cfgmenu', 'dbgbrdg', 'gyroside', 'langsw', 'nlog_nr', 'nrawtier', 'phottool', 'rawprec', 'safefmt', 'videocol', 'vidrate', 'vorient'];
+  for (const stem of stems) {
+    const url = plugins.iconUrlOf(stem);
+    assert.ok(url, `${stem} 缺少图标映射`);
+    assert.equal(PluginIcon(url, 'plugin').tag, 'img');
+  }
+  assert.equal(plugins.iconUrlOf('unknown_plugin_xyz'), null);
+  assert.equal(PluginIcon(null, 'plugin').tag, 'svg');
 });
