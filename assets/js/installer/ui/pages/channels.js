@@ -6,7 +6,7 @@ import { channel } from '../upgrade.js';
 
 const CHANNELS = [
   ['official', '机内官方升级通道', '我有 CFB 卡或者 SD 卡'],
-  ['zplugin', '机内 zplugin 升级通道', '我有 CFB 卡\nCFexpress 2.0 & PCIe 3.0'],
+  ['zplugin', '机内 zplugin 升级通道', '我有 CFB 卡（CFexpress 2.0 & PCIe 3.0）'],
 ];
 
 export const Channels = () => Tabs({
