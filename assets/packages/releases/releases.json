@@ -48,18 +48,34 @@
   ],
   "M6GA-Plugins": [
    {
-    "tag_name": "v0.4.1-beta.1",
+    "tag_name": "v0.4.2-beta.1",
     "prerelease": true,
-    "published_at": "2027-01-01T06:58:01Z",
-    "body": "适用于 **Nikon Z6III C2.01** 的 12 插件 Beta 合集包（Pre-release，`includes_bootpkg: false`）。WLM 与 H22.22 包内文件逐个通过 SHA-256 对照。\n\n> **注意**：当前为未纳入 `FXBPKG02` `BOOTPKG.BIN` 的散装 `.wlm` 合集包；若存储卡 `FENESTRA/` 下已存在合法的 `FXBPKG02` `BOOTPKG.BIN`，Port 会优先加载包内模块而不会读取同名散装 `.wlm`，升级时请重新打包 `BOOTPKG.BIN`。\n\n### 安装与使用\n- 解压 `M6GA-Plugins-v0.4.1-beta.1.zip`，将 `FENESTRA/` 覆盖到存储卡根目录即可（自动适配 CFexpress `A:` 与 SD `B:`）。\n- 所有插件默认状态为关闭（`switch.default = false`），开机后请到相机「设定菜单 › 扩展功能」按需开启。\n- 选项与参数请在对应的原厂菜单（及 `i` 菜单）中操作。\n\n### 包含插件与校验信息（SHA-256）\n\n| 包内路径 | 插件 ID | 版本 | 名称 | 清单 Schema | 大小 | SHA-256 |\n|---|---|---|---|---|---|---|\n| `FENESTRA/PLUGINS/cfgmenu.wlm` | `cfgmenu` | `0.1.0` | 配置菜单开关 | `m6ga.plugin/v1` | 5,132 B | `fadf9b8ec406f89b4d50a67aa024dbcfe5d691d4120b707caf9c1160d4dbc7a3` |\n| `FENESTRA/PLUGINS/dbgbrdg.wlm` | `debug_bridge` | `0.3.5` | USB 调试桥 | `m6ga.plugin/v1` | 39,256 B | `aec469a0d37b305f21f910462baf2cb49a82861ddee05a07bd4c4c2a4d3d2bbb` |\n| `FENESTRA/PLUGINS/gyroside.wlm` | `gyro_sidecar` | `0.6.3` | 陀螺仪动作数据导出 | `m6ga.plugin/v2` | 34,708 B | `6467f2fcb14dc23efa0e049d112af8038761108ad2e3d822b17247b08eed6922` |\n| `FENESTRA/PLUGINS/langsw.wlm` | `lang_switch` | `0.1.2` | 语言解锁 | `m6ga.plugin/v1` | 11,612 B | `16f564503faa781e264be5392482ef6b47b0abb83733404b366b8314297b734c` |\n| `FENESTRA/PLUGINS/nlog_nr.wlm` | `nlog_nr` | `0.1.0` | N-Log 高感降噪 | `m6ga.plugin/v1` | 14,248 B | `21d40404c7b24083fb76ddcc7e7694d6778bae3aecf95d03a0e5ffd654267a86` |\n| `FENESTRA/PLUGINS/nrawtier.wlm` | `nraw_tier` | `0.3.3` | N-RAW 压缩档位 | `m6ga.plugin/v2` | 11,344 B | `9645cd6db3b04b00e912681f78026c13ccfc94c8b25ecf92e5764f2719eb6af5` |\n| `FENESTRA/PLUGINS/phottool.wlm` | `photo_tools` | `0.1.9` | SDR HEIF | `m6ga.plugin/v1` | 28,480 B | `7a657e951c05f49d4bf06fe5a24e4e8891ed29bc61ec5b367743102e337f933b` |\n| `FENESTRA/PLUGINS/rawprec.wlm` | `raw_precapture` | `0.1.3` | 高速连拍 RAW 预拍 | `m6ga.plugin/v2` | 14,350 B | `febb606f645bbbddeff518cfa2f34e1d7d8c21fb8839af09d0a0385a5b9f9e69` |\n| `FENESTRA/PLUGINS/safefmt.wlm` | `safe_format` | `0.1.0` | 格式化保护插件 | `m6ga.plugin/v1` | 7,774 B | `c14639b386d76ef86da9d935a75a296bda2d285863a45433d09746b6dcfbf5d6` |\n| `FENESTRA/PLUGINS/videocol.wlm` | `video_color_lut` | `0.1.16` | Log 与Lut | `m6ga.plugin/v1` | 76,748 B | `9fc36a601848f8c32f4f5faa7e9cd4890d4b970926cd4adde8713491657a011e` |\n| `FENESTRA/PLUGINS/vidrate.wlm` | `vidrate` | `0.1.7` | 录像码率 | `m6ga.plugin/v2` | 24,424 B | `0f391746c85a9e68a99397ae570963e0ca83dac322a144626c3485b5207f9d96` |\n| `FENESTRA/PLUGINS/vorient.wlm` | `vorient` | `0.1.1` | 竖拍视频 | `m6ga.plugin/v1` | 12,624 B | `01fd5fd4328498ca5d738a21f2ad731a821ed43b9373f09cf0149f56a067b086` |\n\n### 整包校验（SHA-256）\n\n| 文件 | 插件 ID | 版本 | 说明 | 清单 Schema | 大小 | SHA-256 |\n|---|---|---|---|---|---|---|\n| `M6GA-Plugins-v0.4.1-beta.1.zip` | — | `v0.4.1-beta.1` | 12 插件合集包 | — | 163,098 B | `51dcec27741272dbf96b0ef411b906166415e193926ed2f7697cdf8b7787ada2` |\n\n### 未纳入与兼容性说明\n- **未纳入插件**：`blacklevel`（与本仓库 `PolyForm-Noncommercial-1.0.0` 许可证不兼容，已从 `dev` 移除；经二进制扫描，本包 12 个 `.wlm` 均不含 `blacklevel` / `blklvl` 及本机私有路径）、面部注册（`facereg`）、菜单主题（`theme`）。\n- **兼容性记录**：陀螺仪（`gyro_sidecar`）、N-RAW 档位（`nraw_tier`）、RAW 预拍摄（`raw_precapture`）和录像码率（`vidrate`）的兼容性记录来自 H22.22 实机确认。\n- **源码快照说明**：本 Release 关联不可变源码快照 commit `aabb5dc13d3546628848f23dcb5796d9b26089e3`（`release/v0.4.1-beta.1`，基于 PR #74 之前的历史节点生成，故该快照文档中仍存在旧索引/文档引用；主干 `dev` 已完成许可证清理与直接署名补齐）。\n\n### 许可证与致谢\n- 本仓库按 **PolyForm Noncommercial License 1.0.0** 提供（附 `EXCEPTIONS.md` 商业摄影额外许可，署名见 `NOTICE`）。\n- 研究与插件设计参考了 **RdWing 的 z63patch**（<https://github.com/RdWing/z63patch>）的研究成果和思路，并致谢 `WonderLantern/Fenestra`、`NLoader Developers` 等全部上游项目（详见 `dev` 分支 `README.md`、`NOTICE` 与 `CREDITS.md`）；未并入与本仓库不兼容的 AGPL/GPL 代码或资产。\n",
+    "published_at": "2027-01-02T16:48:36Z",
+    "body": "## M6GA-Plugins v0.4.2-beta.1 (beta)\n\n包含插件：cfgmenu debug_bridge gyro_sidecar lang_switch nlog_nr nraw_tier photo_tools raw_precapture safe_format video_color_lut vidrate vorient shutter\n",
     "assets": [
      {
-      "name": "M6GA-Plugins-v0.4.1-beta.1.zip",
-      "digest": "sha256:51dcec27741272dbf96b0ef411b906166415e193926ed2f7697cdf8b7787ada2"
+      "name": "M6GA-Plugins-v0.4.2-beta.1.zip",
+      "digest": "sha256:86ce734eca49e9057fa68c2fce6bfac7e1229060de6904ebf609a3e1c5f0cd3d"
      },
      {
       "name": "SHA256SUMS.txt",
-      "digest": "sha256:44590272f9c25f63e715dc8cd5ececf6c0db7eef3cb15f2294da19930bc8ee61"
+      "digest": "sha256:83e61938b4d11c2df4a785f954056b8aeb0a29566aafce8a4fcd15c2bd40f1c6"
+     }
+    ]
+   },
+   {
+    "tag_name": "shutter@v0.3.5",
+    "prerelease": false,
+    "published_at": "2027-01-02T15:52:03Z",
+    "body": "## shutter v0.3.5 (2027-01-02)\n\n- [fixed] 修复原厂类型列表刚显示时首次选择丢失，以及加载 WAV 期间改选原厂声音后仍试听、保存旧选择的问题。\n- [fixed] 只读文件服务下也能列出 WAV。空目录提示“未找到 WAV 文件”，按声音选择键不会覆盖已保存的文件名。\n- [changed] 仅在装载自定义 WAV 时临时准备文件接口和路径。当前底座的 `module.memory` 不支持 `BORROW`，声音服务 v2 要求一次发布整段连续 PCM，故保留 288,000 字节暂存区和原有开机恢复时机。Port 复制音频后仍须保持服务绑定。\n- 原厂类型列表与快门声页面都在快门声应用成功后才保存选择。WAV 解码或发布失败时请求恢复机身声音，保留错误提示及上次配置。目录重扫失败时保留原列表。\n- 选择机身声音时也保留播放方式。新增宿主测试覆盖两个入口的失败回退、试听和配置保存。\n- 修复 `fxhost` 将 `z63.file` 的非空读取误判为文件结束的问题。文件服务临时忙时重试，只读时不发起写入打开请求。\n- WAV、配置和日志依次打开并关闭，共用一个文件句柄槽。保留 13 个自定义条目和 288,000 字节 PCM 容量。\n",
+    "assets": [
+     {
+      "name": "M6GA-Plugin-shutter-v0.3.5.zip",
+      "digest": "sha256:eddcc6e5ac3b1cfc67ccaf603ecb7a007287153aa06e17b208bb25537c77837c"
+     },
+     {
+      "name": "SHA256SUMS.txt",
+      "digest": "sha256:e7e98d4ae6f4d6ae477bc87722bc574b2de9eeee86aa37e07b5853696fe94856"
      }
     ]
    },
@@ -97,6 +113,81 @@
   "M6GA-Themes": []
  },
  "known": [
+  {
+   "sha256": "10716d9160f8079a0af0d0f4577f6f79a7ef91b0d45f4463041ec70a9ed8b396",
+   "tag": "v0.4.2-beta.1",
+   "stable": false
+  },
+  {
+   "sha256": "4f33b314b6a977575646577adefcd723772a0668e4e44b4908db10450a913d55",
+   "tag": "v0.4.2-beta.1",
+   "stable": false
+  },
+  {
+   "sha256": "4a71d05417da8c4b2c0f1825085702cf2cefe876cb7bdf886f39f20c3b9c10d1",
+   "tag": "v0.4.2-beta.1",
+   "stable": false
+  },
+  {
+   "sha256": "291ef0fb4cd7b4cad651829ce4694f40c55e055ad9b1ca48e69d45565b0345e3",
+   "tag": "v0.4.2-beta.1",
+   "stable": false
+  },
+  {
+   "sha256": "420bfa6a4007049718803f1d9a575ea6a7712b856b92f956b60eb983f160e987",
+   "tag": "v0.4.2-beta.1",
+   "stable": false
+  },
+  {
+   "sha256": "6f90e5785bacb1b6fc3b21448f87a7b82edef6f30ec844d5fc0155d3a9ac4c89",
+   "tag": "v0.4.2-beta.1",
+   "stable": false
+  },
+  {
+   "sha256": "def1befedaad6978de6d066709098c19d978db797ef3f8a7485fdb79f0ec3915",
+   "tag": "v0.4.2-beta.1",
+   "stable": false
+  },
+  {
+   "sha256": "b5b7bf973dee018a6177a65213ddb8821ef8b17ad68e637d5229db74028c9b3b",
+   "tag": "v0.4.2-beta.1",
+   "stable": false
+  },
+  {
+   "sha256": "8b7d5f8328b2453a4f6dd3a7e00c9c6e869ee9a4941439c5be6cfca4f4fe2f60",
+   "tag": "v0.4.2-beta.1",
+   "stable": false
+  },
+  {
+   "sha256": "62e7b0aaab8bdbf32ab9c6a8b1cb6c996f42491df248b0ca26d7beab8f2a3dc0",
+   "tag": "v0.4.2-beta.1",
+   "stable": false
+  },
+  {
+   "sha256": "8296c6017bae510412650dcece4e64e50c544a1126becbdc207990821eb8dc39",
+   "tag": "v0.4.2-beta.1",
+   "stable": false
+  },
+  {
+   "sha256": "6ba93f8a42b070abb0b069b0a39c84d3262e1f3b4c11c13a98a968637bf52481",
+   "tag": "v0.4.2-beta.1",
+   "stable": false
+  },
+  {
+   "sha256": "d7950518c6c44fcd859498f5d81c2245ce80877ae0d4fb07385516ca377b64cc",
+   "tag": "v0.4.2-beta.1",
+   "stable": false
+  },
+  {
+   "sha256": "62e7b0aaab8bdbf32ab9c6a8b1cb6c996f42491df248b0ca26d7beab8f2a3dc0",
+   "tag": "shutter@v0.3.5",
+   "stable": true
+  },
+  {
+   "sha256": "62e7b0aaab8bdbf32ab9c6a8b1cb6c996f42491df248b0ca26d7beab8f2a3dc0",
+   "tag": "shutter@v0.3.5-beta.1",
+   "stable": false
+  },
   {
    "sha256": "fadf9b8ec406f89b4d50a67aa024dbcfe5d691d4120b707caf9c1160d4dbc7a3",
    "tag": "v0.4.1-beta.1",
