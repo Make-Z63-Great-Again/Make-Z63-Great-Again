@@ -1,0 +1,82 @@
+{
+ "gridunlk": {
+  "dir": "grid_unlock",
+  "info": {
+   "schema": "m6ga.plugin/v1",
+   "id": "grid_unlock",
+   "card_stem": "gridunlk",
+   "version": "0.1.1",
+   "kind": "portable",
+   "target": "portable",
+   "maintainers": [
+    "@Ran-ying"
+   ],
+   "entry": "src/module.c",
+   "sources": [
+    "src/common/fxhost.c",
+    "src/common/fxswitch.S"
+   ],
+   "includes": [
+    "include/common",
+    "include"
+   ],
+   "required": "0x370000",
+   "optional": "0x0",
+   "feature_id": "org.m6ga.grid_unlock",
+   "requires": [
+    "service:card.files",
+    "service:camera.display.grid",
+    "service:z63.menu"
+   ],
+   "provides": [],
+   "conflicts": [],
+   "switch": {
+    "id": "grid_unlock",
+    "card_stem": "gridunlk",
+    "name_zh": "参考线解锁",
+    "description": "会话级覆盖拍照/视频参考线比例（含 2.35:1、1.85:1、4:3、1:1 等），不写闪存",
+    "default": false,
+    "group": "assist"
+   },
+   "native_stack_bytes": 32768,
+   "user_stack_bytes": 4096,
+   "optimize": "z",
+   "period_ms": 100,
+   "menu": {
+    "id": "grid_unlock.gate",
+    "place": "cat_assist",
+    "order": 100,
+    "title_zh": "参考线解锁",
+    "title_en": "Framing grid",
+    "help_zh": "解锁更多取景网格线，方便对齐水平与比例。",
+    "help_en": "Extra framing grid styles."
+   },
+   "min_port_version": "v0.4.0-alpha.4",
+   "name_zh": "参考线解锁",
+   "name_en": "Grid Lines Unlock",
+   "description_zh": "解锁原厂拍照与视频网格线菜单中的全部 9 种构图参考线并自动记忆选择。",
+   "description_en": "Unlock all 9 framing grid lines in native d16 and g17 menus with automatic memory.",
+   "category": "assist",
+   "menus": {
+    "extensions_switch": {
+     "place": "cat_assist",
+     "path_zh": "设定 › 扩展功能 › 拍摄辅助 › 参考线解锁",
+     "path_en": "Setup > Extensions > Assist > Grid Lines Unlock",
+     "control": "toggle"
+    },
+    "native_menus": [
+     {
+      "place": "camera.display.grid",
+      "path_zh": "自定义设定菜单 › d16 拍照网格线 / g17 视频网格线",
+      "path_en": "Custom Settings > d16 Photo Grid / g17 Video Grid",
+      "i_menu_path_zh": null,
+      "i_menu_path_en": null,
+      "control": "choice",
+      "note_zh": "共解锁 9 种参考线，切回原厂菜单选择后自动记忆到 GRID.CFG"
+     }
+    ]
+   }
+  },
+  "guide": "# 参考线解锁（grid_unlock）\n\n仅在内存中解锁 Nikon Z6III（C2.01）原厂 **d16（拍照网格）** 与 **g17（视频网格）** 中的全部 9 种参考线选项，不写 SNOR / Flash / NVM。\n\n## 维护者\n\n- @Ran-ying\n\n## 支持环境与依赖\n\n- 机型 / 固件：Nikon Z6III C2.01\n- 最低底座：M6GA-Fenestra Port `v0.4.0-alpha.4`（Core ABI 3）。\n- 依赖服务：`card.files`、`camera.display.grid` v1、`z63.menu`\n- 冲突插件：无\n- 闪存 / NVM：不写入，仅会话级 RAM 生效（Port 拦截扩展枚举写回原厂 setter）\n\n## 功能与使用\n\n- `make pack` 使用 FAT32 短文件名 `FENESTRA/PLUGINS/gridunlk.wlm`。独立构建仍生成 `grid_unlock.wlm`。\n- 菜单位置：设定 -> 扩展功能 -> 拍摄辅助 -> **参考线解锁**（直接显示开关和只读状态，无子页）\n  - **参考线解锁**：按 OK 切换 **开启 / 关闭**\n  - 开启后，直接回原厂 **d16（拍照网格）** / **g17（视频网格）** 菜单选择全部 9 种参考线（`3×3` / `4×4` / `2.35:1` / `1.85:1` / `5:4` / `4:3` / `1:1` / `16:9` / `90%`）\n- 配置文件与日志：\n  - `GRID.CFG`：格式为 `\"<0|1> <p> <v>\\r\\n\"`（开关 + 拍照/视频索引，`'_'` 为默认，`'0'..'8'` 为 9 种参考线），在 d16/g17 中切换约 1 秒内自动记忆；同时兼容旧版 2 字符格式\n  - `GRID_UNLOCK.LOG`：启动状态日志\n- 关闭解锁会保存关闭状态与最近一次读取的选择，退出 / 关机只还原原厂菜单与显示。原厂网格仍由机身控制。构图辅助的 2.39:1 框线独立于 d16/g17。\n\n## 测试记录\n\n- 宿主机测试：`python3 -B -m unittest discover -s plugins/grid_unlock/tests -v`（通过，3/3，含 6 组 C 测试：默认关闭与还原、开关开启与 d16/g17 自动记忆、换档后立即关开、`GRID.CFG` 恢复与退出保留、旧版格式与损坏配置安全回退、`GRID_TAKEN`/`GRID_FAILED`/旧版 Port `FX_ARGUMENT` 降级）\n- 构建校验：`FENESTRA_SDK_DIR=../M6GA-Fenestra make plugins PLUGINS=grid_unlock`（通过，portable EL0，`required=0x370000`）\n- 真机测试（Nikon Z6III C2.01，SD 卡槽 `B:`，底座 `M6GA-Fenestra` v0.4.0-alpha.2-dev `e2896b3`）：\n  - 与 `lang_switch.wlm` 同启多插件稳定加载、无 `E9` / 缺字 / 截断：通过（开启状态显示为「`d16/g17 已解锁`」）\n  - 开关开启后原厂 d16 / g17 全部 9 档显示、预览图与自动记忆：通过\n  - 关闭开关与关机自动还原原厂菜单（不触发安全模式）：通过\n  - 卡槽读写（`GRID.CFG` / `GRID_UNLOCK.LOG`）：通过\n\n## 更新日志\n\n### 未发布\n\n- [fixed] 更换参考线后立即关闭解锁，再开启时恢复刚选的档位。新增宿主机回归，待真机复验。\n\n### v0.1.1 (2026-12-26)\n\n- 分类页直接注册开关和只读状态，移除子页及模拟选择项。参考线仍在原厂 d16 / g17 选择，保留旧版拍摄辅助到照片功能的开关回退。旧版无菜单 v2 时使用标准开关。待真机复验。\n\n### v0.1.0 (2026-12-26)\n\n- 修复参考线配置短读和只读文件服务的写权限判断，服务忙时重试。\n- 初始版本，接入 M6GA-Plugins v1 规范与 `camera.display.grid` v1（`GRID_SET_UNLOCK`）。\n- 交互对齐 `z63rt`：插件菜单仅提供「开启 / 关闭」开关，具体参考线在原厂 d16 / g17 菜单选择并自动记忆到 `GRID.CFG`。\n- 开启状态文案精简为 `状态: d16/g17 已解锁`（避开 Z6III 原厂字库缺失的 `厂` 字与 `menu2` 选项槽位截断）。\n- 菜单挂载到「拍摄辅助」（`FXH_PLACE_ASSIST`），并在旧版 Port 返回 `FX_ARGUMENT` 时自动回退到「照片功能」。\n- `GRID_SET_UNLOCK` 失败时补调 `GRID_STATUS` 区分 `GRID_TAKEN` 与 `GRID_FAILED`；旧版 Port 不支持时明确提示「需要新版 Port」。\n- 随插件内置 `port_grid.h` 线协议头文件与宿主机单元测试。\n"
+ }
+}

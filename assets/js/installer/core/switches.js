@@ -167,7 +167,10 @@ export class Package {
     const table = slots(port);
     // 找不到表时不下结论：可能只是换了写法。
     if (!table.length) return;
-    const odd = this.plugins.filter((p) => !table.some((s) => s.stem === p.stem && s.id === textAt(p.row, 48, 32)));
+    const odd = this.plugins.filter(
+      (p) => !table.some((s) => s.stem === p.stem && s.id === textAt(p.row, 48, 32))
+        && !DYNAMIC_KNOWN.some((d) => d.stem === p.stem && d.id === textAt(p.row, 48, 32)),
+    );
     if (odd.length) unfit(`这个 Port 不认识启动包里的 ${odd.map((p) => p.stem).join('、')}`);
   }
 
@@ -199,7 +202,7 @@ function take(d) {
 }
 
 function knownAs(stem, id) {
-  return KNOWN.find((k) => k.stem === stem && k.id === id)
+  return [...KNOWN, ...DYNAMIC_KNOWN].find((k) => k.stem === stem && k.id === id)
     ?? fail('unknown-plugin', `安装器还没有 ${stem} 的菜单说明，不能把它加进这种启动包，也不能停用后再启用`);
 }
 
@@ -251,7 +254,13 @@ export function slots(port) {
 }
 
 /** 发布的文件名可能是编号而不是卡上的短名，例如 `grid_unlock` 与 `gridunlk`。 */
-export const slotOf = (table, name) => table.find((s) => s.stem === name) ?? table.find((s) => s.id === name) ?? null;
+export const slotOf = (table, name) => {
+  const hit = table.find((s) => s.stem === name) ?? table.find((s) => s.id === name);
+  if (hit) return hit;
+  if (!table.length) return null;
+  const dyn = DYNAMIC_KNOWN.find((d) => d.stem === name || d.id === name);
+  return dyn ? { stem: dyn.stem, id: dyn.id, bit: null } : null;
+};
 
 /** `GATE.CFG` 里打开了哪些开关（BigInt 位图）；总开关关着时为 0。读不懂时为 `null`。 */
 export function switchedOn(gate) {
@@ -314,4 +323,9 @@ export const KNOWN = [
   ['videocol', 'video_color_lut', 2, 40, true, 5, 'Log 格式', 'Log format', '选视频 Log 曲线并开启预览还原效果。', 'Video Log curve & LUT view.'],
   ['vidrate', 'vidrate', 2, 100, false, 5, '录像码率', 'Movie data rate', '在视频文件类型中调 H.265 和 ProRes 422。', 'Set H.265 or ProRes 422 rate.'],
   ['vorient', 'vorient', 2, 100, false, 5, '视频方向数据', 'Video direction', '给竖拍视频写入方向标记，导入自动竖放。', 'Tag vertical video orient.'],
+].map(([stem, id, place, order, always, mode, ...texts]) => ({ stem, id, place, order, always, mode, texts }));
+
+/** 通过 Port 动态 portable 槽位（`Z63_PORTABLE_FIRST`）支持的插件。 */
+export const DYNAMIC_KNOWN = [
+  ['luotian', 'luotianyi', 2, 100, false, 0, 'Project LuoTianyi', 'Project LuoTianyi', '底噪滤波与电平表独立开关', 'Filter and meter switches'],
 ].map(([stem, id, place, order, always, mode, ...texts]) => ({ stem, id, place, order, always, mode, texts }));
