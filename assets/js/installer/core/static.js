@@ -32,7 +32,7 @@ export class Switches {
 
   on(stem) {
     const slot = this.table.find((s) => s.stem === stem);
-    return slot && this.mask !== null ? ((this.mask >> BigInt(slot.bit)) & 1n) === 1n : null;
+    return slot && slot.bit !== null && this.mask !== null ? ((this.mask >> BigInt(slot.bit)) & 1n) === 1n : null;
   }
 
   slot(name) {

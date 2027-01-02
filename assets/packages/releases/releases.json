@@ -64,6 +64,38 @@
     ]
    },
    {
+    "tag_name": "luotianyi@v0.2.0-beta.1",
+    "prerelease": true,
+    "published_at": "2027-01-02T17:18:31Z",
+    "body": "## luotianyi v0.2.0-beta.1 (2027-01-02)\n\n- [added] 将海边城 1.00 与夏日无尽蓝 1.0.0 合并为单一 `luotianyi` 插件（页面与菜单名 `Project LuoTianyi`），两个功能独立开关、均默认关闭。\n- [added] 只开电平表时不占用 `camera.audio.record`；关闭底噪滤波立即关闭滤波并释放录音服务绑定。\n",
+    "assets": [
+     {
+      "name": "M6GA-Plugin-luotianyi-v0.2.0-beta.1.zip",
+      "digest": "sha256:cc17d14c200a0b33a0899b3d1705e90e461f23906c788f7dcbb9fb2714bf11ef"
+     },
+     {
+      "name": "SHA256SUMS.txt",
+      "digest": "sha256:9e7e0f0a5cfc91b4c12bed38f0e7048bd413018defd3c1fb5091c6b884db3678"
+     }
+    ]
+   },
+   {
+    "tag_name": "grid_unlock@v0.1.1-beta.1",
+    "prerelease": true,
+    "published_at": "2027-01-02T17:17:36Z",
+    "body": "## grid_unlock v0.1.1-beta.1 (2026-12-26)\n\n- 分类页直接注册开关和只读状态，移除子页及模拟选择项。参考线仍在原厂 d16 / g17 选择，保留旧版拍摄辅助到照片功能的开关回退。旧版无菜单 v2 时使用标准开关。待真机复验。\n",
+    "assets": [
+     {
+      "name": "M6GA-Plugin-grid_unlock-v0.1.1-beta.1.zip",
+      "digest": "sha256:3b9267cac6bb68b2c640ec1fc32b31f99c7e2dbcff40aa3574dfdd7a3cf446fc"
+     },
+     {
+      "name": "SHA256SUMS.txt",
+      "digest": "sha256:c92bfa4dcb8238631b4c94b6c51f906ecff8dff917ea5e970b622756ac9bd286"
+     }
+    ]
+   },
+   {
     "tag_name": "shutter@v0.3.5",
     "prerelease": false,
     "published_at": "2027-01-02T15:52:03Z",
@@ -98,14 +130,14 @@
   ],
   "M6GA-Fenestra": [
    {
-    "tag_name": "v0.5.4-beta.2",
+    "tag_name": "v0.5.4-beta.3",
     "prerelease": true,
-    "published_at": "2027-01-01T10:08:06Z",
-    "body": "适用于 Nikon Z6III C2.01 的 Fenestra 开发卡。\n\n修复 C15 切到 H+ 时旧请求可能继续被标记为 RAW 的竞态。在标记前复核当前档位和帧身份，已入队帧继续按原流程写入并释放缓存。\n\n旧版在主机和 QEMU 均复现错误准入，新版通过相同测试和连拍、缓存回收、高速 HEIF 回归。相机上的偶发死机仍需用本版实机复测。\n\n安装前备份卡上的 FENESTRA/BOOT.BIN，然后用包内同名文件替换。保留 BOOTPKG.BIN 和现有配置。回退时恢复原 BOOT.BIN。\n",
+    "published_at": "2027-01-02T17:34:08Z",
+    "body": "适用于 Nikon Z6III C2.01 的 Fenestra 开发卡（组合包：Core + 内置 Port v0.5.4-beta.3）。\n\n主要变更：\n- 合入 Project LuoTianyi（海边城 1.00 底噪滤波与夏日无尽蓝 1.0.0 电平表）音频服务挂钩与子页菜单支持（PR #104）。\n- 包含此前 v0.5.4-beta.2 的 C15 切 H+ RAW 准入竞态修复。\n\n安装前备份卡上的 FENESTRA/BOOT.BIN，然后用包内同名文件替换。保留 BOOTPKG.BIN 和现有配置。回退时恢复原 BOOT.BIN。",
     "assets": [
      {
-      "name": "M6GA-Z63-C201-Port-v0.5.4-beta.2.zip",
-      "digest": "sha256:9b0254eac6c5ef7a242c49f68f4672e72b8c5fe6af2863b60de57297a6403891"
+      "name": "M6GA-Z63-C201-Port-v0.5.4-beta.3.zip",
+      "digest": "sha256:4edfe872cc35ce005a9a1030995aa1921bcab8c5db5b57eaa6332f8c2d924b44"
      }
     ]
    }
@@ -113,6 +145,16 @@
   "M6GA-Themes": []
  },
  "known": [
+  {
+   "sha256": "c7cf9d4248bfb43f418229695ba79584dc7325c89ad2463360207afb306abccf",
+   "tag": "luotianyi@v0.2.0-beta.1",
+   "stable": false
+  },
+  {
+   "sha256": "10a11bdeada99cba638dde14db45cbdcb998c11732c1a6718484e06bb4ce178f",
+   "tag": "grid_unlock@v0.1.1-beta.1",
+   "stable": false
+  },
   {
    "sha256": "10716d9160f8079a0af0d0f4577f6f79a7ef91b0d45f4463041ec70a9ed8b396",
    "tag": "v0.4.2-beta.1",
