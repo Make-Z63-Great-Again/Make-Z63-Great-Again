@@ -49,6 +49,11 @@ features:
     file: safefmt.wlm
     name: "格式化保护"
     use: "格式化存储卡时保留 FENESTRA 插件目录，照片和视频仍按原厂流程清除。"
+  - id: shutter
+    file: shutter.wlm
+    name: "自定义快门声"
+    use: "在“扩展功能 → 拍摄辅助”里打开“快门声”，再到“设定菜单 → 相机声音 → 类型”里选卡上的声音。把 WAV 文件放进 FENESTRA/SHUTSND，最多 13 个。"
+    more: "每个声音不超过 1.5 秒，文件名只用英文字母和数字。"
   - id: video_color_lut
     file: videocol.wlm
     name: "Log 与 Lut"
@@ -91,9 +96,9 @@ features:
 
 - [M6GA-Fenestra {{ page.beta_version }}]({{ page.beta_release_url }})（PR #92/#93 已合入 `main`：移除不兼容 `blacklevel` 服务、补充 `CREDITS.md` 与上游直接署名）
 - [M6GA-Plugins 全部发布]({{ page.beta_plugins_url }})
-  - 最新公测包：[v0.4.1-beta.1](https://github.com/Make-Z63-Great-Again/M6GA-Plugins/releases/tag/v0.4.1-beta.1)（Pre-release，12 个散装 `.wlm` 合集包；外置 `SHA256SUMS.txt` 已补齐 13 行逐文件校验；不含 `blacklevel`）
+  - 最新公测包：[v0.4.2-beta.1](https://github.com/Make-Z63-Great-Again/M6GA-Plugins/releases/tag/v0.4.2-beta.1)（Pre-release，13 个散装 `.wlm` 合集包，新增自定义快门声 `shutter` 及示例声音 `HAJIMI.WAV`；不含 `blacklevel`）。自定义快门声另有单插件稳定版 [shutter@v0.3.5](https://github.com/Make-Z63-Great-Again/M6GA-Plugins/releases/tag/shutter@v0.3.5)
   - 固定目录索引（`catalog` Release）：[`release-beta.json`](https://github.com/Make-Z63-Great-Again/M6GA-Plugins/releases/tag/catalog)（供 `M6GA-Installer` 读取插件元数据与原创 SVG 图标地址）
   - `dev` 分支进展：PR #74/#75（合规清理与上游直接署名）、PR #76（外置 `SHA256SUMS.txt` 逐文件校验）、PR #77（31 个插件原创 `64×64` SVG 图标）、PR #78（`m6ga.release/v2` 的 `icon_path`/`icon_url` 规范）均已合入 `dev`
 - [M6GA-Installer PR #10（草稿）](https://github.com/Make-Z63-Great-Again/M6GA-Installer/pull/10)：正在接入远程 SVG 图标（`icon_url`）与 `catalog` 目录索引（及 `tools`/`audio` 分类映射），尚未合入，并非正式发布版。
 
-> 门户站内离线镜像（`assets/packages/releases/`）已同步至 `M6GA-Fenestra v0.5.4-beta.1`、`M6GA-Plugins v0.4.1-beta.1` 与 `nraw_tier-v0.3.0-beta.1`，供网页安装器离线校验下载。
+> 门户站内离线镜像（`assets/packages/releases/`）已同步至 `M6GA-Fenestra v0.5.4-beta.1`、`M6GA-Plugins v0.4.2-beta.1`、`shutter@v0.3.5` 与 `nraw_tier-v0.3.0-beta.1`，供网页安装器离线校验下载。

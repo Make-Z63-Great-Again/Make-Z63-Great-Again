@@ -1,0 +1,1123 @@
+{
+ "cfgmenu": {
+  "dir": "cfgmenu",
+  "info": {
+   "schema": "m6ga.plugin/v1",
+   "id": "cfgmenu",
+   "version": "0.1.0",
+   "kind": "portable",
+   "target": "portable",
+   "maintainers": [
+    "@J·X·C·Z"
+   ],
+   "optimize": "z",
+   "entry": "src/module.c",
+   "sources": [
+    "src/switch_policy.c",
+    "src/fxmc_config.c",
+    "src/menu.c"
+   ],
+   "includes": [
+    "include"
+   ],
+   "required": "0x310000",
+   "optional": "0x0",
+   "feature_id": "org.m6ga.cfgmenu",
+   "requires": [
+    "service:z63.gate",
+    "service:z63.menu"
+   ],
+   "provides": [],
+   "conflicts": [],
+   "switch": {
+    "id": "cfgmenu",
+    "name_zh": "配置菜单",
+    "description": "Fenestra 扩展总开关/功能开关策略与 FXMC 配置格式（默认关闭）",
+    "default": false,
+    "group": "system"
+   },
+   "always_keep": true,
+   "menu": {
+    "id": "cfgmenu.gate",
+    "place": "native_setup",
+    "order": 120,
+    "title_zh": "Z63 配置菜单",
+    "title_en": "Z63 Config Menu",
+    "help_zh": "开关扩展配置菜单，并记住此项选择。",
+    "help_en": "Remember config menu setting."
+   },
+   "native_stack_bytes": 32768,
+   "user_stack_bytes": 8192,
+   "period_ms": 100,
+   "min_port_version": "v0.4.0-alpha.4",
+   "name_zh": "配置菜单开关",
+   "name_en": "Config Menu Toggle",
+   "description_zh": "开关并自动记忆扩展配置菜单状态，重启后保持上次选择。",
+   "description_en": "Toggle and remember the extended configuration menu state across reboots.",
+   "category": "system",
+   "menus": {
+    "extensions_switch": {
+     "place": "cat_system",
+     "path_zh": "设定 › 扩展功能 › 系统 › 配置菜单开关",
+     "path_en": "Setup > Extensions > System > Config Menu",
+     "control": "toggle"
+    },
+    "native_menus": [
+     {
+      "place": "native_setup",
+      "path_zh": "设定菜单 › Z63 配置菜单",
+      "path_en": "Setup Menu > Z63 Config Menu",
+      "i_menu_path_zh": null,
+      "i_menu_path_en": null,
+      "control": "toggle"
+     }
+    ]
+   }
+  },
+  "guide": "# 配置菜单（cfgmenu）\n\nFenestra 扩展配置开关与旧格式策略的便携式 WLM 插件，默认关闭。不持有固件地址、`*_routes.S`、Hook 或 cave，不直接读写卡。\n\n## 维护者\n\n- @J·X·C·Z\n\n## 支持环境与依赖\n\n- 机型 / 固件：Nikon Z6III C2.01\n- 最低底座：M6GA-Fenestra Port `v0.4.0-alpha.4`（Core ABI 3）。\n- 依赖服务：`service:z63.gate`（v1）、`service:z63.menu`（v2）\n- 冲突插件：无\n- 闪存 / NVM：不写入，仅通过 `z63.gate` 读写功能码 `2`（`Z63_FEATURE_CFGMENU`，bit `1`，默认关闭）\n- **服务端支持现状**：`M6GA-Fenestra` v0.4.0-alpha.4 已登记 `{Z63_FEATURE_CFGMENU, 1u, \"cfgmenu\"}`，支持 `NATIVE_SETUP` 注册并在 Setup 页追加 menu2 槽位。\n\n## 功能与使用\n\n> **菜单职责边界（`AGENTS.md` §0）**：扩展功能菜单仅放 ON/OFF 总开关。**原厂无直接对应控件说明（§0.3 例外）**：配置导入/导出为 Fenestra 插件框架自有功能，Z6III 原厂固件无对应控件，挂于 Setup 菜单下。\n\n- 插件放置：`FENESTRA/PLUGINS/cfgmenu.wlm`\n- 菜单 v2 自声明行（`src/menu.c`）：\n  - 行 ID：`cfgmenu.gate`\n  - 位置：`FX_Z63_MENU_PLACE_NATIVE_SETUP`，`order: 120`\n  - 控件：开关（默认 0=关闭）\n  - 标题 / 说明：`Z63 配置菜单`（`Z63 Config Menu`）/ `开关扩展配置菜单，并记住此项选择。`（`Remember config menu setting.`）\n- 运行时契约：\n  - 启动先调用 `z63.gate LOOKUP \"cfgmenu\"` 确认功能码仍为 `2`，再 `GET` 旧状态作为行初值；每次切换仅在 `SET(2, value)` 成功后执行 `UPDATE` 与 `PERSIST`。\n  - 保留纯 C 开关策略（`include/cfgmenu_switch_policy.h` + `src/switch_policy.c`）与 24 字节 `FXMC` 编解码（`include/cfgmenu_fxmc.h` + `src/fxmc_config.c`）。\n  - 运行时不再使用已移除的 v1 `z63.menu REGISTER/SHOW/DISPATCH` 接口。\n- 停用与回滚：卸载或移除 `cfgmenu.wlm` 后，Port 自动注销该插件拥有的 menu2 行。\n\n## 测试记录\n\n- 宿主机测试：`python -B -m unittest discover -s plugins/cfgmenu/tests -v`（通过：清单/README 校验、与最新版 `z63_ext_abi.h` / `z63_ext_gate.c` ABI 对齐校验、`switch_policy.c` + `fxmc_config.c` 策略与格式用例、`menu.c` menu2 描述符与卸载模拟测试、`module.c` 运行时契约测试）\n- 构建校验：`python -B scripts/build_plugin.py cfgmenu` 与 `--compile`（portable EL0，`required=0x310000`）\n- 修复：当更新行返回 `FX_STALE` / `FX_CAPABILITY` 时丢弃旧句柄并先重注册当前值，不再对失效句柄无限重试，也不会假报持久化成功。相关契约测试已覆盖。\n- 验收边界：未跑 QEMU、未上真机；真机需检查 `DIAG.TXT` 中的 menu2 槽位/owner 以及 `GATE.CFG` 是否按功能码 `2` 读写。\n\n## 更新日志\n\n### v0.1.0 (2026-12-26)\n\n- 失效菜单行重新注册后再完成保存，帮助文字与实际保存行为一致。\n- 从 `origin/dev-all-features-20261224` 迁入并适配 `m6ga.plugin/v1` 规范与自包含结构。\n- 内联对齐 `M6GA-Fenestra` v0.4.0-alpha.3 的 `include/fenestra_z63_sdk.h`。\n- `plugin.json` 补齐 `maintainers` 并为 `requires` 统一添加 `service:` 前缀。\n- 补充 `Makefile`、标准五节 `README.md` 与完整宿主机单元测试，记录当时 `NATIVE_SETUP` 尚未在最新版 `z63_menu_ui.c` 渲染的现状。\n"
+ },
+ "dbgbrdg": {
+  "dir": "debug_bridge",
+  "info": {
+   "schema": "m6ga.plugin/v1",
+   "id": "debug_bridge",
+   "lifecycle": {
+    "mode": "on_demand",
+    "triggers": [
+     "dev_usb"
+    ]
+   },
+   "card_stem": "dbgbrdg",
+   "version": "0.3.3",
+   "kind": "portable",
+   "target": "portable",
+   "period_ms": 8,
+   "optimize": "2",
+   "maintainers": [
+    "@J·X·C·Z"
+   ],
+   "entry": "src/module.c",
+   "sources": [
+    "src/dbg_sha256.c"
+   ],
+   "includes": [
+    "include"
+   ],
+   "required": "0x310000",
+   "optional": "0x0",
+   "feature_id": "org.m6ga.debug_bridge",
+   "requires": [
+    "service:camera.debug.control"
+   ],
+   "provides": [],
+   "conflicts": [],
+   "switch": {
+    "id": "debug_bridge",
+    "card_stem": "dbgbrdg",
+    "name_zh": "调试桥",
+    "description": "连接电脑端工具查看运行日志与排查问题，默认关闭，不写入机身闪存",
+    "default": false,
+    "group": "debug"
+   },
+   "menu": {
+    "id": "dbgbridge.gate",
+    "place": "cat_debug",
+    "order": 10,
+    "title_zh": "调试桥",
+    "title_en": "Debug bridge",
+    "help_zh": "连接电脑调试查看日志，平时拍摄保持关闭。",
+    "help_en": "PC debug link; keep off."
+   },
+   "min_port_version": "v0.4.0-alpha.4",
+   "name_zh": "USB 调试桥",
+   "name_en": "USB Debug Bridge",
+   "description_zh": "连接电脑端工具查看运行日志与进行问题排查，平时拍摄请保持关闭。",
+   "description_en": "Connect to desktop diagnostic tools to inspect logs; keep off during normal shooting.",
+   "category": "tools",
+   "menus": {
+    "extensions_switch": {
+     "place": "cat_debug",
+     "path_zh": "设定 › 扩展功能 › 调试 › USB 调试桥",
+     "path_en": "Setup > Extensions > Debug > Debug Bridge",
+     "control": "toggle"
+    },
+    "native_menus": []
+   }
+  },
+  "guide": "# 调试桥（debug_bridge）\n\nPlan A **精简 Port + 全业务驻 WLM** 的 FDBG v2 调试桥插件，默认关闭。\n\n- **Port 侧（`camera.debug.control` v2 / ABI 2）**只提供 EL0 无法直接完成的最小特权接口：PTP `op 10` 异步邮箱与零拷贝批量 FD 桥、只读 EL1 寄存器与 DDR 探测、经前像校验与原厂按键入队原语的遥控按键/UI 跳转、白名单门控执行（硬拒远程开启开发者模式与写卡权限、禁止变更格卡保护）、以及限定 `<drive>:\\FENESTRA\\` 的原始卡 I/O 系统调用（写/删/改名均需开发者模式、已挂卡与电量正常；硬保护 `GATE.CFG`、`GATE.NEW`、`S_236BBD.*`）。\n- **本插件（EL0 WLM）**拥有全部业务逻辑：FDBG v2/FDBR 编解码与请求 ID 幂等缓存、16 槽日志环、触发器状态、`config[8]`、`probe[256]`、路径白名单（禁穿越、`BACKUP/`、`AUDIT.LOG` 写）、8.3 临时文件、`CRC32`/`SHA-256` 校验、原子替换、`BACKUP/` 分页与过滤、`AUDIT.LOG` 追加、`DIAG_READ/DUMP`、`FLAG_CLEAR` 与 32 KiB 批量传输调度。\n- **直接 USB 菜单截图与完整菜单状态（v0.3.2）**：支持 FDBG v2 `SCREENSHOT`（op `38`）直通 Port 截图原语（ABI `FX_Z63_DBG_IO_SCREEN_CAPTURE = 64`、分片读取 `FX_Z63_DBG_IO_SCREEN_READ_COMMIT = 65`），截图全程驻留内存，不打开、不读写任何卡文件。截图门禁（开发者模式、USB 调试会话、20 指令字前像与稳定菜单平面）全部由 Port 强制，WLM 不改门控也不放宽开关。\n\n## 维护者\n\n- @J·X·C·Z\n\n## 支持环境与依赖\n\n- 机型 / 固件：Nikon Z6III C2.01（构建预检通过全部 5 个目标）\n- 最低底座：M6GA-Fenestra Port `v0.4.0-alpha.4`（Core ABI 3）。\n- 依赖服务：`service:camera.debug.control` v2（ABI 2）。相同 `v0.4.0-alpha.4` 版本号的 Port 可能提供不同服务。仅提供 v1 或拒绝 v2 绑定时，插件保持离线，不发送 PTP 或文件请求，也不影响其他插件。\n- 截图依赖：Port 必须实现 `FX_Z63_DBG_IO_SCREEN_CAPTURE = 64` 与 `FX_Z63_DBG_IO_SCREEN_READ_COMMIT = 65`（显式值 `64u`/`65u`）。旧 Port 不支持 op `38` 时返回 `FX_Z63_DEBUG_UNSUPPORTED`，不会伪造成功。\n- 冲突插件：无\n- 闪存 / NVM：不写入，不访问 NOR/NAND/NVM；默认关闭\n\n## 功能与使用\n\n- `make pack` 使用 FAT32 短文件名 `FENESTRA/PLUGINS/dbgbrdg.wlm`。独立构建仍生成 `debug_bridge.wlm`。\n- 菜单项：扩展菜单开关已并入「设定 › 扩展功能 › 系统设置」（采用原厂 ON/OFF 滑块样式）；`Debug bridge` 页面仍保留状态查询、启用/停用与模式说明。\n- **能力分层**：`USB 调试` 默认开启并负责 `A:\\FENESTRA\\` 沙箱文件读写与只读诊断（不依赖开发者模式）；`开发者模式` 保持重启默认关闭，专门门控远程按键、UI 跳转、触控、远程改开关与寄存器/内存探测。\n- **直接 USB 菜单截图（无落盘路径，内存直通）**：\n  - 前提：先在机身打开「开发者模式」（默认关，仅会话有效）并建立 USB 调试会话，停留在已安装的菜单页（扩展页 `690`/`0x7000..0x7019` 或远程按键进入的原厂菜单页）。\n  - 捕获请求：FDBG v2 op `38`（`FX_Z63_DEBUG_SCREENSHOT = 38`），`arg0=0, arg1=0, address=0`、空 body、`reserved=0`。WLM 调用 `FX_Z63_DBG_IO_SCREEN_CAPTURE (64)` 并把 Port 返回的 `<6I token, width, height, total, page_id, selected_row>`（24 B）原样封装为 `FDBR` 成功负载。\n  - 分片读取：FDBG v2 op `38`，`arg0=offset`、`arg1=length`（`1..32768`）、`address=token`（高 32 位为 0）、空 body、`reserved=0`。WLM 用 `FxZ63DebugBulkFd` 调用 `FX_Z63_DBG_IO_SCREEN_READ_COMMIT (65)`。\n  - 提交安全：Port 返回 `value[0]=0` 且 `value[1]=DBG_PTP_OK` 时绝不再发第二次 `PTP_COMMIT`，直接恢复 `PTP_NEXT`；commit 前拒绝或服务调用失败走普通 `FDBR` 错误回复；PTP commit 本身失败（`value[1] != DBG_PTP_OK`）时发 `PTP_DROP` 安全取消请求。\n  - `UI_STATE`（op `30`）：Port 返回 40 B 时原样透传完整 40 B（保留 `+28` 处 `enabled_mask` 高 32 位与 `+32` 处当前页指针）；旧 Port 返回 32 B 时仍原样透传 32 B。\n\n按需包中，开机已启用调试桥后，还需本次开启开发模式、USB 调试端点可用，并由主机完成 FXP2 HELLO。仅插线不会加载。开关不授予写权限。断线后旧会话失效，任务暂停，重连必须重新握手。分级包在无外部引用、服务已停止且句柄已关闭时可释放镜像和用户栈。若原生界面已发布，保留原实例。\n\n## 测试记录\n\n- 宿主机测试：`python -B -m unittest discover -s plugins/debug_bridge/tests -v`（通过，3/3：清单/README/无越界/`period_ms=8`/`optimize=2` 校验、`camera.debug.control` v2 ABI 静态断言，以及 `tests/runtime.c` 覆盖 op `38` 截图状态机、`UI_STATE` 40 B/32 B 透传、`FS_LIST` 子目录列表与目录 `FS_STAT` 识别）。\n- 编译命令为 `python -B scripts/build_plugin.py debug_bridge --compile`，沿用 SDK 默认的两组 64 KiB 栈。\n- 兼容性测试覆盖底座拒绝 v2 绑定，当前加载周期只显示需要 v2 的状态，不发出调试或文件请求。\n- 待扩展 Port / 真机验证：完整 `card-port` 链接出包、QEMU 冷启与 USB/IP 联调、真机 PTP 写卡吞吐实测与菜单控制。\n\n## 更新日志\n\n### 未发布\n\n- [added] `FS_WRITE_BEGIN` 写入嵌套子目录路径（如 `MODELS/BIRDFIND.BIN`）前自动逐级调用 `FS_MKDIR` 创建缺失的父目录，无需提前手动建目录即可通过 USB 写入子目录资源。\n\n### v0.3.3 (2026-12-28)\n\n- [fixed] 修复 `FS_LIST` 子目录缓冲 `el0_list_dir` 仅 16 B 但校验已放宽导致的越界写入，扩至 `FX_Z63_DEBUG_FS_PATH_MAX`（128 B）并严格走 `valid_path` 校验；拒绝拼接后超过 47 B 的相对路径，杜绝截断成错误文件名或缓冲溢出。\n- [fixed] `FS_STAT` 先走 Port 原生 `FS_STAT` 快速判定文件存在性与大小（零文件内容读取）；对目录等无法打开为普通文件的路径，自动扫描父目录识别目录项并返回 `exists=1, flags=1, size=0`，不再把已存在的子目录误报为 `exists=0`。\n- [changed] 明确 Thin Port 下 `status.modules.total` 为已加载模块数、`status.modules.active` 在 Thin Port 上只是同一计数而非独立活跃统计（真实逐模块活跃状态以 `MODULES` 明细或 `plugin-results` 为准）。\n- [fixed] `UI_TAP` 转发时透传 FDBG 请求头 `address` 字段作为 `action`（0..2），配合 Host `arg0=norm_x`、`arg1=norm_y` 与 Port 20 B 回复对齐。\n\n### v0.3.2 (2026-12-28)\n\n- 从 `fcb836a` 移植 FDBG v2 `SCREENSHOT`（op `38`）代理：捕获请求路由 `FX_Z63_DBG_IO_SCREEN_CAPTURE`（ABI `64`）并原样返回 `<6I>`；分片读取用 `FxZ63DebugBulkFd` 调用 `FX_Z63_DBG_IO_SCREEN_READ_COMMIT`（ABI `65`），严格区分已提交成功、commit 前错误与 PTP commit 失败（`PTP_DROP`），绝不二次 commit。保留当前能力分层设计（开发者模式与会话门禁由 Port 强制）。\n- `UI_STATE` 在 Port 返回 40 B 时原样透传完整 40 B，不再截断为 32 B。\n- `src/module.c` 显式 `#include \"../include/fenestra_debug_control.h\"`，防止被 SDK `<sdk>/include` 同名头文件遮蔽。\n- 在 `tests/runtime.c` 与 `tests/test_debug_bridge_host.py` 补齐 op `38`、`UI_STATE` 与 ABI 宏断言测试。\n\n### v0.3.1 (2026-12-26)\n\n- 底座拒绝 v2 时显示需要新版服务，本次加载保持离线。修复异常回复、控制索引和停止处理。\n- **性能优化与传输缺陷修复**：\n  - 调度配置 `period_ms: 8`（默认 33 ms → 8 ms）、`optimize: \"2\"`（`-Os` → `-O2`）；在 `PENDING_COMMIT` / `PENDING_BULK_COMMIT` 后直接链式发起 `PTP_NEXT`，热态 `hot_until = 5000 ms` 期间跳过 UI 事件轮询，避免传输抢占。\n  - 修复 `FS_READ_CHUNK` / `FS_AUDIT` / `DIAG_READ` 请求帧 `<= 544 B` 时未带 `FLAG_BULK` 导致静默回退 512 B 的瓶颈，并同步缓存 `FS_CAPS` 返回的 `negotiated_chunk` 与 `bulk_payload_cap`。\n  - 修复 `BULK_OPEN` 句柄泄漏，新增只读句柄缓存（`rd_cache_h`），顺序 32 KiB 读复用已打开句柄与文件长度（每块仅 1 次 `BULK_READ_FD_COMMIT` + 链式 `PTP_NEXT`），闲置 2 s 或切换/写入前自动关闭。\n  - 配合精简 Port 新增 `fx_port_card_read_aligned`（512 B 对齐 32 KiB 单次 DMA 读，零 `memcpy`、跳过 2 KiB bounce 循环）与无状态 `FX_Z63_DBG_IO_FS_DIGEST_FD`（复用 core `fx_sha256_*`），使 `FS_STAT` 从 512 B/tick（1 MiB 需 2,048 轮）降至 3 次 IPC 往返，并打通批量写 `FS_WRITE_COMMIT` 完整 CRC32/SHA-256 校验。\n  - 修复 `FS_READ_CHUNK` 16 B 头布局为 `<4I`（`off32, len32, total32, crc32`）、`FS_WRITE_BEGIN` 返回 `active_max_chunk()` 而非 `wr_total`、以及 `FS_WRITE_COMMIT` 支持空负载校验。\n  - EL0 与 Port 双方 CRC32 均升级为 16 项半字节查表（64 B `.rodata`，0 BSS）。\n\n### v0.3.0 (2026-12-26)\n\n- 升级为 **Port 仅提供精简接口（`camera.debug.control` v2 / ABI 2）+ 业务逻辑全下沉 EL0 WLM** 架构。\n- 将日志环、触发器、`config[8]`、`probe[256]`、路径策略、SHA-256/CRC32、临时文件、备份/审计、`DIAG_DUMP/READ`、`FLAG_CLEAR` 与批量 FD 调度全部迁入本插件（新增 `src/dbg_sha256.c`）。\n- 配套 Port 侧移除 `z63_debug_card_fs.c` 与 `z63_debug_state.c`，调试代码体积从 `29.3 KiB + 4 B BSS` 降至 `11.2 KiB + 0 B BSS`。\n\n### v0.2.0 (2026-12-26)\n\n- 从 `origin/dev-debug-bridge-offload-20261223` 迁入并适配 `m6ga.plugin/v1` 规范与自包含结构。\n"
+ },
+ "gyroside": {
+  "dir": "gyro_sidecar",
+  "info": {
+   "schema": "m6ga.plugin/v1",
+   "id": "gyro_sidecar",
+   "lifecycle": {
+    "mode": "on_demand",
+    "triggers": [
+     "scene"
+    ]
+   },
+   "card_stem": "gyroside",
+   "version": "0.2.1",
+   "kind": "portable",
+   "target": "portable",
+   "maintainers": [
+    "@J·X·C·Z"
+   ],
+   "optimize": "2",
+   "entry": "src/module.c",
+   "sources": [
+    "src/gyro_sidecar_policy.c",
+    "src/gyro_clip_writer.c"
+   ],
+   "includes": [
+    "include"
+   ],
+   "required": "0x350000",
+   "optional": "0x0",
+   "feature_id": "org.m6ga.gyro_sidecar",
+   "requires": [
+    "service:camera.motion.gyro",
+    "service:card.files",
+    "service:z63.menu",
+    "service:z63.gate"
+   ],
+   "provides": [],
+   "conflicts": [],
+   "switch": {
+    "id": "gyro_sidecar",
+    "card_stem": "gyroside",
+    "name_zh": "动作数据导出",
+    "description": "录像结束后在视频旁生成 Gyroflow .gcsv 数据（默认关闭）",
+    "default": false,
+    "group": "video"
+   },
+   "menu": {
+    "id": "gyroside.gate",
+    "place": "cat_video",
+    "order": 10,
+    "title_zh": "动作数据导出",
+    "title_en": "Gyro sidecar",
+    "help_zh": "录像时记录机身抖动数据，便于后期增稳。",
+    "help_en": "Save gyro data for video."
+   },
+   "native_stack_bytes": 32768,
+   "user_stack_bytes": 16384,
+   "min_port_version": "v0.4.0-alpha.4",
+   "name_zh": "陀螺仪动作数据导出",
+   "name_en": "Gyro Data Sidecar",
+   "description_zh": "录像时同步记录机身抖动轨迹文件，方便导入后期软件进行画面增稳。",
+   "description_en": "Record companion camera-motion sidecar files during video recording for post stabilization.",
+   "category": "video",
+   "menus": {
+    "extensions_switch": {
+     "place": "cat_video",
+     "path_zh": "设定 › 扩展功能 › 视频功能 › 动作数据导出",
+     "path_en": "Setup > Extensions > Video > Gyro Data Export",
+     "control": "toggle"
+    },
+    "native_menus": []
+   }
+  },
+  "guide": "# 动作数据导出（gyro_sidecar）\n\n录像结束后，在视频文件旁生成同名的 Gyroflow 1.3 `.gcsv` 陀螺仪数据文件（默认关闭），适用于尼康 Z6III（C2.01）。不写闪存 / NVM，插件仅包含策略、格式化与状态机，所有采集和文件操作均经命名服务完成。\n\n## 维护者\n\n- @J·X·C·Z\n\n## 支持环境与依赖\n\n- 机型 / 固件：Nikon Z6III C2.01（EL0 Portable 模块）\n- 最低底座：M6GA-Fenestra Port `v0.4.0-alpha.4`（Core ABI 3）。\n- 底座与服务要求：\n  - 配套 Port 已登记 `camera.motion.gyro` v1。导出仍依赖采集端提供完整片段，实际视频同步效果待真机验证。\n  - 若扩展 Port 提供 `CLIP_META`（op 14）或 `CLIP_GET` 附加返回值 `value[1..3]`，插件会动态写入 `gscale_ppb`、`tscale_fs` 并在表头添加 `# fps` / `# sample_rate_hz` / `# scale_flags` 注释行（未校准则标注 `uncalibrated`）；面对不含 op 14 的旧 Port 时自动优雅回退到固定 `gscale,0.001` 原行为。\n- 依赖服务：\n  - `service:camera.motion.gyro` v1\n  - `service:card.files` v1\n  - `service:z63.menu` v1/v2\n  - `service:z63.gate` v1\n- 闪存 / NVM：不直接写入；仅通过 `camera.motion.gyro` 的受限文件原语在视频同目录先写 `.tmp` 再原子改名为 `.gcsv`。\n\n## 功能与使用\n\n- `make pack` 使用 FAT32 短文件名 `FENESTRA/PLUGINS/gyroside.wlm`。独立构建仍生成 `gyro_sidecar.wlm`。\n- 菜单位置：设定 › 扩展功能 › 视频 › 动作数据导出。默认关闭，使用 `gyro_gcsv` 开关。\n- 导出流程：\n  - Port 按录制段分别缓存文件名、起点时间与样本（最多 8 段）。录像结束后插件逐段拉取，先写同目录 `.tmp`，写入头与三轴数据并关闭，再改名为同名 `.gcsv`。\n  - 支持 `.mov`（大小写不敏感）及录制临时后缀 `.~OV` / `.~EV` / `.~P4`。\n  - 写入过程中关机或关闭开关：已写入的行保留为较短 `.gcsv`；若无有效行则删除临时文件。\n  - 失败时关闭文件并删除 `.tmp`；遇 `FX_BUSY` 会退避重试，避免丢弃样本。\n- 已知问题与限制（**重要**）：\n  - **已知 `.gcsv` 表头/数值 scale 误差（见 `docs/z63-known-issues-20261224.md`）**：真机上可以写出完整文件，但陀螺仪数值的比例（scale）随录像帧率变化。本版已接入 `CLIP_META`（op 14）与 `CLIP_GET` `value[1..3]` 动态写入 `gscale` / `tscale` 并诚实标注 `uncalibrated`，但旧 Port 仍回退 `gscale,0.001`；全帧率真机标定尚未完成前，**不能直接用于 Gyroflow 稳定化验收**。\n  - Port 样本环形缓冲区上限有限（嵌入式 65,535 条），装满后的样本会被丢弃，但保留的时间戳相对起点仍保持一致。\n  - 采样率、比例与轴向尚未完成全帧率真机标定，且不包含加速度计数据。\n  - 单条录像产生多个文件（如副卡、代理或分段）时，以首个打开的视频文件命名。\n\n## 测试记录\n\n- 宿主机单元测试：`python -B -m unittest discover -s plugins/gyro_sidecar/tests -v`（覆盖视频路径过滤与 `.gcsv`/`.tmp` 推导、Gyroflow 1.3 表头默认 `0.001` 与动态 `gscale_ppb`/`tscale_fs`/`fps`/`sample_rate_hz`/`scale_flags` 注释及 `uncalibrated`/`calibrated` 标注、三轴行格式含 `-32768`、环形缓冲满环丢弃与时间原点计算、启用/停用/停止计划、分支字解码与路由校验、`open`/`status` 回复解析、`GyroClipWriter` 完整导出含 `CLIP_META` op 14 / 旧 Port 无 op 14 优雅回退 / `CLIP_GET value[1..3]` 回退 / 空 clip 释放 / `FX_BUSY` 重试 / 中途停止保留 / 写失败清理、以及 manifest/README 与 ABI 自包含校验）。\n- 构建校验：`python -B scripts/build_plugin.py gyro_sidecar --compile`（基于 `M6GA-Fenestra` v0.4.0-alpha.3 `99d60bb3` 编译通过，字节数见最终提交说明）。\n- 真机测试：依赖提供 `camera.motion.gyro` 的扩展 Port；历史测试分支已在相机端写出完整 `.gcsv` 文件，但存在上述随帧率变化的 scale 误差问题，**尚未具备可用稳定化验收条件**。\n\n## 更新日志\n\n### 未发布\n\n- [fixed] 开关查询成功且文件服务确认可用后才绑定采集。配套 Port 检查 APP_READY、总开关和两条已有路由，撤销授权时关停。支持与 Port 一致的 `.NEV` 片段名。\n- [fixed] 校验首样本起点及跨批次时间戳。取消或丢失写入确认时放弃未完成片段，不再预删同名临时文件。只在有效行全部写入并关闭成功后提交 `.gcsv`。这取代了旧版中途停止时保留短文件的规则。\n- [compat] 新增宿主 SDK 交换测试，覆盖服务拒绝、重启、停止时回复丢失和关闭重试。采样轴向、比例及视频同步仍待真机标定。\n\n### v0.2.1 (2026-12-26)\n\n- 校验输出路径、采样数量和长度，提前结束或关闭失败时不提交文件，不预删已有成品。\n- 对齐 `port_gyro.h` 新增的 `FX_Z63_GYRO_CLIP_META`（op 14）、`FX_Z63_GYRO_RATE_CONFIG`（op 15）、`FxZ63GyroClipMeta`（88 B）、`FxZ63GyroRateConfig`（24 B）与 `CLIP_GET` `value[1..3]`。\n- 新增 `gyro_sidecar_format_header_ex()` / `gyro_sidecar_plan_stop_ex()`，支持动态 `gscale_ppb`（默认回退 `1000000` 即 `0.001`）与 `tscale_fs`（从 `tick_hz` 精确推导），并写出 `# fps` / `# sample_rate_hz` / `# scale_flags` 注释行（未校准则诚实标注 `uncalibrated`）。\n- `GyroClipWriter` 在 `CLIP_GET` 后查询 `CLIP_META`；旧 Port 拒绝 op 14 时自动优雅回退到 `CLIP_GET value[1..3]` 或 `0.001` 原行为。\n\n### v0.2.0 (2026-12-26)\n\n- 从 `origin/dev-all-features-20261224:plugins/gyro_sidecar/` 迁入并适配 `m6ga.plugin/v1` 规范：去掉 `../../include` 相对路径逃逸，补齐 `maintainers: [\"@Ran-ying\"]` 与 `service:` 依赖前缀。\n- 内联自包含 `include/fenestra_z63_sdk.h`（对齐 `M6GA-Fenestra` v0.4.0-alpha.3 `z63_ext_abi.h` 与 `origin/dev-all-features-20261224` `camera.motion.gyro` v1 真实 ABI，不含固件地址）与 `include/m6ga_menu2_toggle.h`。\n- 补齐独立 `Makefile`、5 节中文 `README.md`（如实记录 `camera.motion.gyro` Port 依赖与 `z63-known-issues-20261224.md` 中的 scale 误差问题）及宿主机单元测试 `tests/test_gyro_sidecar_host.py`。\n"
+ },
+ "langsw": {
+  "dir": "lang_switch",
+  "info": {
+   "schema": "m6ga.plugin/v1",
+   "id": "lang_switch",
+   "card_stem": "langsw",
+   "version": "0.1.2",
+   "kind": "portable",
+   "target": "portable",
+   "maintainers": [
+    "@Ran-ying"
+   ],
+   "entry": "src/module.c",
+   "sources": [
+    "src/common/fxhost.c",
+    "src/common/fxswitch.S"
+   ],
+   "includes": [
+    "include/common",
+    "include"
+   ],
+   "required": "0x370000",
+   "optional": "0x0",
+   "feature_id": "org.m6ga.lang_switch",
+   "requires": [
+    "service:card.files",
+    "service:camera.system.language",
+    "service:z63.menu"
+   ],
+   "provides": [],
+   "conflicts": [],
+   "switch": {
+    "id": "lang_switch",
+    "card_stem": "langsw",
+    "name_zh": "语言切换",
+    "description": "扩展功能菜单仅保留开关，开启后解锁原厂菜单中的 36 种语言并自动记忆，不写闪存",
+    "default": false,
+    "group": "system"
+   },
+   "native_stack_bytes": 32768,
+   "user_stack_bytes": 4096,
+   "optimize": "z",
+   "period_ms": 100,
+   "menu": {
+    "id": "lang_switch.gate",
+    "place": "cat_system",
+    "order": 100,
+    "title_zh": "语言解锁",
+    "title_en": "Language",
+    "help_zh": "开启后在原厂菜单选择 36 种语言。",
+    "help_en": "Unlock 36 stock languages."
+   },
+   "min_port_version": "v0.4.0-alpha.4",
+   "name_zh": "语言解锁",
+   "name_en": "Language Unlock",
+   "description_zh": "开启后在原厂语言菜单解锁全部 36 种机身语言并自动记忆，不写入闪存。",
+   "description_en": "Unlock all 36 stock camera languages in the native Language menu with automatic memory.",
+   "category": "system",
+   "menus": {
+    "extensions_switch": {
+     "place": "cat_system",
+     "path_zh": "设定 › 扩展功能 › 系统设置 › 语言解锁",
+     "path_en": "Setup > Extensions > System > Language Unlock",
+     "control": "toggle"
+    },
+    "native_menus": [
+     {
+      "place": "camera.system.language",
+      "path_zh": "设定菜单 › 语言（Language）",
+      "path_en": "Setup Menu > Language",
+      "i_menu_path_zh": null,
+      "i_menu_path_en": null,
+      "control": "list",
+      "note_zh": "选择后自动记忆到 LANG.CFG，关闭开关即还原开机语言"
+     }
+    ]
+   }
+  },
+  "guide": "# 语言切换（lang_switch）\n\n仅在内存中切换 Nikon Z6III（C2.01）菜单语言并解锁设定菜单里的全部 36 种语言选项，不写 SNOR / Flash / NVM。\n\n## 维护者\n\n- @Ran-ying\n\n## 支持环境与依赖\n\n- 机型 / 固件：Nikon Z6III C2.01\n- 最低底座：M6GA-Fenestra Port `v0.4.0-alpha.4`（Core ABI 3）。\n- 依赖服务：`card.files`、`camera.system.language` v1、`z63.menu`\n- 冲突插件：无\n- 闪存 / NVM：不写入，仅会话级 RAM 生效\n\n## 功能与使用\n\n- `make pack` 使用 FAT32 短文件名 `FENESTRA/PLUGINS/langsw.wlm`。独立构建仍生成 `lang_switch.wlm`。\n- 扩展功能菜单（仅开关）：设定 -> 扩展功能 -> 系统设置 -> **语言解锁**（直接显示开关和只读状态，无子页）\n  - **语言解锁**：按 OK 切换 **开启 / 关闭**\n- 原厂菜单位置（选择内容）：开启后，直接回原厂 **设定菜单 › 语言（Language）** 选择全部 36 种语言\n- i 菜单入口：无\n- 配置文件与日志：`LANG.CFG`（仅开关为 `\"0\\r\\n\"` / `\"1\\r\\n\"`；在解锁状态下通过原厂 36 种语言菜单手选语言后，约 1 秒内自动记忆为 `\"<0|1> <prop_hex> <locale_dec>\\r\\n\"` 并在下次开启/开机自动恢复；兼容旧版 `\"2..5\\r\\n\"` 与 `\"0 <2..5>\\r\\n\"`；需支持 `LANG_SET_CUSTOM`）、`LANG_SWITCH.LOG`（启动状态日志）\n- 停用与回滚：在菜单中切回“关闭”或关闭扩展功能总开关 / 关机卸载时，自动调用 `LANG_RESTORE` 还原开机时的原厂 RAM 语言设置，且保留已记忆的语言选择\n\n## 测试记录\n\n- 宿主机测试：`python3 -B -m unittest discover -s plugins/lang_switch/tests -v`（通过，3/3，含 9 项 C 断言：默认关闭与还原、两态开关、手选记忆与开机恢复、`unlocked==0` 回滚保护、旧版 Port `FX_ARGUMENT` 降级兼容）\n- 构建校验：`FENESTRA_SDK_DIR=../M6GA-Fenestra make plugins PLUGINS=lang_switch`（通过，portable EL0，`required=0x370000`）\n- 真机测试（Nikon Z6III C2.01，SD 卡 `B:` 槽，`M6GA-Fenestra` v0.4.0-alpha.2-dev）：\n  - 冷启动加载与 `LANG.CFG` 自动恢复：通过（2026-12-26）\n  - 6 档切换即时刷新与 36 种语言解锁：通过（2026-12-26）\n  - 关机清理 `B_236BBD.FLG` 与重启重新加载：通过（2026-12-26）\n  - 卡槽读写（`LANG.CFG` / `LANG_SWITCH.LOG`）：通过（2026-12-26）\n  - 关闭总开关自动回滚：已合入新菜单设计（默认常开），待单独验证\n\n## 更新日志\n\n### v0.1.2 (2026-12-26)\n\n- 分类页直接注册开关和只读状态，移除子页及模拟选择项。语言仍在原厂设定菜单选择，保留 36 种语言解锁及旧版配置记忆。旧版无菜单 v2 时使用标准开关。待真机复验。\n\n### v0.1.1 (2026-12-26)\n\n- 按 `AGENTS.md` §0 调整菜单职责边界：扩展功能菜单仅保留「语言解锁: 开启 / 关闭」开关与状态，不再提供 6 档预设循环；具体语言选择统一在原厂「设定菜单 › 语言」完成并自动记忆到 `LANG.CFG`。\n- 保留 `390aba6` 的确认后保存与保存失败提示（`已生效, 未保存`），并兼容旧版 `LANG.CFG` 预设格式（`\"2..5\"`）。\n\n### 未发布（仅宿主机验证）\n\n- 仅在语言设置得到确认后保存。应用失败保留原手选配置，手选或预设保存失败时提示“已生效, 未保存”。宿主测试覆盖这两类失败及旧版服务降级。\n- 修复 `fxhost` 将 `z63.file` 的非空读取误判为文件结束的问题。文件服务临时忙时重试，只读时不发起写入打开请求。\n\n### v0.1.0 (2026-12-25)\n\n- 初始版本，接入 M6GA-Plugins v1 规范与 `M6GA-Fenestra` v0.4.0-alpha.1。\n- 移除未使用的 `preset_to_idx()`；在 `LANG_SET` 失败时补调 `LANG_STATUS` 获取准确的失败原因（如 `LANG_TAKEN`）。\n- 支持自动记忆原厂 36 种语言菜单中手选的 `(prop, locale)` 并写入 `LANG.CFG`（配合 `LANG_SET_CUSTOM` 开机自动恢复，旧版 Port 自动降级为仅解锁）。\n- 随插件内置 `port_language.h` 线协议头文件与宿主机单元测试。\n"
+ },
+ "nlog_nr": {
+  "dir": "nlog_nr",
+  "info": {
+   "schema": "m6ga.plugin/v1",
+   "id": "nlog_nr",
+   "lifecycle": {
+    "mode": "on_demand",
+    "triggers": [
+     "scene"
+    ]
+   },
+   "version": "0.1.0",
+   "kind": "portable",
+   "target": "portable",
+   "maintainers": [
+    "@J·X·C·Z"
+   ],
+   "optimize": "z",
+   "entry": "src/module.c",
+   "sources": [
+    "src/nlog_nr_policy.c"
+   ],
+   "includes": [
+    "include"
+   ],
+   "required": "0x310000",
+   "optional": "0x0",
+   "feature_id": "org.m6ga.nlog_nr",
+   "requires": [
+    "service:z63.tone",
+    "service:z63.log_curve",
+    "service:z63.menu",
+    "service:z63.gate",
+    "service:z63.nlog_nr"
+   ],
+   "provides": [],
+   "conflicts": [],
+   "switch": {
+    "id": "nlog_nr",
+    "name_zh": "N-Log 高 ISO 降噪",
+    "description": "N-Log 高 ISO 降噪档位、Log 互锁与回滚策略（纯业务模块，功能默认关闭）",
+    "default": false,
+    "group": "video"
+   },
+   "menu": {
+    "id": "nlog_nr.gate",
+    "place": "cat_video",
+    "order": 20,
+    "title_zh": "N-Log 降噪",
+    "title_en": "N-Log NR",
+    "help_zh": "调节 N-Log 视频高感降噪强度。",
+    "help_en": "Adjust N-Log high ISO NR."
+   },
+   "native_stack_bytes": 32768,
+   "user_stack_bytes": 8192,
+   "period_ms": 100,
+   "min_port_version": "v0.4.0-alpha.4",
+   "name_zh": "N-Log 高感降噪",
+   "name_en": "N-Log High ISO NR",
+   "description_zh": "独立调节 N-Log 视频拍摄时的高感降噪强度，兼顾细节保留与画面纯净度。",
+   "description_en": "Adjust high-ISO noise reduction strength specifically for N-Log video recording.",
+   "category": "video",
+   "menus": {
+    "extensions_switch": {
+     "place": "cat_video",
+     "path_zh": "设定 › 扩展功能 › 视频 › N-Log 降噪",
+     "path_en": "Setup > Extensions > Video > N-Log NR",
+     "control": "toggle"
+    },
+    "native_menus": [
+     {
+      "place": "native_video_tone",
+      "path_zh": "视频拍摄菜单 › 色调模式 › N-Log › N-Log 降噪档位",
+      "path_en": "Video Recording Menu > Tone Mode > N-Log > N-Log NR Level",
+      "i_menu_path_zh": null,
+      "i_menu_path_en": null,
+      "control": "choice",
+      "note_zh": "通过 z63.menu v3 INSERT_ROW + COND_PARENT_ROW_EQ(0x30FC|0x30FF) 挂载到 N-Log 右键子页内，与 LUT 设置并存，不再在 0x117 根目录漂浮独立行"
+     }
+    ]
+   }
+  },
+  "guide": "# N-Log 高 ISO 降噪（nlog_nr）\n\nNikon Z6III C2.01 N-Log 高 ISO 降噪档位、Log 互锁、帧写入判定与退出恢复的 portable WLM 插件，默认关闭。\n\n## 维护者\n\n- @J·X·C·Z\n\n## 支持环境与依赖\n\n- 机型 / 固件：Nikon Z6III C2.01\n- 最低底座：M6GA-Fenestra Port `v0.4.0-alpha.4`（Core ABI 3）。\n- 依赖服务：`service:z63.tone` v1、`service:z63.log_curve` v1、`service:z63.menu` v1/v2、`service:z63.gate` v1、`service:z63.nlog_nr` v2\n- 冲突插件：无\n- 闪存 / NVM：不写入；不含固件地址、帧偏移写入、TDNR 表数据或卡 I/O。\n\n## 功能与使用\n\n- 插件放置：`FENESTRA/PLUGINS/nlog_nr.wlm`\n- 默认状态：关闭（`switch.default=false`），关闭时保持原厂降噪路径。\n- 菜单位置：\n  - 扩展功能菜单（仅开关）：`设定 › 扩展功能 › 视频 › N-Log 降噪`（`cat_video`，`nlog_nr.gate`，ON/OFF 总开关，对接功能码 `40`/`bit39`，写 `FXGT5`）。\n  - 原厂菜单选择内容：通过 `z63.menu` v3 `INSERT_ROW` + `COND_PARENT_ROW_EQ(0x30FC | 0x30FF)` 挂载在 **`视频拍摄菜单 › 色调模式 (0x117) › N-Log › N-Log 降噪档位`**（4 档：`关闭` / `低` / `标准` / `高`），按右键进入 `N-Log` 子页后与 `LUT 设置` 共存，不再在 `0x117` 根目录另起漂浮行。\n- 核心策略（`include/nlog_nr_policy.h` + `src/nlog_nr_policy.c`）：\n  - 档位：关(0) / 低(1) / 标准(2) / 高(3)，越界档位一律拒绝。\n  - Log 互锁：仅在曲线、H.265 10-bit 或 ProRes 格式及对应色调均确认为 N-Log 时激活；读取失败、非 N-Log（如 S-Log3 / Log3G10）或不支持的视频格式均不激活，保持原厂路径。\n  - reason-115 重定向与帧判定：仅针对 H.265 / ProRes 共享 tone 槽生效，不影响 N-RAW / R3D。\n  - 原厂点击路径与事务：原厂 `nlog_nr.level` 档位点击经 Port 请求队列再由插件取回执行；写前读取原厂档位，写入后回读校验，回读失败时尝试恢复备份值，且后续原厂手动选择优先。\n- 停用与回滚：退出时尝试恢复首次改动前的原厂降噪档位并注销菜单；也可保持开关关闭或重命名为 `nlog_nr.wlm.disabled`。\n\n## 测试记录\n\n- 清单校验：`python -B scripts/build_plugin.py nlog_nr`（通过）\n- 编译产物：`python -B scripts/build_plugin.py nlog_nr --compile`（通过，portable EL0，`required=0x310000`）\n- 宿主机测试：`python -B -m unittest discover -s plugins/nlog_nr/tests -v`（设置 `FENESTRA_SDK_DIR` 后通过 3/3，含模拟 Port 交换及恢复回读）\n- 真机验证：未验证（需配合含 `z63.nlog_nr` v2、`z63.tone`、`z63.log_curve` 服务的 Port）。\n\n## 更新日志\n\n### 未发布\n\n- [compat] 仅接受 `item51.nlog_nr` 对应的功能码 40。旧编号、超出范围或格式错误的回复不触发开关读写和业务操作，稍后重新查询。\n- [fixed] 收紧上述 Log 互锁条件。仅在曲线、H.265 10-bit 或 ProRes 格式与相应色调均确认是 N-Log 时启用。读取失败、切换色调或离开 Log 时停用，已改档位按备份恢复并回读。独立四档入口和真机效果仍待验收。\n\n### v0.1.0 (2026-12-26)\n\n- 菜单和降噪共用请求序号及开关查询结果，不再依赖固定功能码。停用时等待在途回复，恢复后实际回读，关闭开关后释放业务绑定。缺少 `item51.nlog_nr` 或不支持档位读取的 Port 保持原厂行为。\n- 从 `origin/dev-thin-all-20261223` 迁入并适配 `m6ga.plugin/v1` 规范。\n- 内联自包含 `include/fenestra_z63_sdk.h` 与 `include/m6ga_menu2_toggle.h`（对齐 `z63_ext_abi.h` 与 `origin/thin-all-20261223` ABI），移除 `../../include` 外部依赖。\n- 服务依赖统一使用 `service:` 前缀，补充 `Makefile`、标准 `README.md` 与宿主机单元测试。\n"
+ },
+ "nrawtier": {
+  "dir": "nraw_tier",
+  "info": {
+   "schema": "m6ga.plugin/v1",
+   "id": "nraw_tier",
+   "lifecycle": {
+    "mode": "on_demand",
+    "triggers": [
+     "scene"
+    ]
+   },
+   "card_stem": "nrawtier",
+   "version": "0.3.0",
+   "kind": "portable",
+   "target": "portable",
+   "maintainers": [
+    "@J·X·C·Z"
+   ],
+   "entry": "src/module.c",
+   "sources": [
+    "src/nraw_tier_policy.c"
+   ],
+   "includes": [
+    "include"
+   ],
+   "required": "0x310000",
+   "optional": "0x0",
+   "feature_id": "org.m6ga.nraw_tier",
+   "requires": [
+    "service:camera.video.codec_nraw",
+    "service:z63.menu",
+    "service:camera.card.config"
+   ],
+   "provides": [],
+   "conflicts": [],
+   "switch": {
+    "id": "nraw_tier",
+    "card_stem": "nrawtier",
+    "name_zh": "N-RAW 档位",
+    "description": "N-RAW 档位映射、6K Open Gate 码率上限与剩余时长行码率策略（纯业务模块，功能默认关闭）",
+    "default": false,
+    "group": "video"
+   },
+   "menu": {
+    "id": "nraw.tier.v3",
+    "place": "native_page:2:0x0119",
+    "order": 15,
+    "title_zh": "N-RAW 档位",
+    "title_en": "N-RAW tier",
+    "help_zh": "在视频品质（N-RAW）中选择压缩档位。",
+    "help_en": "Pick N-RAW quality tier."
+   },
+   "always_keep": true,
+   "native_stack_bytes": 32768,
+   "user_stack_bytes": 8192,
+   "optimize": "z",
+   "period_ms": 100,
+   "min_port_version": "v0.4.0-alpha.4",
+   "name_zh": "N-RAW 压缩档位",
+   "name_en": "N-RAW Quality Tier",
+   "description_zh": "提供 High、Fine、Normal、Basic 多档 N-RAW 压缩选择，灵活平衡画质与存储容量。",
+   "description_en": "Choose among High, Fine, Normal, and Basic N-RAW tiers to balance quality and file size.",
+   "category": "video",
+   "menus": {
+    "extensions_switch": {
+     "place": "cat_video",
+     "path_zh": "设定 › 扩展功能 › 视频 › N-RAW 画质",
+     "path_en": "Setup > Extensions > Video > N-RAW Quality",
+     "control": "toggle"
+    },
+    "native_menus": [
+     {
+      "place": "native_page:2:0x0119",
+      "path_zh": "视频拍摄菜单 › 视频品质（N-RAW）",
+      "path_en": "Video Recording Menu > Video Quality (N-RAW)",
+      "i_menu_path_zh": null,
+      "i_menu_path_en": null,
+      "control": "choice",
+      "note_zh": "通过 z63.menu v3 MUTEX_OPTION 锚点插入原厂「视频品质（N-RAW）」页面 (2:0x0119)，中文显示为 高品质 → 精细 → 标准 → 基本（英文 High → Fine → Normal → Basic），继承原厂单选行样式、黄框选中态与点击即返回，并在 2:0x010a 行 0x31b5 右侧联动显示 Fine / Basic（选回原厂恢复 HIGH / NORM 并保留总开关 KEEP_GATE）"
+     }
+    ]
+   }
+  },
+  "guide": "# N-RAW 档位（nraw_tier）\n\nNikon Z6III C2.01 的 N-RAW 档位映射、码率预算、6K Open Gate 安全上限与剩余时长行策略插件；默认关闭（`switch.default=false`）。\n\n## 维护者\n\n- @J·X·C·Z\n\n## 支持环境与依赖\n\n- 机型 / 固件：Nikon Z6III C2.01\n- 最低底座：M6GA-Fenestra Port `v0.4.0-alpha.4`（Core ABI 3）。\n- 依赖服务：`service:camera.video.codec_nraw` v2、`service:z63.menu`、`service:camera.card.config` v1\n- 冲突插件：无\n- 闪存 / NVM：不写入。Port 在 APP_READY 后读写本插件的卡内配置。\n\n## 功能与使用\n\n- `make pack` 使用 FAT32 短文件名 `FENESTRA/PLUGINS/nrawtier.wlm`。独立构建仍生成 `nraw_tier.wlm`。\n- 菜单位置：\n  - 扩展功能菜单（仅开关）：`设定 › 扩展功能 › 视频 › N-RAW 画质`（`cat_video`，`nrawtier.gate`，ON/OFF 总开关）。\n  - 原厂菜单选择内容：通过 `z63.menu` v3 `MUTEX_OPTION` 直接挂入原厂 **`视频拍摄菜单 › 视频品质（N-RAW）`（`2:0x0119`）**，通过锚点插入保持 **`高品质 → 精细 → 标准 → 基本`**（英文界面 `High → Fine → Normal → Basic`）原厂顺序；克隆原厂单选行样式与返回事件表，点击即选并立即返回上级菜单，同时以原厂黄框标注当前选中项（无 `[已选]` 文字后缀），切回原厂项保留总开关（`KEEP_GATE`）。并通过联动 `BADGE_BIND` 在父页 **`视频拍摄菜单 › 视频品质（N-RAW）`（`2:0x010a` 行 `0x31b5`）** 右侧实时显示 `Fine` / `Basic`（选回原厂时自动恢复 `HIGH` / `NORM`）。\n- 运行时行为：\n  - 打开 `camera.video.codec_nraw` v2，先读 72 B STATUS，再以 `expected_revision` 发送 396 B `FxZ63NrawPolicySet`（完整参数由插件持有，Port 不保存第二份策略表）。\n  - 先注册菜单，再读取配置。选择 Fine / Basic 后发送 v2 SET，回读确认后保存。重启时等待编码器可写再恢复已保存的档位。配置损坏时不自动应用档位。\n  - 忙时新选的 Fine / Basic 需在空闲后重新选择。切回原厂 High / Normal 或关闭扩展开关会清除保存值，编码器忙时等可写后再发送 CLEAR。\n- 策略与数据（`include/nraw_tier_policy.h` / `src/nraw_tier_policy.c`，纯 C11）：\n  - factor 表 `10,20,30,40,50,60,70,15,25`，按 `factor * width * height / 80` 向上对齐 512 B。\n  - v2 发布的 Basic / Fine / Normal / High 分别映射到索引 0 / 1 / 7 / 2。支持 Open Gate 专用映射的 Port 可使用 High 索引 8 和 6,753,792 B 上限。仅消费普通映射的 Port 不执行该上限，不能据此认定 6K Open Gate 录制安全。\n  - 剩余时长 46 行按 High/Normal 行对插值 `norm + (high - norm) * (factor - 15) / 15`；仅 MovieFileType 6 生效。\n- 停用与回滚：选择原厂 High / Normal 或禁用插件即可恢复原厂 N-RAW 直通。\n\n## 测试记录\n\n- 宿主机测试：`python -B -m unittest discover -s plugins/nraw_tier/tests -v`（通过 3/3，模块测试含选择、拒绝、状态、停用、重新绑定）\n- 构建校验：`python -B scripts/build_plugin.py nraw_tier --compile`（通过，portable EL0，`required=0x310000`）\n- 待 Port / 真机验证：需在含 `camera.video.codec_nraw` v2 服务的扩展 Port 与 Nikon Z6III C2.01 真机上验证真实 N-RAW 录制、Open Gate 录速与回放。\n\n## 更新日志\n\n### 未发布\n\n- [fixed] SET 回读遇忙期间切回原厂档位时，迟到的确认不再覆盖用户最新选择。宿主测试连续回放 32 轮普通及延迟确认切换。真机画质页偶发重启的原因仍待验证。\n\n- [fixed] 先注册菜单，再恢复已确认的 Fine / Basic 档位。切回原厂或关闭扩展时，编码器忙则等空闲后再撤销预算。\n- [fixed] `2:0x0119` 子页中文选项改为 `高品质 → 精细 → 标准 → 基本`（英文界面保持 `High → Fine → Normal → Basic`），父页 `2:0x010a` 行 `0x31b5` 右侧徽章保持 ASCII 短标 `Fine` / `Basic`。\n- [fixed] `2:0x0119` 档位顺序调整为 `High → Fine → Normal → Basic`，继承原厂单选样式、黄框选中态与点击即返回行为（移除 `[已选]` 文字后缀），并在 `2:0x010a` 行 `0x31b5` 右侧联动实时显示 `Fine` / `Basic`（选回原厂恢复 `HIGH` / `NORM`）。\n- [fixed] 核对服务绑定的持有者、代次和阶段，SET 或 CLEAR 后须回读递增的版本和匹配的档位。收到有效帧报告时复算映射、限幅标志和对齐字节数。\n- [compat] 6060×4040 的 High 超出 6,753,792 字节上限，按 Fine 索引 1 估算 6,120,960 字节，剩余时长行也使用索引 1。宿主结果不代表真机录速或剩余时长精度。\n\n### v0.3.0 (2026-12-26)\n\n- 校验档位与生效标志，拦截只读选择。总开关重置后重新绑定，SET 已应答而状态尚未回读时停用也会发送 CLEAR。\n- 迁入并适配 `m6ga.plugin/v1` 规范与 `M6GA-Fenestra` v0.4.0-alpha.3。\n- 内联自包含 `include/fenestra_nraw_service.h` 与 `include/fenestra_z63_sdk.h`，移除外部头路径依赖。\n- 服务依赖统一使用 `service:` 前缀，补充 `Makefile`、标准 `README.md` 与宿主机单元测试。\n"
+ },
+ "phottool": {
+  "dir": "photo_tools",
+  "info": {
+   "schema": "m6ga.plugin/v1",
+   "id": "photo_tools",
+   "lifecycle": {
+    "mode": "on_demand",
+    "triggers": [
+     "scene"
+    ]
+   },
+   "card_stem": "phottool",
+   "version": "0.1.3",
+   "kind": "portable",
+   "target": "portable",
+   "maintainers": [
+    "@J·X·C·Z"
+   ],
+   "optimize": "2",
+   "entry": "src/module.c",
+   "sources": [
+    "src/photo_tools_policy.c",
+    "src/xmp_meta_core.c"
+   ],
+   "includes": [
+    "include"
+   ],
+   "required": "0x310000",
+   "optional": "0x0",
+   "feature_id": "org.m6ga.photo_tools",
+   "requires": [
+    "service:camera.photo.tools",
+    "service:z63.menu",
+    "service:z63.gate"
+   ],
+   "provides": [],
+   "conflicts": [],
+   "switch": {
+    "id": "photo_tools",
+    "card_stem": "phottool",
+    "name_zh": "照片画幅与格式",
+    "description": "SDR HEIF、宽幅裁切、RAW 不裁切与 Route B 纯业务策略（默认关闭）",
+    "default": false,
+    "group": "photo"
+   },
+   "menu": {
+    "id": "phototls.gate",
+    "place": "cat_photo",
+    "order": 10,
+    "title_zh": "照片画幅工具",
+    "title_en": "Photo tools",
+    "help_zh": "扩展照片画幅裁剪比例与色调设置。",
+    "help_en": "Extra photo crops and tone."
+   },
+   "native_stack_bytes": 32768,
+   "user_stack_bytes": 16384,
+   "min_port_version": "v0.4.0-alpha.4",
+   "name_zh": "照片画幅与格式扩展",
+   "name_en": "Photo Area & Format Tools",
+   "description_zh": "扩展更多照片画幅裁剪比例与色调选项，满足多样化直出构图需求。",
+   "description_en": "Add extra photo crop aspect ratios and tone options for straight-out-of-camera framing.",
+   "category": "photo",
+   "menus": {
+    "extensions_switch": {
+     "place": "cat_photo",
+     "path_zh": "设定 › 扩展功能 › 照片功能 › 照片画幅与格式",
+     "path_en": "Setup > Extensions > Photo > Photo Tools",
+     "control": "toggle"
+    },
+    "native_menus": [
+     {
+      "place": "native_photo_area",
+      "path_zh": "照片拍摄菜单 › 影像区域 › 选择影像区域",
+      "path_en": "Photo Shooting Menu > Image Area > Choose image area",
+      "i_menu_path_zh": null,
+      "i_menu_path_en": null,
+      "control": "radio",
+      "note_zh": "仅在设置画幅与实际画幅均为 FX 且宽幅路由已核实时，通过 z63.menu v3 在 16:9 后插入 2.39:1 与 65:24 宽幅原厂单选行并绑定影像区域父页徽章；旧 Port 自动回退 v2"
+     },
+     {
+      "place": "native_photo_image",
+      "path_zh": "照片拍摄菜单 › 影像区域 › RAW 保留完整画幅",
+      "path_en": "Photo Shooting Menu > Image Area > RAW uncropped",
+      "i_menu_path_zh": null,
+      "i_menu_path_en": null,
+      "control": "toggle",
+      "note_zh": "挂载于 native_photo_image（2:0x002B 影像区域）；仅在 Port 置位 FX_Z63_PT_F_RAW_WIRED 与 FX_Z63_PT_F_PREIMAGE 时显示（配套 Alpha 5 在实际与设置画幅均为 FX 且路由已核实时提供）"
+     },
+     {
+      "place": "native_photo_tone",
+      "path_zh": "照片拍摄菜单 › 色调模式 › SDR › JPEG / HEIF",
+      "path_en": "Photo Shooting Menu > Tone Mode > SDR > JPEG / HEIF",
+      "note_zh": "配套 Alpha 5 在 SDR 上按右键选择格式。真机交互、成片与 i 菜单联动待验收。",
+      "i_menu_path_zh": null,
+      "i_menu_path_en": null,
+      "control": "choice"
+     }
+    ]
+   }
+  },
+  "guide": "# 照片画幅与格式（photo_tools）\n\nNikon Z6III C2.01 照片画幅与格式 portable WLM 插件（默认关闭），提供原厂四项画幅选择、SDR JPEG/HEIF 偏好和 FX 宽幅直出，可在 RAW 与压缩图同时记录时保留原厂 FX 原片。\n\n## 维护者\n\n- @J·X·C·Z\n\n## 支持环境与依赖\n\n- 机型 / 固件：Nikon Z6III C2.01\n- 最低底座：M6GA-Fenestra Port `v0.4.0-alpha.4`（Core ABI 3）。\n- SDR 格式选择要求配套 Alpha 5 Port 和 WLM 同时支持原厂 SDR 子页确认值 `FX_Z63_PT_F_SDR_CONFIRMED`（8192）。仅凭 Alpha 5 版本号无法判断。与旧版（1024 或 4096）混配时保留原厂 SDR 和 HLG，不提供格式子页。RAW 和宽幅仍按各自能力判断。\n- 依赖服务：`service:camera.photo.tools` v2、`service:z63.menu` v2、`service:z63.gate` v1\n- 冲突插件：无\n- 闪存 / NVM：不直接写入；插件自身选择通过 `REPORT` 发布给 Port hook，原厂画幅/色调由 Port 写原语负责并带回读与失败恢复。\n\n## 功能与使用\n\n- `make pack` 使用 FAT32 短文件名 `FENESTRA/PLUGINS/phottool.wlm`。独立构建仍生成 `photo_tools.wlm`。\n- 菜单位置：总开关与只读状态位于设定 › 扩展功能 › 照片功能（`cat_photo`）；所有选项行挂载在原厂影像区域 / 选择影像区域 / 色调页：\n  - **RAW 保留完整画幅**（开关，位于照片拍摄菜单 › 影像区域 `2:0x002B`）：拍摄 RAW 与压缩图时打开此项，选择宽幅后仅裁切压缩图。NEF 沿用原厂 FX 读出。只存 RAW、实际画幅变为 DX 或未打开此项的双格式拍摄均沿用原厂画幅。\n  - **SDR 格式（未完全原生对齐，阻塞验收）** 在照片拍摄菜单 › 色调模式，移到原厂 SDR 行，按右键进入 JPEG / HEIF 选择页。确认后返回色调模式。仅进入再返回不改格式或色调。原厂 SDR、HLG 两行仍可直接确认色调。扩展功能页仅提供总开关和状态。\n  - 配套 Port 的生产回调已用原厂事件表离线回放。仍须核实真机按键、触控、焦点、返回栈、实时刷新和 `i` 菜单一致性，不能据此合入 `main`。\n  - 两种选择均请求 SDR。只有底座核实拍摄和编码路径、画质包含压缩图且已确认选择后才显示 HEIF。RAW 保留完整画幅、录像或高速释放期间暂停覆盖，菜单同步后显示暂停原因。\n  - 改选 JPEG、切换到原厂 HLG、改为纯 RAW 或失去必要能力会撤销 HEIF 选择。恢复条件后需要重新选择。底座确认最近一张 SDR HEIF 的同步编码或复制失败时也会撤销选择，当前出错文件不会自动重拍或改写。\n  - **2.39:1 宽幅 / 65:24 超宽幅**（原厂单选行，位于照片拍摄菜单 › 影像区域 › 选择影像区域 `2:0x002C`）：配套 `z63.menu` v3 底座时，在 `16:9` 后插入互斥单选行并通过 `BADGE_BIND` 在影像区域父页 `2:0x002B` 行 `0x2A27` 显示徽章（点击即选中返回；选回原厂画幅即退出宽幅）；旧 Port 自动回退 v2 互斥开关。要求配套 Port 的四条宽幅路由均通过核验、设置和实际画幅都是 FX。仅对已核对的 6048×4032 双平面输入生效。输出区域为 6048×2528 或 6048×2232，取景和对焦框按相同比例调整。录像、高速释放、路由失配或输入不符时保留原厂处理。\n- 已知问题：\n  - **HEIF 真机失败**：在真机测试中，SDR HEIF 路线存在已知真机失败问题，目前尚未完成真机闭环验收；如遇编码/落盘异常，请切回 JPEG 或关闭插件总开关。\n  - 拨杆在视频位置拍照时色调跟随视频设置。RAW 与压缩图同时记录时保留原厂 NEF 文件计划，实际 NEF 的压缩类型和预览仍待比对。\n- 停用与回滚：外部关闭 gate 或收到 `FX_EVENT_STOP` 时，若已修改过状态则调用 `RESTORE` 恢复原厂；未达到 `APP_READY` 时卸载不写 gate 或卡。\n- XMP 与裁剪：`XMP_CHUNK` / `XMP_COMMIT` 只在 Port 内暂存裁剪信息。本轮不改写 NEF 像素或原厂标签，没有启用 XMP 写入。\n\n## 测试记录\n\n- 构建校验：`python -B scripts/build_plugin.py photo_tools` / `--compile`（见本次适配验证结果）\n- 宿主机测试：`python -B -m unittest discover -s plugins/photo_tools/tests -v`（覆盖清单/README 校验、`photo_tools_policy_test.c`、`xmp_meta_core_test.c`、`photo_tools_module_contract_test.c`）\n- 配套 Port 的离线回放覆盖文件规划、原厂容器分派、同步编码与复制的返回值、封装参数交接。编码器由替身提供结果。仍需用真机验收 10 位 SDR 成片、机内回放、JPEG 与 HLG 往返和 RAW 配对。\n- 宿主回归覆盖连续菜单繁忙期间切换纯 RAW 或开关、拒绝旧版能力、快速反选和暂停时撤销。配套 Port 的 `tests/replay_photo_sdr_native.py` 使用实际 Port 和 WLM，从原厂 SDR 行验证格式选择、返回、勾选请求与失效处理。集成树复测步骤见 `docs/z63-item51-sdr-heif-bringup.md`。\n\n## 更新日志\n\n### v0.1.3 (2026-12-28)\n\n- [fixed] 配套 Port 修复扩展目录开关开启后画幅列表偶发缺失（菜单开关同步 bit 24 `enabled_mask`）、关闭开关后框线不立即消失（关闭时同步撤销宽幅裁切状态）及 65:24 Live View 窗口原点未居中（`routeb_lv_route` 同步调整 `+0x14/+0x16` 原点偏移）。宿主测试通过，真机待复测。\n- [changed] 配套 Alpha 5 将 JPEG / HEIF 选择接入原厂 SDR 行的右向事件，移除追加的格式行。使用新的确认值拒绝新旧混配。真机和 `i` 菜单待验收。\n- [fixed] 快速改选 JPEG 或关闭开关时立即撤销 HEIF。菜单繁忙时持续等待隐藏成功，恢复画质或开关后丢弃旧点击，需重新选择 HEIF。\n- [compat] 配套 Alpha 5 使用新的 SDR 能力位和报告确认字段，旧版只保留非 SDR 功能。\n- [fixed] 配套 Alpha 5 同时核验快照与单张拍摄路径。原厂设置写入未确认时请求恢复，失效或匹配的同步编码、复制失败时撤销 HEIF，保留原厂 HLG 与纯 RAW 行为。\n- [fixed] 切换宽幅后同步撤销先前选择。宽幅后再开启 RAW 保留时复用同一份裁切信息，关闭 RAW 保留时依照底座要求重新提交。\n- [changed] 两种固定 FX 裁切信息直接写入 512 字节服务请求，移除 4 KiB 常驻副本。拒绝超长或未获确认的数据，仍不改写 NEF。\n- [fixed] 在配套 Alpha 5 Port 上，原厂 FX 和实际 FX 同时成立时可为压缩图选择宽幅。RAW 配对和宽幅可按任意顺序选择，切到自动 DX 或丢失能力时撤回。旧 Port 未报告能力时保持关闭。\n- [changed] 编码队列沿用原厂两块图像缓冲区，仅调整临时描述符。已在离线回放中核对入队尺寸和原始缓冲区指针，实拍文件、预览和对焦框待验收。\n- [fixed] 配套 Port 在恢复或释放服务时回读色调，仅归还仍由该次选择占用的设置。HEIF 编码和落盘仍待真机验证。\n\n### v0.1.2 (2026-12-26)\n- 修正宽幅 XMP 中多余的 XML 声明与中间空字节。切回原厂画幅时撤回独立裁切，已应用的选择发布失败时请求恢复。\n- 未获准时隐藏拍摄页选项并等待服务恢复。HEIF 操作和就绪标志均要求编码链核对通过，菜单繁忙时重试更新，真机编码与落盘仍待验证。\n\n- 从 `origin/dev-all-features-20261224` 迁入并适配 `m6ga.plugin/v1` 规范与自包含目录结构。\n- 内联 `include/fenestra_z63_sdk.h`（对齐 `M6GA-Fenestra` v0.4.0-alpha.3 `z63_ext_abi.h` 与 `camera.photo.tools` v2）和 `include/m6ga_menu2_toggle.h`，移除外部 `../../include` 路径。\n- `plugin.json` 补齐维护者 `@Ran-ying`，所有 `requires` 统一增加 `service:` 前缀，补充 `Makefile`、标准 `README.md` 与宿主机单元测试。\n- 在文档中如实标注依赖扩展 Port 与已知 HEIF 真机失败问题。\n"
+ },
+ "rawprec": {
+  "dir": "raw_precapture",
+  "info": {
+   "schema": "m6ga.plugin/v1",
+   "id": "raw_precapture",
+   "lifecycle": {
+    "mode": "on_demand",
+    "triggers": [
+     "scene"
+    ]
+   },
+   "card_stem": "rawprec",
+   "version": "0.1.1",
+   "kind": "portable",
+   "target": "portable",
+   "maintainers": [
+    "@J·X·C·Z"
+   ],
+   "entry": "src/module.c",
+   "sources": [
+    "src/raw_pc_ring.c",
+    "src/raw_pc_policy.c"
+   ],
+   "includes": [
+    "include"
+   ],
+   "required": "0x310000",
+   "optional": "0x0",
+   "feature_id": "org.m6ga.raw_precapture",
+   "requires": [
+    "service:z63.raw.precapture",
+    "service:z63.gate",
+    "service:z63.menu"
+   ],
+   "provides": [],
+   "conflicts": [],
+   "switch": {
+    "id": "raw_precapture",
+    "card_stem": "rawprec",
+    "name_zh": "高速连拍 RAW",
+    "description": "在高速连拍模式下提前缓存按下快门前的 RAW 画面，默认关闭",
+    "default": false,
+    "group": "capture"
+   },
+   "menu": {
+    "id": "rawprec.gate",
+    "place": "cat_photo",
+    "order": 5,
+    "title_zh": "RAW 预拍摄",
+    "title_en": "RAW Pre-Capture",
+    "help_zh": "半按快门提前缓存 RAW，留住按下前瞬间。",
+    "help_en": "Buffer RAW pre-capture."
+   },
+   "native_stack_bytes": 32768,
+   "user_stack_bytes": 8192,
+   "optimize": "2",
+   "period_ms": 100,
+   "min_port_version": "v0.4.0-alpha.4",
+   "name_zh": "高速连拍 RAW 预拍",
+   "name_en": "RAW Pre-Release Capture",
+   "description_zh": "在高速连拍模式下提前缓存按下快门前的 RAW 画面，轻松留住决定性瞬间。",
+   "description_en": "Pre-buffer RAW frames before shutter release in high-speed burst modes.",
+   "category": "photo",
+   "menus": {
+    "extensions_switch": {
+     "place": "cat_photo",
+     "path_zh": "设定 › 扩展功能 › 照片 › RAW 预拍摄",
+     "path_en": "Setup > Extensions > Photo > RAW Pre-Capture",
+     "control": "toggle"
+    },
+    "native_menus": []
+   }
+  },
+  "guide": "# 高速连拍 RAW（raw_precapture）\n\nNikon Z6III C2.01 C15/C30/C60/C120 HE/HE* 高速连拍 RAW 预拍摄策略与 8 槽保活账本 portable WLM 插件，默认关闭。\n\n## 维护者\n\n- @J·X·C·Z\n\n## 支持环境与依赖\n\n- 机型 / 固件：Nikon Z6III C2.01\n- 最低底座：M6GA-Fenestra Port `v0.4.0-alpha.4`（Core ABI 3）。\n- 依赖服务：`service:z63.raw.precapture` v1、`service:z63.gate` v1、`service:z63.menu` v1/v2\n- 冲突插件：无\n- 闪存 / NVM：不写入；不含固件地址、汇编、卡 I/O 或对象指针。\n\n## 功能与使用\n\n- `make pack` 使用 FAT32 短文件名 `FENESTRA/PLUGINS/rawprec.wlm`。独立构建仍生成 `raw_precapture.wlm`。\n- 默认状态：关闭（`switch.default=false`）。\n- 菜单位置：原厂照片图像品质页 `2/0x02E`（`FX_Z63_MENU_PLACE_NATIVE_PAGE(2u, 0x02Eu)` / `0x8002002E`，`order: 5`）› **RAW 预拍摄**（已从图像区域 `2/0x02B` 迁出；Port `c0d4b873` 分配功能码 `39`/`bit38` 默认关，写入 `FXGT5`，降级前请先关闭保存回 `FXGT4`；实时 `i` 菜单选择页尚未证实）。\n- 核心策略：\n  - `include/raw_pc_ring.h` + `src/raw_pc_ring.c`：8 槽有界 HE strip 保活账本（`pin` / `duplicate` / `full` / `unpin` 及饱和诊断计数）。\n  - `include/raw_pc_policy.h` + `src/raw_pc_policy.c`：C15/C30/C60/C120 释放档与 HE/HE* 压缩校验、HSFC 谓词与组合门、退出高速连拍恢复判定、有效画质 `0x2403` 镜像、HE strip 几何/长度/对齐校验、准入与回填描述符及 JPEG 预览校验。\n  - `src/module.c` 按 `raw_precapture` 查询开关。启用后读取快照、发布计划并核验状态，关闭时发送空计划。\n- 停用与回滚：关机/退出不会擅自改写用户已保存的 `GATE.CFG` 开关；也可保持开关关闭或重命名为 `rawprec.wlm.disabled`。\n\n## 测试记录\n\n- 清单校验：`python -B scripts/build_plugin.py raw_precapture`（通过）\n- 编译产物：`python -B scripts/build_plugin.py raw_precapture --compile`（通过，portable EL0，`required=0x310000`）\n- 宿主机测试：`python -B -m unittest discover -s plugins/raw_precapture/tests -v`（通过，3/3）\n- 真机验证：未验证（需配合含 `z63.raw.precapture` v1 服务的 Port）。\n\n## 更新日志\n\n### 未发布\n\n- [compat] 仅接受 `raw_precapture` 对应的功能码 39。旧编号、超出范围或格式错误的回复不触发开关读写和业务操作，稍后重新查询。\n- [fixed] 仅为有效的高速 RAW 或 RAW+JPEG 快照启用计划。状态回读不一致时撤销，关闭开关或退出时释放业务绑定。宿主覆盖模拟撤销和恢复，半按取消、缓存寿命及实际 NEF 配对仍待真机验收。\n\n### v0.1.1 (2026-12-28)\n\n- [compat] 仅接受 `raw_precapture` 对应的功能码 39，否决旧编号或格式错误的回复。\n- [fixed] 不再劫持全局原厂 HSFC 谓词和有效画质 `0x2403`，恢复原厂参数表选择，避免扰动 C120 配置与 rXXX 缓存估计。\n- [fixed] 对齐 Port 四挂点修复：计划撤销后仍将保留的 strip 归还原厂释放，并补齐 NEF 宽高字段，避免池耗尽死机和 0×0 黑图。\n- [changed] 非 6064x4040 条带（含尺寸未证实的 C120 裁切）在准入阶段 fail-closed 拒绝并回退原厂；半按取消、缓存寿命与实际 NEF 配对仍待真机验收。\n\n### v0.1.0 (2026-12-26)\n\n- 默认关闭也能注册菜单。按名称查询开关，关闭时清除预拍计划，统一 RAW 与 RAW+JPEG 的状态核验。\n- 从 `origin/dev-thin-all-20261223` 迁入并适配 `m6ga.plugin/v1` 规范。\n- 内联自包含 `include/fenestra_z63_sdk.h` 与 `include/m6ga_menu2_toggle.h`（对齐 `z63_ext_abi.h` 与 `origin/thin-all-20261223` ABI），移除 `../../include` 外部依赖。\n- 服务依赖统一使用 `service:` 前缀，补充 `Makefile`、标准 `README.md` 与宿主机单元测试。\n"
+ },
+ "safefmt": {
+  "dir": "safe_format",
+  "info": {
+   "schema": "m6ga.plugin/v1",
+   "id": "safe_format",
+   "card_stem": "safefmt",
+   "version": "0.1.0",
+   "kind": "portable",
+   "target": "portable",
+   "maintainers": [
+    "@J·X·C·Z"
+   ],
+   "entry": "src/module.c",
+   "sources": [],
+   "includes": [
+    "include"
+   ],
+   "required": "0x310000",
+   "optional": "0x0",
+   "feature_id": "org.m6ga.safe_format",
+   "requires": [
+    "service:z63.menu",
+    "service:z63.gate"
+   ],
+   "provides": [],
+   "conflicts": [],
+   "switch": {
+    "id": "safe_format",
+    "card_stem": "safefmt",
+    "name_zh": "格卡保护",
+    "description": "格式化存储卡时保留插件目录，照片和视频仍按原厂流程清除，默认关闭",
+    "default": false,
+    "group": "system"
+   },
+   "menu": {
+    "id": "safefmt.gate",
+    "place": "cat_system",
+    "order": 30,
+    "title_zh": "格卡保护",
+    "title_en": "Safe format",
+    "help_zh": "开启后保护插件目录，格卡仍会删除照片和视频。",
+    "help_en": "Keep plugins. Erases media."
+   },
+   "native_stack_bytes": 32768,
+   "user_stack_bytes": 8192,
+   "optimize": "2",
+   "period_ms": 100,
+   "min_port_version": "v0.4.0-alpha.4",
+   "name_zh": "格式化保护插件",
+   "name_en": "Safe Format Guard",
+   "description_zh": "格式化存储卡时保留 FENESTRA 插件目录（与底座共用真实开关状态），照片和视频仍会清除。",
+   "description_en": "Preserve the FENESTRA plugin folder when formatting the memory card; photos and videos are still erased.",
+   "category": "system",
+   "menus": {
+    "extensions_switch": {
+     "place": "cat_system",
+     "path_zh": "设定 › 扩展功能 › 系统设置 › 格卡保护",
+     "path_en": "Setup > Extensions > System > Safe Format",
+     "control": "toggle"
+    },
+    "native_menus": []
+   }
+  },
+  "guide": "# 格卡保护（safe_format）\n\n“格卡保护”的菜单开关插件（portable WLM）。实际格卡拦截与清理保护均在 Port 内实现，插件本身不含固件地址，不直接读写卡。\n\n## 维护者\n\n- @J·X·C·Z\n\n## 支持环境与依赖\n\n- 机型 / 固件：Nikon Z6III C2.01\n- 最低底座：M6GA-Fenestra Port `v0.4.0-alpha.4`（Core ABI 3）。\n- 依赖服务：`service:z63.menu`（v2）、`service:z63.gate`（v1）\n- 冲突插件：无\n- 闪存 / NVM：不写入，仅通过 `z63.gate` 读写 `GATE.CFG` 中的 `Z63_FEATURE_SAFE_FORMAT`（功能码 `32`，bit `31`）\n- **服务端支持现状（重要）**：\n  - 底座内置保护默认开启。开关使用 `safe_format`，功能码 32，对应配置位 31。\n  - 底层格卡拦截器 `fx_card_port_safe_format()`（`src/platform/common/port_safe_format_glue.c`）读取的是 `fx_port_safe_format_enabled()` -> `s->safe_format_off`（默认 `0`，即开启），并在 `z63_menu_ui.c` 的系统分类页（`CAT_SYSTEM`）已自带内置「格卡保护」行（`0x7ff8u`，调用 `fx_port_safe_format_toggle()`）。\n  - 配套修复版 Port 同步内置开关与配置位。在已有内置保护行的系统页隐藏重复的 `safefmt.gate` 行。\n  - 本插件的 `plugin.json` 中 `switch.default` 保持为 `false`（不默认随包启用重复开关行）。\n\n## 功能与使用\n\n- `make pack` 使用 FAT32 短文件名 `FENESTRA/PLUGINS/safefmt.wlm`。独立构建仍生成 `safe_format.wlm`。\n- 菜单位置：设定 -> 扩展功能 -> 系统 -> **格卡保护**（`cat_system`，`order: 30`，行 ID `safefmt.gate`）\n- 底座格卡保护目标行为（由 Port `src/card_safe_format.c` 执行）：\n  - 保护开启时，格式化带 `FENESTRA` 文件夹的卡仅清空媒体目录（如 `DCIM` / `MISC`），保留 `FENESTRA` 插件及其他文件夹。\n  - 没有 `FENESTRA` 文件夹（`dir_open` 明确返回 `FX_SAFE_FORMAT_MISSING`）的卡按原厂流程格式化。\n  - 探测失败或文件系统错误时拒绝格式化（fail-closed），不删除任何文件。\n- 移除插件不会自动关闭底座内置保护。格式化仍可能删除素材，应先备份。\n\n## 测试记录\n\n- 宿主机测试：`python -B -m unittest discover -s plugins/safe_format/tests -v`（通过，3/3：清单/README 校验、与最新版 `z63_ext_abi.h` / `z63_ext_gate.c` ABI 及 `Z63_GATE_DEFAULT_MASK` 一致性校验、`module.c` + `m6ga_menu2_toggle.h` 完整交换契约测试）\n- 构建校验：`python -B scripts/build_plugin.py safe_format` 与 `--compile`（portable EL0，`required=0x310000`）\n- 未执行实体卡格式化，测试只验证开关与菜单协议。\n\n## 更新日志\n\n### v0.1.0 (2026-12-26)\n\n- 拒绝保留字段异常的事件，菜单失效时重新注册，不重复切换或丢失保存请求。\n- 从 `origin/dev-all-features-20261224` 迁入并适配 `m6ga.plugin/v1` 规范与自包含结构。\n- 内联 `include/m6ga_menu2_toggle.h` 与对齐 `M6GA-Fenestra` v0.4.0-alpha.3 的 `include/fenestra_z63_sdk.h`，移除 `..` 路径依赖。\n- `plugin.json` 补齐 `maintainers` 并为 `requires` 统一添加 `service:` 前缀。\n- 补充 `Makefile`、标准五节 `README.md` 与宿主机契约单元测试，如实记录 `Z63_GATE_DEFAULT_MASK` 默认开启、未联动 `s->safe_format_off` 及尚未真机格卡的现状。\n"
+ },
+ "shutter": {
+  "dir": "shutter",
+  "info": {
+   "schema": "m6ga.plugin/v2",
+   "id": "shutter",
+   "lifecycle": {
+    "mode": "on_demand",
+    "triggers": [
+     "scene"
+    ]
+   },
+   "version": "0.3.5",
+   "kind": "portable",
+   "target": "portable",
+   "maintainers": [
+    "@Ran-ying"
+   ],
+   "entry": "src/module.c",
+   "sources": [
+    "src/common/fxhost.c",
+    "src/common/fxswitch.S",
+    "src/wav.c"
+   ],
+   "includes": [
+    "include/common",
+    "include",
+    "src"
+   ],
+   "required": "0x370000",
+   "optional": "0x0",
+   "feature_id": "org.m6ga.shutter",
+   "requires": [
+    "service:card.files",
+    "service:camera.photo.wav_shutter",
+    "service:z63.menu"
+   ],
+   "provides": [],
+   "conflicts": [
+    "wav_shutter"
+   ],
+   "switch": {
+    "id": "shutter",
+    "name_zh": "快门声",
+    "description": "在原厂声音类型菜单中列出 FENESTRA/SHUTSND 下的 WAV 自定义快门声，并支持 3 种播放方式",
+    "default": false,
+    "group": "assist"
+   },
+   "native_stack_bytes": 32768,
+   "user_stack_bytes": 4096,
+   "optimize": "2",
+   "menu": {
+    "id": "shutter.menu",
+    "place": "native_sound_row",
+    "order": 100,
+    "title_zh": "快门声",
+    "title_en": "Shutter sound",
+    "help_zh": "更换自定义快门声音与播放方式。",
+    "help_en": "Custom shutter sound mode."
+   },
+   "min_port_version": "v0.4.0-alpha.4",
+   "name_zh": "自定义快门声",
+   "name_en": "Custom Shutter Sound",
+   "description_zh": "在原厂相机声音菜单中列出卡内 WAV 快门声，支持即时试听与 3 种播放方式。",
+   "description_en": "List custom WAV shutter sounds in the native Camera Sound menu with live preview and 3 play modes.",
+   "category": "audio",
+   "menus": {
+    "extensions_switch": {
+     "place": "cat_assist",
+     "path_zh": "设定 › 扩展功能 › 拍摄辅助 › 快门声",
+     "path_en": "Setup > Extensions > Assist > Shutter sound",
+     "control": "toggle"
+    },
+    "native_menus": [
+     {
+      "place": "native_sound_row",
+      "path_zh": "设定菜单 › 相机声音 › 类型",
+      "path_en": "Setup Menu > Camera Sounds > Type",
+      "i_menu_path_zh": null,
+      "i_menu_path_en": null,
+      "control": "list",
+      "note_zh": "0x02F1 前 5 项保持原厂 Type A–E，其后列出 SHUTSND 和兼容目录 SHUTTER_SOUND 下的 WAV 文件。0x02EF 调节播放方式与状态，关闭扩展总开关时恢复原厂。"
+     }
+    ]
+   },
+   "assets": [
+    {
+     "source": "assets/HAJIMI.WAV",
+     "card_path": "FENESTRA/SHUTSND/HAJIMI.WAV",
+     "required": true,
+     "description_zh": "示例自定义快门声文件"
+    }
+   ],
+   "compat": {
+    "camera_models": [
+     "Z6III"
+    ],
+    "firmware": [
+     "C2.01"
+    ],
+    "min_port_version": "v0.4.0-alpha.4",
+    "verified_hardware": [
+     {
+      "model": "Nikon Z6III",
+      "firmware": "C2.01",
+      "port_version": "v0.4.0-alpha.4",
+      "date": "2026-12-26"
+     }
+    ]
+   }
+  },
+  "guide": "# 自定义快门声 (`shutter`)\n\n在尼康 Z6III 原厂「设定菜单 › 相机声音 › 类型」菜单中直接列出自定义 WAV 文件（排在原厂 Type A–E 之后），同时支持试听、开关机自动恢复和 3 种播放方式。\n\n## 维护者\n\n- @Ran-ying\n\n## 支持环境与依赖\n\n- 最低底座：M6GA-Fenestra Port `v0.4.0-alpha.4`（Core ABI 3）。\n- 机身与固件：Nikon Z6III C2.01（EL0 Portable 模块）\n- 依赖服务：\n  - `service:card.files`\n  - `service:camera.photo.wav_shutter`（v2，含原生类型菜单扩展操作 `NATIVE_SET_LIST` / `NATIVE_POLL` / `PREVIEW`）\n  - `service:z63.menu`\n- 从启动卡的 `FENESTRA/SHUTSND/` 读取音频，并兼容机身可读取的旧目录 `FENESTRA/SHUTTER_SOUND/`。若两边有同名文件，使用 `SHUTSND` 中的版本。\n- WAV 格式：16-bit PCM、8–48 kHz、单声道或立体声、最长 1.5 秒（自动线性重采样为 48 kHz 立体声并加 32 帧淡出）\n- 文件名：纯 ASCII，扩展名 `.wav`（不区分大小写），按字母序排列，最多列出 13 个（5 原厂 + 13 自定义 = 18 行）\n\n## 功能与使用\n\n> **菜单职责边界（`AGENTS.md` §0）**：自定义 WAV 选择已在原厂「设定菜单 › 相机声音 › 类型」（`0x2f1`/`0x2ef`）；播放方式与状态面板已迁至 `FXH_PLACE_NATIVE_SOUND_ROW`（原厂相机声音菜单 `0x2ef`）；待配合新 Port 真机回归验收。\n\n1. 使用配套安装器 0.3.4 或更新版本安装插件和示例声音 `FENESTRA/SHUTSND/HAJIMI.WAV`。插件默认关闭，安装不会自动选用示例声音。\n   - 手动安装散装插件时，将 `shutter.wlm` 放入 `FENESTRA/PLUGINS/`，另将 `plugins/shutter/assets/HAJIMI.WAV` 复制到 `FENESTRA/SHUTSND/`。单独复制 WLM 不含音频。\n   - FAT32 卡建议使用 8.3 短文件名，例如 `CLICK.WAV`。若原有声音未列出，将文件复制到 `SHUTSND`，保留原件。\n2. 如需添加其他声音，将自己的 `.wav` 文件放入同一声音目录。在 **设定 › 扩展功能 › 拍摄辅助 › 快门声** 开启插件。\n   - 插件启动时先扫描短目录，再从旧目录补足最多 13 项，按文件名排序。`SHUTTER.LOG` 的 `files` 记录可选文件数，`file -` 表示当前使用机身声音。\n3. 开机后进入原厂 **设定菜单 › 相机声音 › 类型**：\n   - 前 5 项仍为原厂 Type A–E，选中即切回机身原厂快门声。\n   - 后续条目为卡上的 `.wav` 文件，选中后立即应用并试听，且上级菜单摘要显示当前文件名。\n4. 返回原厂 **设定菜单 › 相机声音**，在 **快门声** 页（`FXH_PLACE_NATIVE_SOUND_ROW`）切换播放方式或查看状态：\n   - `间隔后完整播放`（默认，模式 4）\n   - `立即完整播放`（模式 3）\n   - `仅机身声音长度`（模式 1）\n5. 可写时选择自动保存在 `<启动盘>:\\FENESTRA\\SHUTSND.CFG`，运行日志写入 `SHUTTER.LOG`。只读时可试听并在本次会话使用，提示“设置未保存”。\n6. 关闭总开关会清除自定义快门声和原厂类型页的追加列表。重新开启时会重扫两个目录，按文件名恢复选择，不自动试听。文件缺失或解码失败时使用机身声音，保留上次配置。补回文件后可关闭再开启。\n\n## 测试记录\n\n- 0.3.3 宿主测试覆盖关闭再开启、原厂反选后立即关闭、主动选择只试听一次、缺失后补回、移除文件及短目录同名文件损坏。真机试听、拍摄发声及重启仍待复测。\n- 0.3.2 宿主测试覆盖短目录、旧目录、同名去重、排序后读回及扫描中断保留上次列表。待真机复测原厂类型列表、试听、连拍与重新开机。\n- 0.3.1 单插件安装回归通过。使用占位 WLM 和仓库中的示例 WAV 生成本地 beta 索引，确认 `HAJIMI.WAV` 为必需资源，卡内路径、下载地址、字节数和校验字段符合安装器 0.3.3 的要求。真机 USB 安装与试听待验证。\n- 此前的菜单修复已通过宿主测试和 AArch64 Unicorn 模拟。使用实际 WLM、Port 原厂类型回调和播放提交代码，模拟菜单对象及卡文件，核对示例的立体声 PCM、试听请求和回滚。真机界面与扬声器待复验。\n- 阶段 D 以 `e23d2b9` 为对照，使用同一底座 `e611f8b9` 独立编译。BSS 从 317,832 降至 317,656 字节，镜像从 348,168 降至 347,992 字节。该构建的镜像按 4 KiB 对齐后加双栈从 384 降至 380 KiB。宿主模拟验证已选 1.5 秒 WAV 在首次显示菜单前完成发布，机身原声启动不初始化解码接口。此改动仍待真机首声与停用回滚复验。\n- 单槽优化分支已通过宿主机截断后重开、72,000 / 72,001 帧边界及独立 WLM 编译。BSS 从 325,344 降至 318,168 字节。调整后待真机复验。\n- 宿主机单元测试：`make -C plugins/shutter test`（覆盖 48 kHz 立体声直通、16 kHz 单声道上采样、22.05 kHz 立体声重采样、192 B 对齐、尾部淡出、非法格式拒绝、`port_wav_shutter.h` ABI 尺寸校验）。\n- 实机测试：**已通过**（Nikon Z6III C2.01，Port `v0.4.0-alpha.4`，记录日期 2026-12-26，配合含原生 `0x2f1`/`0x2ef` 扩展的 `P_236BBD.BIN`）。维护者确认 0.3.x 各版本功能已验证通过。\n\n## 更新日志\n\n### v0.3.5 (2027-01-02)\n\n- [fixed] 修复原厂类型列表刚显示时首次选择丢失，以及加载 WAV 期间改选原厂声音后仍试听、保存旧选择的问题。\n- [fixed] 只读文件服务下也能列出 WAV。空目录提示“未找到 WAV 文件”，按声音选择键不会覆盖已保存的文件名。\n\n- [changed] 仅在装载自定义 WAV 时临时准备文件接口和路径。当前底座的 `module.memory` 不支持 `BORROW`，声音服务 v2 要求一次发布整段连续 PCM，故保留 288,000 字节暂存区和原有开机恢复时机。Port 复制音频后仍须保持服务绑定。\n- 原厂类型列表与快门声页面都在快门声应用成功后才保存选择。WAV 解码或发布失败时请求恢复机身声音，保留错误提示及上次配置。目录重扫失败时保留原列表。\n- 选择机身声音时也保留播放方式。新增宿主测试覆盖两个入口的失败回退、试听和配置保存。\n- 修复 `fxhost` 将 `z63.file` 的非空读取误判为文件结束的问题。文件服务临时忙时重试，只读时不发起写入打开请求。\n- WAV、配置和日志依次打开并关闭，共用一个文件句柄槽。保留 13 个自定义条目和 288,000 字节 PCM 容量。\n\n### v0.3.4 (2026-12-30)\n\n- [fixed] 忽略以点开头的隐藏文件和 Mac 资源叉文件，仅列出合法的 WAV 文件，并保留扩展名大小写兼容。\n- [fixed] 重新扫描和配置恢复时不再把隐藏文件占入菜单名额，正常 WAV 仍按新旧目录优先级和文件名选择。\n\n\n### v0.3.3 (2026-12-30)\n\n- [fixed] 选回原厂 Type A–E 后立即关闭插件，也会记住原厂选择，重新开启时不再恢复旧 WAV。\n- [fixed] 重新开启时按当前文件列表匹配已选文件名，移除失效条目，补回文件后可恢复选择。\n\n### v0.3.2 (2026-12-29)\n\n- [fixed] 示例改用 FAT32 可直接打开的短目录 `SHUTSND`，仍读取兼容卡上的旧目录。保留原有文件名配置。\n- [changed] 快门声日志增加可选文件数，可区分当前选择机身声音和未发现音频。\n\n### v0.3.1 (2026-12-29)\n\n- [fixed] 将示例快门声 `HAJIMI.WAV` 标为必需资源，修复单独安装插件时漏装示例声音的问题。\n\n### v0.3.0 (2026-12-26)\n\n- 目录改为 `FENESTRA/SHUTTER_SOUND/`；接入原厂「相机声音 › 类型」菜单（Type A–E + 最多 13 个自定义 WAV）与即时试听；Fenestra 控制面板迁至「拍摄辅助」。\n- 历史社区分支版本 `0.2.2`：`FENESTRA/SOUNDS/` + 8–48 kHz 重采样。\n"
+ },
+ "videocol": {
+  "dir": "video_color_lut",
+  "info": {
+   "schema": "m6ga.plugin/v1",
+   "id": "video_color_lut",
+   "lifecycle": {
+    "mode": "on_demand",
+    "triggers": [
+     "scene"
+    ]
+   },
+   "card_stem": "videocol",
+   "version": "0.1.3",
+   "kind": "portable",
+   "target": "portable",
+   "maintainers": [
+    "@J·X·C·Z"
+   ],
+   "optimize": "2",
+   "entry": "src/module.c",
+   "sources": [
+    "src/lut3d.c",
+    "src/lut_frame.c",
+    "src/lut_config.c",
+    "src/log_curves.c",
+    "src/log_interlock.c",
+    "src/view_assist_policy.c",
+    "src/menu.c"
+   ],
+   "includes": [
+    "include"
+   ],
+   "required": "0x350000",
+   "optional": "0x0",
+   "feature_id": "org.m6ga.video_color_lut",
+   "requires": [
+    "service:camera.video.color",
+    "service:camera.video.tone",
+    "service:camera.video.photo_log",
+    "service:camera.video.log_display",
+    "service:camera.card.config",
+    "service:z63.file",
+    "service:z63.menu",
+    "service:z63.gate"
+   ],
+   "provides": [],
+   "conflicts": [],
+   "switch": {
+    "id": "video_color_lut",
+    "card_stem": "videocol",
+    "name_zh": "视频色彩 LUT",
+    "description": "Log 曲线、监看 LUT 与 tone/file 互锁（纯业务模块，功能默认关闭）",
+    "default": false,
+    "group": "video"
+   },
+   "menu": {
+    "id": "videocol.log",
+    "place": "native_video_tone",
+    "order": 40,
+    "title_zh": "视频色彩 LUT",
+    "title_en": "Video Color LUT",
+    "help_zh": "开关视频 Log 曲线与 3D LUT 预览功能。",
+    "help_en": "Toggle Log curve & LUT assist."
+   },
+   "always_keep": true,
+   "native_stack_bytes": 32768,
+   "user_stack_bytes": 24576,
+   "min_port_version": "v0.4.0-alpha.4",
+   "name_zh": "视频 Log 与 LUT 预览",
+   "name_en": "Video Log & LUT Assist",
+   "description_zh": "选择 N-Log、S-Log3 或 Log3G10 曲线并加载 3D LUT 进行监看还原与色彩预览。",
+   "description_en": "Select N-Log, S-Log3, or Log3G10 curves and apply 3D LUTs for monitor view assist.",
+   "category": "video",
+   "menus": {
+    "extensions_switch": {
+     "place": "cat_video",
+     "path_zh": "设定 › 扩展功能 › 视频 › 视频色彩 LUT",
+     "path_en": "Setup > Extensions > Video > Video Color LUT",
+     "control": "toggle"
+    },
+    "native_menus": [
+     {
+      "place": "native_video_tone",
+      "path_zh": "视频拍摄菜单 › 色调模式 › S-Log3 / Log3G10",
+      "path_en": "Video Recording Menu > Tone Mode > S-Log3 / Log3G10",
+      "i_menu_path_zh": null,
+      "i_menu_path_en": null,
+      "control": "choice",
+      "note_zh": "通过 z63.menu v3 MUTEX_OPTION 直接在 0x117 色调模式中与原厂 N-Log 并列显示，按右键进入 LUT 设置子页，受总开关门控"
+     },
+     {
+      "place": "native_video_tone",
+      "path_zh": "视频拍摄菜单 › 色调模式 › LUT 设置",
+      "path_en": "Video Recording Menu > Tone Mode > LUT Settings",
+      "i_menu_path_zh": null,
+      "i_menu_path_en": null,
+      "control": "subpage",
+      "note_zh": "包含 3D LUT 文件、强度、类型、路线与照片联动 5 个子项；v3 ATTACH_SUBPAGE 成功后自动隐藏 0x117 底部重复行，仅通过右键进入"
+     },
+     {
+      "place": "native_monitor_assist",
+      "path_zh": "自定义设定菜单 › 监看 › 视图辅助",
+      "path_en": "Custom Settings > Monitor > View Assist",
+      "i_menu_path_zh": null,
+      "i_menu_path_en": null,
+      "control": "choice",
+      "note_zh": "受总开关门控，关闭总开关时自动隐藏"
+     }
+    ]
+   }
+  },
+  "guide": "# 视频色彩 LUT（video_color_lut）\n\nNikon Z6III C2.01 的视频 Log 曲线（N-Log / S-Log3 / Log3G10）、`.cube` 3D LUT 预览/录制与 tone×file 互锁便携 WLM 插件；默认关闭（`switch.default=false`）。不碰固件地址、cave、MMU、NOR 或直接卡 I/O。\n\n## 维护者\n\n- @J·X·C·Z\n\n## 支持环境与依赖\n\n- 机型 / 固件：Nikon Z6III C2.01\n- 最低底座：M6GA-Fenestra Port `v0.4.0-alpha.4`（Core ABI 3）。\n- 依赖服务：`service:camera.video.color` v2、`service:camera.video.tone` v1、`service:camera.video.photo_log` v1、`service:camera.video.log_display` v2、`service:camera.card.config` v1、`service:z63.file` v1、`service:z63.menu`、`service:z63.gate` v1\n- 自定义 LUT 文件列表需要 Alpha 5 的只读目录枚举，旧底座可能无法列出文件。\n- 冲突插件：无\n- 闪存 / NVM：不写入；配置为 `A:\\FENESTRA\\LUT.CFG`（FXLUT3 248 B，兼容迁移 FXLUT1/FXLUT2）\n\n## 功能与使用\n\n- `make pack` 使用 FAT32 短文件名 `FENESTRA/PLUGINS/videocol.wlm`。独立构建仍生成 `video_color_lut.wlm`。\n- 把 17、33 或 65 点 `.cube` 放到 `FENESTRA/LUTS/` 下对应的 `NLOG`、`SLOG3` 或 `LOG3G10` 目录。17³、33³ 保留原网格，65³ 等距采样到 33³。\n- 每种 Log 分别缓存曲线和预览参数。更换同名文件后需重新选择文件或重启才能重新读取。首次加载大文件时仍需等待读卡和解析。\n- 打开原厂 View Assist 后，未选外部 LUT 或关闭外部 LUT 时，S-Log3 和 Log3G10 各用自己的内置还原表。当前接口只接收一套显示参数，后屏与取景器共用旧版后屏校准。独立取景图标仍依赖底座支持。\n- 测试外部 LUT 时先选“仅预览”。“创意”先解码再应用效果，“直通”直接输入 Log 码值。新配置中 Log3G10 默认直通，已有设置保留。预览用曲线和矩阵近似，录制只应用中性轴曲线，无法完整记录三维颜色变化。\n- 菜单位置（`z63.menu` v3 原生绑定 + v2 兼容行）：\n  - `设定 › 扩展功能 › 视频 › 视频色彩 LUT`：仅 ON/OFF 总开关（`videocol.gate`）\n  - `视频拍摄菜单 › 色调模式 (2:0x0117)`：通过 `MUTEX_OPTION` 与原厂 `N-Log` 并列显示 `S-Log3` / `Log3G10`（受总开关门控并实时同步选中态；当前 `video_color_svc.c` 仅对 H.265 10-bit 启用自定义曲线，ProRes 保持原厂 SDR/N-Log）\n  - `视频拍摄菜单 › 色调模式 › N-Log / S-Log3 / Log3G10` 按右键：通过 `ATTACH_SUBPAGE` 挂载 `OWN_PAGE` LUT 文件列表、强度、类型、路线与照片联动；v3 全部注册成功后自动隐藏 `0x0117` 底部重复的 `videocol.lut` 行（老 Port 自动回退显示）\n  - 原厂监视器 View Assist 页（`native_monitor_assist`，`videocol.va`）：4 选 1 预览模式（受总开关门控，关闭开关时隐藏）\n- 注意事项：\n  - 机身菜单字体缺「监」字，菜单文案使用「预览」。\n  - 录制路线曲线按场景亮度排列（`out[i] = LUT(base[i])`）；“预览+录制”时 View Assist 记录仅补颜色。\n  - 自定义 Log 始终使用 tone 2 N-Log 载体，不发送 tone 3。\n  - N-Log 为相机原生设置，已保存的 N-Log LUT 开机自动恢复；S-Log3 / Log3G10 开机后回到 N-Log。\n- 模块划分：\n  - `src/lut3d.c` / `include/vcl_lut3d.h`：`.cube` 解析、tetrahedral 采样、229 点中性轴重采样。\n  - `src/lut_config.c` / `include/vcl_lut_config.h`：FXLUT3 严格编解码、旧版迁移与目录排序。\n  - `src/log_curves.c` / `include/vcl_log_curves.h`：Log3G10 / S-Log3 229 点 Q15 曲线与 View Assist 显示曲线推导。\n  - `src/log_interlock.c` / `include/vcl_log_interlock.h`：tone×file 互锁矩阵与标签选择。\n  - `src/view_assist_policy.c` / `include/vcl_view_assist.h`：View Assist 激活条件与 280 B 记录生成。\n  - `src/menu.c` / `include/vcl_menu.h`：自声明菜单 v2 行与列表构建。\n- 停用与回滚：切回 `N-Log`、禁用插件或 `FX_EVENT_STOP` 时关闭打开文件、恢复色彩事务、清理照片 Log 与 Log 显示缓存。\n\n## 测试记录\n\n- 宿主机运行 `python -B -m unittest discover -s plugins/video_color_lut/tests -v`。完整的六项测试需要带 10 位 libx265 的 FFmpeg；契约测试同时验证 `menu3` 事件排空优先于 `SET_VALUE` 同步，避免覆盖待消费的 S-Log3/Log3G10 选择。\n- `test_rgb16_video_routes` 用 33³ 测试表把纯红映射成黄色，检查品红、青色和中灰保持不变。覆盖关闭、仅监看、仅录制、双路四种输出，再对 10 位 H.265 无损编码逐帧解码比对。\n- RGB16 接口要求输入已经进入 LUT 空间。双平面参考接口 `vcl_lut3d_render_frame` 接受显式指定的 8 位 NV12 或 10 位 XV15、XV20、BE10 4:2:0 / 4:2:2，按有限范围 BT.709 或 BT.2020 非恒定亮度转换，按 2×1 或 2×2 块平均色度差。暂不支持压缩帧、自动格式识别或跨色域转换。\n- 调用方须固定整帧的网格和 Log 绑定，等所有读者及重复帧完成后才能复用暂存区。当前 C2.01 Port 未提供取景和编码前的像素，机内仍使用原有预览拟合与录制曲线。\n- 构建校验：`python -B scripts/build_plugin.py video_color_lut --compile`（通过，portable EL0，`required=0x350000`）\n- 待 Port / 真机验证：需在含 `camera.video.color/tone/photo_log/log_display` 服务的扩展 Port 与 Nikon Z6III C2.01 真机上验证 `DIAG.TXT` 菜单槽位、View Assist 管线顺序、`.cube` 预览与录制链路。\n\n## 更新日志\n\n### 未发布\n\n- [fixed] `menu3` 注册完成后以及收到 `FX_OK` 事件后先持续 `POLL_EVENT` 排空队列至 `FX_EMPTY`，再执行 `SET_VALUE` 状态同步，防止在原厂选择事件被消费前误发 `SET_VALUE(0)` 把 S-Log3/Log3G10 闪回清零。\n- [fixed] 统一 `plugin.json` 中扩展菜单开关标题与帮助文案为「视频色彩 LUT」/「Video Color LUT」，与运行态 `videocol.gate` 保持一致，避免打开总开关时名称由「Log 格式」跳变为「视频色彩 LUT」。\n\n- [added] 离线处理支持显式指定大端 10 位 4:2:2，逐行保留色度采样。机身字节排列尚待对照。\n\n- [added] 离线参考支持独立的 NV12 取景源。两路输入布局不同时分别处理，录像保留原位深。未自动识别机身格式。\n\n- [added] 增加 10 位双平面逐像素参考处理和格式、行跨度、照片模式、网格版本与 Log 绑定检查，仅供离线验证。\n\n- [added] 增加 RGB16 逐像素四面体插值、双路输出及宿主机编码验证。机身实时帧接入待验证，未启用。\n- [fixed] 加快原厂色调选择的轮询。切换 Log 时按目录、文件名、强度、类型和路线复用结果，避免读到一半更换绑定。配套 Port 在照片模式停用视频曲线、监看表和取景图标。\n- [changed] 共用一个最高 33³ 的解析缓冲。外部 LUT 预览矩阵拟合使用 9³ 个候选颜色点，保留 Q13 精度。录制端仍只接收 229 点中性轴曲线。\n- [fixed] 恢复两种自定义 Log 的内置预览还原，修正仅预览时创意与直通处理相同的问题。即使底座拒绝挂载 LUT 子页，仍接收已注册的原生 Log 选择事件。\n- [compat] 配套 Alpha 5 文件服务补齐只读目录枚举。APP_READY 后只列当前 Log 目录，默认关闭时仅列 N-Log 候选文件，首次选择前不加载曲线文件。旧底座仍缺枚举能力。\n- [fixed] 每次最多检查 256 个目录项，保留最多 64 个可打开的文件名。超限、读取或关闭出错均丢弃本次列表。颜色事务须回读同一代的已提交状态，失败则恢复原厂。尚待真机核对监看与实录输出。\n\n### v0.1.3 (2026-12-26)\n\n- 校验菜单事件、配置和 LUT 数值。解析完成前不启用，失败或停用时恢复监看原值。\n- 迁入并适配 `m6ga.plugin/v1` 规范与 `M6GA-Fenestra` v0.4.0-alpha.3。\n- 内联自包含 `include/fenestra_z63_sdk.h`，对齐最新版 `z63_ext_abi.h` 与 `origin/dev-all-features-20261224` 全部视频色彩服务 ABI。\n- 服务依赖统一使用 `service:` 前缀，补充 `Makefile`、标准 `README.md` 与宿主机单元测试。\n"
+ },
+ "vidrate": {
+  "dir": "vidrate",
+  "info": {
+   "schema": "m6ga.plugin/v1",
+   "id": "vidrate",
+   "lifecycle": {
+    "mode": "on_demand",
+    "triggers": [
+     "scene"
+    ]
+   },
+   "version": "0.1.2",
+   "kind": "portable",
+   "target": "portable",
+   "maintainers": [
+    "@J·X·C·Z"
+   ],
+   "entry": "src/module.c",
+   "sources": [
+    "src/common/fxhost.c",
+    "src/common/fxswitch.S",
+    "src/prores_policy_build.c"
+   ],
+   "includes": [
+    "include/common",
+    "include",
+    "src"
+   ],
+   "required": "0x370000",
+   "optional": "0x0",
+   "feature_id": "org.m6ga.vidrate",
+   "requires": [
+    "service:card.files",
+    "service:camera.video.quality",
+    "service:camera.video.prores",
+    "service:z63.menu"
+   ],
+   "provides": [],
+   "conflicts": [
+    "h265_quality",
+    "prores_ctrl"
+   ],
+   "switch": {
+    "id": "vidrate",
+    "name_zh": "录像码率",
+    "description": "在视频文件类型中调整 H.265 目标码率和 ProRes 422 档位",
+    "default": false,
+    "group": "video"
+   },
+   "native_stack_bytes": 32768,
+   "user_stack_bytes": 4096,
+   "optimize": "z",
+   "period_ms": 100,
+   "menu": {
+    "id": "vidrate.gate",
+    "place": "cat_video",
+    "order": 100,
+    "title_zh": "录像码率",
+    "title_en": "Movie data rate",
+    "help_zh": "在视频文件类型中调 H.265 和 ProRes 422。",
+    "help_en": "Set H.265 or ProRes 422 rate."
+   },
+   "min_port_version": "v0.4.0-alpha.4",
+   "name_zh": "录像码率调节",
+   "name_en": "Video Bitrate Control",
+   "description_zh": "在支持调档的 Port 上调整 H.265 目标码率和 ProRes 422 档位。H.264 和 RAW 保持原厂设置，待真机验收。",
+   "description_en": "Adjust H.265 targets and ProRes 422 grades on supported Ports. H.264 and RAW stay unchanged. Camera testing is pending.",
+   "category": "video",
+   "menus": {
+    "extensions_switch": {
+     "place": "cat_video",
+     "path_zh": "设定 › 扩展功能 › 视频功能 › 录像码率",
+     "path_en": "Setup > Extensions > Video > Movie data rate",
+     "control": "toggle"
+    },
+    "native_menus": [
+     {
+      "place": "native_page:2:0x0116",
+      "path_zh": "视频拍摄菜单 › 视频文件类型 › ProRes 422 / LT / Proxy",
+      "path_en": "Video Recording Menu > Video File Type > ProRes 422 / LT / Proxy",
+      "i_menu_path_zh": null,
+      "i_menu_path_en": null,
+      "control": "choice",
+      "note_zh": "须获 ProRes 调档能力，同原厂 HQ 互斥。原厂菜单与 i 菜单待真机验收。"
+     },
+     {
+      "place": "native_page:2:0x0117",
+      "path_zh": "视频拍摄菜单 › 视频文件类型(H.265 10-bit) › 色调模式 › H.265 码率",
+      "path_en": "Video Recording Menu > Video File Type (H.265 10-bit) > Tone Mode > H.265 Rate",
+      "i_menu_path_zh": null,
+      "i_menu_path_en": null,
+      "control": "subpage",
+      "note_zh": "须获 H.265 调档能力且父项为 H.265 10 位。原厂菜单与 i 菜单待真机验收。"
+     }
+    ]
+   }
+  },
+  "guide": "# 录像码率（vidrate）\n\n为尼康 Z6III（C2.01）调整 H.265 目标码率和 ProRes 422 档位。默认关闭，不写闪存或 NVM。已在模拟器核对编码参数，成片码率和回放待真机验收。\n\n## 维护者\n\n- @J·X·C·Z\n\n## 支持环境与依赖\n\n- 机型 / 固件：Nikon Z6III C2.01（EL0 Portable 模块）\n- 清单最低底座为 M6GA-Fenestra Port `v0.4.0-alpha.4`。调档需要配套的录像阶段路由和编码器校验。集成时同时更新 Port 和内含本插件的启动包，Core ABI 3 和服务版本不变。\n- 依赖服务：\n  - `service:card.files`（读写配置与日志）\n  - `service:camera.video.quality` v2\n  - `service:camera.video.prores` v1\n  - `service:z63.menu` v2（开关和状态）与可选 v3（原厂控件）\n- 冲突插件：`h265_quality`、`prores_ctrl`\n  - 说明：本插件已整合原 `h265_quality`（H.265 码率缩放）与 `prores_ctrl`（ProRes 422 HQ/422/LT/Proxy 档位选择及 `RwprPolicyRecord` v3 策略构建）的能力，同时安装会冲突。\n- Port 只调整本段的编码配置副本和新录制的 ProRes 422 文件描述，不改已有素材或机身存储。插件停用时，本段已确认的档位沿用至收尾，下一段恢复原厂。\n\n## 功能与使用\n\n在「设定 › 扩展功能 › 视频功能 › 录像码率」启停，默认关闭。开启后，若未更改档位，同页的「码率状态」显示「原厂码率」。在「视频拍摄菜单 › 视频文件类型」中选择档位。关闭开关会撤回后续录像的设置，已开始的录像保持原档至收尾。\n\n- 插件放置：`<启动盘>:\\FENESTRA\\PLUGINS\\vidrate.wlm`\n- 旧版 Port 可能仅支持 H.265 100% 和 ProRes 422 HQ。两路均锁定时不读写码率配置或录像日志，不注册可选档位。若能采到原厂 H.265 目标值，停录后可查看上次目标。成片平均码率需从文件测量。\n- 只有获准调档且具备原厂菜单接口的 Port 才提供以下操作。仅登记完整的控件后才恢复对应偏好。\n  - 「视频拍摄菜单 › 视频文件类型」的 ProRes 422 HQ 同组可选 422、LT 和 Proxy。选回 HQ 即撤销小档位。恢复偏好或选择被拒时，菜单勾选跟随编码服务确认的档位。\n  - 「视频拍摄菜单 › 视频文件类型 › H.265 10 位 › 色调模式」的 H.265 码率选项只对应此父项，按 100%、60%、45%、30%、20% 循环。该设置作用于服务支持的 H.265 格式。此处不放 ProRes 选择。\n  - 原厂控件和 i 菜单的实际导航、勾选与返回仍待真机验收，不能据此认定已完全原生对齐。\n- 使用注意事项：\n  - 码率越低，细节与暗部损失越大。\n  - H.265 百分比作用于原厂目标值，适用于支持的 5376×3024、3840×2160 和 1920×1080 格式。为保留原厂编码分类，配套 Port 将过低的目标限制在当前分类的下限（240 或 288 Mb/s）。例如 4K 60p 10 位原厂为 400 Mb/s，60%、45%、30%、20% 都会降到 288 Mb/s。采到该行后「码率状态」显示「下限288Mb/s」，停录后显示「上次下限288Mb/s」。若本来就在下限或旧版 Port 保留原值，则显示「此格式仍为原厂」。\n  - ProRes 422 切换为较小档位后，配套新 Port 的剩余时间显示按档位码率比例（422≈66.7%、LT≈46.4%、Proxy≈20.6%）估算变长，但单段硬停止时长上限仍按原厂 HQ 计算，因此机身显示的时长会比实际允许录制时长更长。需更新 Port `BOOT.BIN` 才生效，旧 Port 仍按 HQ 显示。\n  - 准备、录制或收尾期间修改设置会显示「停录后重试」。服务暂忙时显示「等待确认」。等空闲后重新检查能力，确认成功才用于下一段。\n  - ProRes RAW、N-RAW、H.264 与音频不受影响。\n  - 两个服务分别确认能力、设置应答和状态回读。确认时服务暂忙会重试一次回读。能力失效或已用档位回读异常时，只撤销受影响的一路，未确认前显示「等待恢复原厂」。空闲时仍可请求清除受限档位，原偏好留在配置中。能力被撤回后不自动重新应用。重新启用开关后才重新检查原厂控件和已保存的设置。\n- 配置文件与日志：\n  - `VIDRATE.CFG` 保存 H.265 和 ProRes 档位索引，依次为 `0–4` 和 `0–3`。接受两位数字、两位数字加 LF 或 CRLF。缺文件时沿用原厂 `00`，首次确认变更后才创建。格式损坏、读取或关闭失败时，两项都不恢复，本次运行也不覆盖该配置。\n  - 只保存经服务确认的变更。等待录像收尾期间不写卡。写入或关闭失败时保留内存中的选择，等下一次确认变更再保存。卡服务使用截断写，写入中断时无法保证原文件完整。\n  - `VIDRATE.LOG` 记录初始化查询、录像段号、阶段和采样到的编码行结果变化。仅观测原厂目标时不写文件。已获调档能力且有设置生效的会话在采到录像结束并确认空闲后才写出。停用时不补写配置或日志。\n    - `blocked` 是 H.265 当前限制原因，`unverified` 是待验证项位掩码。`used` 是行副本中的目标值（bit/s），`row_applied 1` 仅说明本段编码配置副本已缩放。未采到有效行时的零值不代表文件码率。\n    - `ms` 取自底座 `time_ms`，为系统计数器换算成毫秒后的低 32 位。`ms 10687` 表示采样时读数为 10.687 秒，单条记录无法推算开机、插件加载或录像时长。\n    - `ready` 和 `reason` 只描述 ProRes 422 的非 HQ 档位。`ready 0 reason 3` 表示底座限制为原厂 HQ（`FX_CAPABILITY`）。默认设置下查询成功也会出现，若请求 422、LT 或 Proxy 则无法生效。H.265 码率另看 `h265`、`result`、`stock` 和 `used`。\n\n## 测试记录\n\n- 宿主机单元测试：设置 `FENESTRA_SDK_DIR` 后运行 `python -B -m unittest discover -s plugins/vidrate/tests -v`（通过，4/4）。覆盖 60 种合法配置组合、整条拒绝损坏配置、两路独立恢复与重试、`FX_STALE`、`RWHQ_ROW_KEEPS_CLASS`、ProRes 策略校验、旧版 Port 降级和 ABI 头文件一致性。使用 SDK 内存应答验证分段读写、提前 EOF、关闭失败、单槽复用、延迟保存与停用。\n- 构建校验：`python -B scripts/build_plugin.py vidrate --compile`（通过，portable EL0，`required=0x370000`）。\n- 宿主补充验证覆盖旧版 Port、缺失原厂槽位或句柄、部分注册清理、快速开关、繁忙重试、原厂 HQ 回选、单路服务缺失、恢复应答与回读不符、录制期间或保存前失去能力，以及准备阶段稍后才收到编码行。\n- SDK 内存应答故障注入覆盖连续 151 次注销繁忙、旧 LT 事件、H.265 同名行、状态行隐藏失败后快速开关，以及读取开关暂忙时关闭和保持开启两种情况。常规锁定版无调档请求、无配置文件访问。调档用例仅模拟服务授权。\n- 配套 Port 的 AArch64 回放使用默认能力检查，执行原厂指令。H.265 的 60%、45%、30%、20% 每档各测 48 行，42 行目标降低，6 行未使用的 8K 记录保持原值。100% 档和 H.264 的 12 行均保持原值。预检、编码配置和通道副本均已核对。60% 档下，4K 30p 10 位从 225 降至 135 Mb/s，4K 60p 10 位从 400 降至 288 Mb/s。ProRes 校验 4 档的两条逐帧分发路径和 MOV 描述。回放止于设备调用前，未生成编码文件。\n- 联合回放时将 `FENESTRA_VIDRATE_WLM` 指向刚构建的 `build/vidrate/vidrate.wlm`，按配套 Port 的 `docs/dev/MODULE-SERVICES.md` 设置原厂样本，在 Port 仓运行 `python -B -m unittest discover -s tests -p 'test_ms_video_rate*.py' -v`。确认 `test_vidrate_wlm_to_encoder` 已执行。用实际 WLM、原厂指令和 Port v3 注册表，模拟按键与只读文件，核对录制中改档、停录后生效、恢复 LT 后直接选回 HQ，以及两次轮询间失去能力时下一段回到原厂。\n- 真机测试：**待真机验证**。需验证机身按键及遥控录像的准备至收尾窗口。获准验证后，H.265 应在同场景、同规格下核对视频轨数据量、时长、解码和丢帧情况。ProRes 应逐档核对编码器、成片 FourCC（HQ / 422 / LT / Proxy 对应 apch / apcn / apcs / apco）、实际数据量和回放。两路都要复验停用后下一段回到原厂。\n\n## 更新日志\n\n### 未发布\n\n- [fixed] 说明配套 Port 新增 ProRes 422 / LT / Proxy 剩余时间按档位码率估算（单段硬停止上限仍为 HQ 值，需更新 Port）。插件代码与版本号不变。\n\n- [fixed] 修复高码率 H.265 降档退回原厂的问题。配套 Port 保留原厂编码分类并降低目标，插件显示受限值。设置已接受后首次回读暂忙会重试一次，避免误撤销选择。\n- [fixed] 配合新版 Port 的编码链校验开放 H.265 和 ProRes 422 选项。开关开启时，保留原厂档位不再显示为关闭。\n- [fixed] 关闭时若菜单暂忙，重开前先完成状态行隐藏和旧控件注销。读取开关暂忙时先确认开关，避免旧点击覆盖已保存的档位。\n- [fixed] 使用扩展总开关管理两项服务，关闭后撤回下一段的设置。首次查询完成前显示「正在读取」，避免误报需要新版 Port。\n- [fixed] 常规版在原厂码率下采样编码目标，用采样前后两次录像段号校验，跨段或读取失败时清除数值。保留录制期间的跨分类保护提示。\n- [fixed] 移除独立码率子页，仅在有调档能力时接入原厂 H.265 和 ProRes 对应控件。缺少原厂入口时禁止恢复该路偏好。回选 HQ 同时接受原厂事件值 0 和原厂 HQ 行号。\n- [fixed] 保存前复查编辑过的档位。能力失效后独立撤销，避免旧设置自行恢复或覆盖已保存的偏好。\n- [fixed] 配置两位全部有效且读完并成功关闭后才恢复。缺文件与读卡失败分开处理，保存失败或服务撤回时保留其他已保存档位。\n- [changed] 启动和停用不写配置或日志。录像中更改的档位等收尾后确认再保存。写配置时若打开文件返回忙，最多自动再试一次。\n- [changed] 配置与日志依次打开，只保留一个文件槽位，不改变栈和日志容量。\n- [fixed] 两个服务独立重试，回读异常后的恢复也须再次查询确认。日志区分目标码率、行副本缩放与能力限制。\n- [fixed] 启动恢复和切换档位均先查能力，检查设置应答后再回读百分比、格式范围或 ProRes 档位及启用标志。未确认的请求不保存，忙时等录制结束。已确认的设定只代表下一条适用记录的目标，不能证明实际文件码率。\n- [compat] 录像路由缺失时保持原厂设置。单路编码指令不匹配时拒绝该路调档。\n\n### v0.1.2 (2026-12-26)\n\n- 在日志中说明系统时间戳和 ProRes 422 档位限制，保留原有数字字段。宿主测试对齐底座返回码，覆盖原厂 HQ、非 HQ 可用与服务缺失的日志。\n\n### v0.1.1 (2026-12-26)\n\n- 忽略截断配置。底座拒绝设置时回退，录像期间暂缓保存，档位生效后才写入配置。\n- 按 `m6ga.plugin/v1` 规范迁入仓库，补齐维护者、`service:` 依赖前缀、独立 `Makefile`、5 节 `README.md` 与宿主机单元测试。\n- 同步 `plugins/grid_unlock` 最新版 `include/common/*`、`src/common/*`（含 `FXH_PLACE_*` 枚举与 `menu2` 轮询/刷新修复）。\n- 同步 `M6GA-Fenestra` v0.4.0-alpha.3 权威 ABI 头文件 `port_video_rates.h`、`h265_quality_record.h`、`record.h`。\n- 声明与 `h265_quality`、`prores_ctrl` 冲突，明确本插件已整合两者能力。\n- 修复 `src/module.c` 中 `look()` 返回 `FX_OK` 覆盖 `failed[k] == FX_BUSY` 导致录像结束后未能自动补发 `apply(k)` 的问题。\n"
+ },
+ "vorient": {
+  "dir": "vorient",
+  "info": {
+   "schema": "m6ga.plugin/v1",
+   "id": "vorient",
+   "lifecycle": {
+    "mode": "on_demand",
+    "triggers": [
+     "scene"
+    ]
+   },
+   "version": "0.1.0",
+   "kind": "portable",
+   "target": "portable",
+   "maintainers": [
+    "@Ran-ying"
+   ],
+   "entry": "src/module.c",
+   "sources": [
+    "src/common/fxhost.c",
+    "src/common/fxswitch.S"
+   ],
+   "includes": [
+    "include/common",
+    "include"
+   ],
+   "required": "0x370000",
+   "optional": "0x0",
+   "feature_id": "org.m6ga.vorient",
+   "requires": [
+    "service:card.files",
+    "service:camera.video.orientation",
+    "service:z63.menu"
+   ],
+   "provides": [],
+   "conflicts": [
+    "video_orientation"
+   ],
+   "switch": {
+    "id": "vorient",
+    "name_zh": "视频方向数据",
+    "description": "录制开始时锁定机身姿态并在视频头写入带 tx/ty 平移的旋转矩阵，使竖拍视频自动正向显示",
+    "default": false,
+    "group": "video"
+   },
+   "native_stack_bytes": 32768,
+   "user_stack_bytes": 4096,
+   "optimize": "z",
+   "menu": {
+    "id": "vorient.menu",
+    "place": "native_video_extra",
+    "order": 100,
+    "title_zh": "视频方向数据",
+    "title_en": "Video direction",
+    "help_zh": "给竖拍视频写入方向标记，导入自动竖放。",
+    "help_en": "Tag vertical video orient."
+   },
+   "min_port_version": "v0.4.0-alpha.4",
+   "name_zh": "视频方向标记",
+   "name_en": "Video Orientation Tag",
+   "description_zh": "为竖拍或倒置录制的视频写入旋转方向标记，导入剪辑软件后自动摆正。",
+   "description_en": "Write rotation metadata into vertical or inverted videos so editors auto-orient them.",
+   "category": "video",
+   "menus": {
+    "extensions_switch": {
+     "place": "cat_video",
+     "path_zh": "设定 › 扩展功能 › 视频功能 › 视频方向数据",
+     "path_en": "Setup > Extensions > Video > Video orientation",
+     "control": "toggle"
+    },
+    "native_menus": [
+     {
+      "place": "native_video_extra",
+      "path_zh": "视频拍摄菜单 › 视频方向数据",
+      "path_en": "Video Recording Menu > Video Direction",
+      "i_menu_path_zh": null,
+      "i_menu_path_en": null,
+      "control": "subpage"
+     }
+    ]
+   }
+  },
+  "guide": "# 视频方向数据 (`vorient`)\n\n在录制新视频时向 MP4/MOV `tkhd` 头写入带 `tx`/`ty` 平移分量的 ISO/IEC 14496-12 标准旋转矩阵，使竖拍视频在播放器、手机和剪辑软件中自动正向显示，不重编码画面数据。\n\n## 维护者\n\n- @Ran-ying\n\n## 支持环境与依赖\n\n- 最低底座：M6GA-Fenestra Port `v0.4.0-alpha.4`（Core ABI 3）。\n- 机身与固件：Nikon Z6III C2.01（EL0 Portable 模块）\n- 依赖服务：\n  - `service:card.files`\n  - `service:camera.video.orientation`（v1）\n  - `service:z63.menu`\n- Port 侧已内置三处写入时机挂钩：\n  1. `sample`：开始录制时按当前机身姿态锁定方向（防止录中晃动翻转）；\n  2. `copy`：写入显示矩阵时填入旋转参数及 `width`/`height` 对应的 `tx`/`ty` 平移；\n  3. `close`：视频收尾时清理对应 writer 槽位。\n\n## 功能与使用\n\n> **菜单职责边界（`AGENTS.md` §0）**：5 档视频方向选择已迁出扩展功能菜单，声明于 `FXH_PLACE_NATIVE_VIDEO_EXTRA`（原厂视频菜单 `0x10A`）；`cat_*` 仅放 ON/OFF 总开关。**原厂无直接对应控件说明（§0.3 例外）**：Z6III 原厂固件仅提供基础旋转记录，无独立 5 档视频方向强制覆盖菜单，挂于视频菜单扩展页 `0x10A` 为最接近位置。待配合新 Port 真机回归验收。\n\n1. 将 `vorient.wlm` 放入 `<启动盘>:\\FENESTRA\\PLUGINS\\`（自动适配 CFexpress `A:` 与 SD `B:`）。\n2. 先到「设定 › 扩展功能 › 视频功能 › 视频方向数据」确认开关已开启，再进入原厂视频菜单 `0x10A`（`FXH_PLACE_NATIVE_VIDEO_EXTRA`）› **视频方向数据**：\n   - `方向`：按 OK 循环切换 `关闭 (横向)` → `自动按机身方向` → `顺时针 90 度` → `逆时针 90 度` → `旋转 180 度`。\n   - `状态`：显示生效状态；自动模式下每 500 ms 实时刷新当前检测到的机身姿态。\n3. 选择自动保存到 `<启动盘>:\\FENESTRA\\VORIENT.CFG`，开机自动恢复；运行日志写入 `VORIENT.LOG`。\n4. 仅影响设置之后新开始录制的视频，不改动已有文件，不写相机闪存。\n\n## 测试记录\n\n- 宿主机单元测试：`make -C plugins/vorient test`（覆盖配置恢复、模式循环、`VORIENT.CFG` 保存、自动模式实时姿态刷新、`ORIENTATION_TAKEN` 错误提示及 `port_orientation.h` ABI 一致性校验）。\n- 实机测试：**已通过**（2026-12-26，Nikon Z6III C2.01）。\n\n## 更新日志\n\n### 未发布（仅宿主机验证）\n\n- [fixed] 优先注册视频功能下的方向开关。菜单暂忙时重试，原厂设置页重试时保留已注册的开关。\n- [compat] 配套 Port 在每段录制开始时锁定方向。录中切换设置只影响下一段，缺少采样、姿态未知或没有空槽时保留原厂矩阵。停用插件时清除锁定，待真机复验。\n- 方向设置无状态数据时查询失败原因，单独识别写入权占用。设置失败保留原配置，保存失败时提示“已生效, 未保存”。\n- 宿主测试支持用 `FENESTRA_SDK_DIR` 核对方向接口，并通过 SDK 消息模拟只读、短读、临时忙和配置保存失败。\n- 修复 `fxhost` 将 `z63.file` 的非空读取误判为文件结束的问题。文件服务临时忙时重试，只读时不发起写入打开请求。\n\n### v0.1.0 (2026-12-26)\n\n- 按 `m6ga.plugin/v1` 规范迁入，接入 `M6GA-Fenestra` `camera.video.orientation` v1 三处写入时机 Hook。\n"
+ }
+}
