@@ -19,6 +19,7 @@ menu: "扩展功能 > 视频功能 > 录音底噪滤波"
 switch: default-off
 updated: 2026-12-27
 summary: "海边城 1.0.0 在录音写入前进行 24 Hz 低切和四处固定陷波，再用 4 倍真峰值检测控制双声道峰值。"
+is_readme: true
 ---
 
 ## 功能说明

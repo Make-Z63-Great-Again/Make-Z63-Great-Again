@@ -20,6 +20,7 @@ menu: "扩展功能 > 视频功能 > 夏日无尽蓝 > dBFS"
 switch: default-off
 updated: 2026-12-27
 summary: "夏日无尽蓝 1.0.0 在原厂 L、R 电平条右端显示两路输入样本峰值，单位为 dBFS。"
+is_readme: true
 ---
 
 ## 功能说明
